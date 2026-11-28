@@ -36,7 +36,7 @@ export const ROSTER: Builder[] = [
     id: "amira",
     first: "Amira",
     last: "Estayani",
-    directs: ["2026-11-10", "2026-11-14", "2026-11-17"],
+    directs: ["2026-11-10", "2026-11-14", "2026-11-17", "2026-11-27"],
     photo: "builders/amira.png",
     face: { cx: 0.527, eye: 0.311, chin: 0.457 },
     hero: { height: 1, x: 0, y: 0 },
@@ -59,7 +59,9 @@ export const ROSTER: Builder[] = [
   { id: "daniel", first: "Daniel", last: "Malicdem", directs: ["2026-10-19"], photo: "builders/daniel.png", face: { cx: 0.481, eye: 0.237, chin: 0.448 } },
   { id: "michelle", first: "Michelle", last: "Escobido", directs: ["2026-11-23"], photo: "builders/michelle.png", face: { cx: 0.518, eye: 0.163, chin: 0.270 } },
   // First direct Alfred Capuyan (Nov 24). Payment still in verification; owner said to treat it as approved for the card (Nov 24).
-  { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24"], photo: "builders/randy.png", face: { cx: 0.442, eye: 0.269, chin: 0.467 } },
+  { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26"], photo: "builders/randy.png", face: { cx: 0.442, eye: 0.269, chin: 0.467 } },
+  // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
+  { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"] },
 ];
 
 export const starsOn = (b: Builder, date: string) => b.directs.filter((d) => d <= date).length;
@@ -89,6 +91,9 @@ export const POSTERS: PosterSpec[] = [
   since("grace", "2026-11-23"),
   { ...since("randy", "2026-11-24"), spotlight: true },
   since("roy", "2026-11-24"),
+  { ...since("randy", "2026-11-27"), spotlight: true },
+  // Amira's 4th November direct (Brian Mitchel De La Rama, order Nov 27, paid Nov 28).
+  { ...since("amira", "2026-11-29"), spotlight: true },
 ];
 
 /**

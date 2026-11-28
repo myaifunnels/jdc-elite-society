@@ -212,7 +212,7 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
   const TOTALS_H = 112;
   const gridH = bodyH - LINEUP_HEAD - TOTALS_H - 30;
   const grid = layoutGrid(lineup.length, rightW, gridH, 12);
-  const openSlots = grid.cols * grid.rows - lineup.length;
+  const openSlots = Math.min(1, grid.cols * grid.rows - lineup.length); // owner (Nov 26): only one "your name" slot
   const hero = star.hero ?? { height: 1, x: 0, y: 0 };
 
   return (
