@@ -92,8 +92,8 @@ export const POSTERS: PosterSpec[] = [
   { ...since("randy", "2026-11-24"), spotlight: true },
   since("roy", "2026-11-24"),
   { ...since("randy", "2026-11-27"), spotlight: true },
-  // Amira's 4th November direct (Brian Mitchel De La Rama, order Nov 27, paid Nov 28).
-  { ...since("amira", "2026-11-29"), spotlight: true },
+  // Amira's 4th November direct (order Nov 27, paid Nov 28). Owner: date the card Nov 27.
+  { ...since("amira", "2026-11-27"), spotlight: true },
 ];
 
 /**
