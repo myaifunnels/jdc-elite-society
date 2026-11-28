@@ -39,7 +39,7 @@ export const ROSTER: Builder[] = [
     directs: ["2026-11-10", "2026-11-14", "2026-11-17", "2026-11-27"],
     photo: "builders/amira.png",
     face: { cx: 0.527, eye: 0.311, chin: 0.457 },
-    hero: { height: 1, x: 0, y: 0 },
+    hero: { height: 0.86, x: 0, y: 95, fade: true },
   },
   { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-20"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } },
   { id: "lenie", first: "Lenie", last: "Del Rosario", directs: ["2026-11-11"], photo: "builders/lenie.png", face: { cx: 0.476, eye: 0.545, chin: 0.821 } },
