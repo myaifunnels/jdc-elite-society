@@ -23,7 +23,7 @@ Builders without a `photo` show their initials until a cutout is added.
 
 Brand: JDC cobalt #2962ff, deep #0d36d9, near-black #010309, gold gradient #fff0b0 > #f6c845 > #b8860b.
 Fonts: Anton (Impact-style, names and headline) and Barlow Condensed (labels), bundled in `public/fonts`.
-Builder of the day on the left: cutout, no border, cinematic navy-to-black gradient with soft cobalt glow, sheen, vignette and grain;
+Builder of the day on the left: cutout drawn at one body size for everyone from its `face` marker (HERO_HEAD, HERO_EYE in `Poster.tsx`; owner, Nov 30), no border, cinematic navy-to-black gradient with soft cobalt glow, sheen, vignette and grain;
 studio light on the person (warm key, cool rim), never a blue glow on them. "TODAY · NOV xx" chip above the name, gold stars = directs.
 Right side "THE ELITE LINE-UP": gold-framed tiles on black, date tag, name, gold divider, stars; the grid adds columns as it grows.
 Open "+ YOUR NAME COULD BE HERE" slots fill the last row; totals block below. Effects never touch faces. Text stays high contrast.

@@ -27,6 +27,10 @@ const PAD = 34;
 // Line-up framing: eye-to-chin as a share of tile width, eye line as a share of the photo area height.
 const HEAD = 0.16;
 const EYE_Y = 0.3;
+// Builder of the day: every featured builder is drawn at one body size (owner, Nov 30).
+// Eye-to-chin = HERO_HEAD px, eye line at HERO_EYE px from the panel top, face centred, from the `face` marker.
+const HERO_HEAD = 92;
+const HERO_EYE = 250;
 
 export const Stars = ({ n, size }: { n: number; size: number }) => (
   <div style={{ display: "flex", gap: size * 0.18, justifyContent: "center" }}>
@@ -298,10 +302,12 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
               src={staticFile(star.photo)}
               style={{
                 position: "absolute",
-                height: bodyH * 0.74 * hero.height,
-                left: "50%",
-                top: 40 + hero.y,
-                transform: `translateX(calc(-50% + ${hero.x}px))`,
+                ...(star.face
+                  ? (() => {
+                      const w = HERO_HEAD / (star.face.chin - star.face.eye);
+                      return { width: w, left: LEFT_W / 2 - star.face.cx * w + hero.x, top: HERO_EYE - star.face.eye * w };
+                    })()
+                  : { height: bodyH * 0.74 * hero.height, left: "50%", top: 40 + hero.y, transform: `translateX(calc(-50% + ${hero.x}px))` }),
                 ...(hero.fade ? { maskImage: "linear-gradient(180deg, #000 78%, transparent 100%)", WebkitMaskImage: "linear-gradient(180deg, #000 78%, transparent 100%)" } : {}),
               }}
             />
