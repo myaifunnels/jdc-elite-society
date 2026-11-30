@@ -62,7 +62,7 @@ export const ROSTER: Builder[] = [
   // First direct Alfred Capuyan (Nov 24). Payment still in verification; owner said to treat it as approved for the card (Nov 24).
   { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26"], photo: "builders/randy.png", face: { cx: 0.442, eye: 0.269, chin: 0.467 } },
   // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
-  { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"] },
+  { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"], photo: "builders/rowena.png", face: { cx: 0.414, eye: 0.242, chin: 0.408 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
 ];
 
 export const starsOn = (b: Builder, date: string) => b.directs.filter((d) => d <= date).length;
@@ -97,6 +97,8 @@ export const POSTERS: PosterSpec[] = [
   { ...since("amira", "2026-11-27"), spotlight: true },
   // Amira's 5th November direct (paid + recorded in the Nov 30 nightly sync). Owner's new photo.
   { ...since("amira", "2026-11-30"), spotlight: true },
+  // Rowena's first card: photo from the owner Nov 30 (first direct Nov 28).
+  { ...since("rowena", "2026-11-30"), spotlight: true },
 ];
 
 /**
