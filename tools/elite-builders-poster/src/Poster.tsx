@@ -29,8 +29,8 @@ const HEAD = 0.16;
 const EYE_Y = 0.3;
 // Builder of the day: every featured builder is drawn at one body size (owner, Nov 30).
 // Eye-to-chin = HERO_HEAD px, eye line at HERO_EYE px from the panel top, face centred, from the `face` marker.
-const HERO_HEAD = 92;
-const HERO_EYE = 250;
+const HERO_HEAD = 80;
+const HERO_EYE = 265;
 
 export const Stars = ({ n, size }: { n: number; size: number }) => (
   <div style={{ display: "flex", gap: size * 0.18, justifyContent: "center" }}>
@@ -157,6 +157,63 @@ export const Tile = ({ b, date, w, h, stars }: { b: Builder; date: string; w: nu
           <div style={{ width: 46 * s, height: 1.5 * s, margin: `${6 * s}px auto`, background: GOLD }} />
           <Stars n={stars ?? starsOn(b, date)} size={15 * s} />
         </div>
+      </div>
+    </div>
+  );
+};
+
+/** Line-up tile in the same look as the featured builder (owner, Nov 30): blue spotlight panel, no gold frame,
+ *  date chip above the name, big name, stars. Faces use the same one-scale framing as Tile. */
+export const PanelTile = ({ b, date, w, h, stars }: { b: Builder; date: string; w: number; h: number; stars?: number }) => {
+  const s = w / 180;
+  const photoH = h * 0.72;
+  const face = b.face ?? { cx: 0.5, eye: 0.25, chin: 0.4 };
+  const imgW = (HEAD * 1.05 * w) / (face.chin - face.eye);
+  const imgLeft = w / 2 - face.cx * imgW;
+  const imgTop = 0.3 * photoH - face.eye * imgW;
+  return (
+    <div style={{ width: w, height: h, position: "relative", borderRadius: 10 * s, overflow: "hidden", boxShadow: "0 10px 24px rgba(0,0,0,.6)", background: "#000" }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `radial-gradient(ellipse 75% 45% at 50% 30%, rgba(41,98,255,.5), transparent 70%),
+                       linear-gradient(135deg, rgba(255,255,255,.07) 0%, transparent 32%),
+                       linear-gradient(180deg, #0a1640 0%, #040817 55%, #000 100%)`,
+        }}
+      />
+      <div style={{ position: "absolute", left: "50%", top: -w * 0.1, width: w * 1.1, height: w * 1.1, transform: "translateX(-50%)", borderRadius: "50%", background: "radial-gradient(circle, rgba(64,120,255,.45) 0%, rgba(41,98,255,.2) 35%, transparent 68%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: photoH, overflow: "hidden" }}>
+        {b.photo ? (
+          <div style={{ position: "absolute", inset: 0, filter: "drop-shadow(-2px 0 4px rgba(150,190,255,.3)) drop-shadow(3px 0 6px rgba(255,214,170,.15))" }}>
+            <Img src={staticFile(b.photo)} style={{ position: "absolute", width: imgW, left: imgLeft, top: imgTop }} />
+          </div>
+        ) : (
+          <Initials b={b} size={52 * s} />
+        )}
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.55, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 45%, #000 100%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 10 * s, textAlign: "center", color: "#fff" }}>
+        <div
+          style={{
+            display: "inline-block",
+            padding: `${2 * s}px ${8 * s}px`,
+            background: BRAND,
+            fontFamily: LABEL,
+            fontWeight: 700,
+            fontSize: 12 * s,
+            letterSpacing: 1.5 * s,
+            transform: "skewX(-10deg)",
+            boxShadow: "0 3px 10px rgba(41,98,255,.45)",
+          }}
+        >
+          {shortDate(b.since ?? b.directs[0])}
+        </div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 36 * s, lineHeight: 1, letterSpacing: 0.5, marginTop: 5 * s }}>{b.first.toUpperCase()}</div>
+        <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 13 * s, letterSpacing: 2.5 * s, color: "#dfe6ff", margin: `${3 * s}px 0 ${6 * s}px` }}>
+          {b.last.toUpperCase()}
+        </div>
+        <Stars n={stars ?? starsOn(b, date)} size={15 * s} />
       </div>
     </div>
   );
@@ -363,7 +420,7 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
           }}
         >
           {lineup.map((b) => (
-            <Tile key={b.id} b={b} date={date} w={grid.tw} h={grid.th} />
+            <PanelTile key={b.id} b={b} date={date} w={grid.tw} h={grid.th} />
           ))}
           {Array.from({ length: openSlots }).map((_, i) => (
             <OpenSlot key={`open-${i}`} w={grid.tw} h={grid.th} />

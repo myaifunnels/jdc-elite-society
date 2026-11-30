@@ -12,6 +12,7 @@
  * `face` marks where the face is in the cutout so every line-up tile shows the same head-and-shoulders
  * scale and height: cx = face centre x, eye = eye line y, chin = chin y — all as fractions of the cutout's WIDTH.
  * Measure them on the cutout (eye-to-chin is the scale, so all heads come out the same size).
+ * Since Nov 30 every marker comes from one face detector (YuNet): eye line + centre from the eyes, chin = eye + 0.46 x face box height.
  * Leave `photo` out and the tile shows the builder's initials until a photo is added.
  */
 export type Builder = {
@@ -29,9 +30,9 @@ export type Builder = {
 };
 
 export const ROSTER: Builder[] = [
-  { id: "mark", first: "Mark", last: "Pigar", directs: ["2026-11-07"], photo: "builders/mark.png", face: { cx: 0.536, eye: 0.221, chin: 0.384 } },
-  { id: "lucky", first: "Lucky", last: "Caigoy", directs: ["2026-10-30", "2026-11-09"], photo: "builders/lucky.png", face: { cx: 0.494, eye: 0.150, chin: 0.262 } },
-  { id: "roy", first: "Roy", last: "Remulta", directs: ["2026-11-09", "2026-11-13", "2026-11-14"], photo: "builders/roy.png", face: { cx: 0.438, eye: 0.245, chin: 0.433 }, hero: { height: 0.82, x: 0, y: 60, fade: true } },
+  { id: "mark", first: "Mark", last: "Pigar", directs: ["2026-11-07"], photo: "builders/mark.png", face: { cx: 0.529, eye: 0.229, chin: 0.397 } },
+  { id: "lucky", first: "Lucky", last: "Caigoy", directs: ["2026-10-30", "2026-11-09"], photo: "builders/lucky.png", face: { cx: 0.500, eye: 0.152, chin: 0.264 } },
+  { id: "roy", first: "Roy", last: "Remulta", directs: ["2026-11-09", "2026-11-13", "2026-11-14"], photo: "builders/roy.png", face: { cx: 0.435, eye: 0.236, chin: 0.435 }, hero: { height: 0.82, x: 0, y: 60, fade: true } },
   {
     id: "amira",
     first: "Amira",
@@ -39,30 +40,30 @@ export const ROSTER: Builder[] = [
     directs: ["2026-11-10", "2026-11-14", "2026-11-17", "2026-11-27", "2026-11-30"],
     // Owner's new photo (Nov 30).
     photo: "builders/amira.png",
-    face: { cx: 0.443, eye: 0.224, chin: 0.341 },
+    face: { cx: 0.443, eye: 0.216, chin: 0.349 },
     hero: { height: 0.92, x: 0, y: 60, fade: true },
   },
-  { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-20"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } },
-  { id: "lenie", first: "Lenie", last: "Del Rosario", directs: ["2026-11-11"], photo: "builders/lenie.png", face: { cx: 0.476, eye: 0.545, chin: 0.821 } },
-  { id: "thoby", first: "Thoby", last: "Magtibay", directs: ["2026-11-13"], photo: "builders/thoby.png", face: { cx: 0.548, eye: 0.192, chin: 0.340 } },
-  { id: "bernadette", first: "Bernadette", last: "Haguring", directs: ["2026-11-16"], photo: "builders/bernadette.png", face: { cx: 0.473, eye: 0.222, chin: 0.374 } },
+  { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-20"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } /* detector misreads his tilted face; hand-measured */ },
+  { id: "lenie", first: "Lenie", last: "Del Rosario", directs: ["2026-11-11"], photo: "builders/lenie.png", face: { cx: 0.473, eye: 0.548, chin: 0.807 } },
+  { id: "thoby", first: "Thoby", last: "Magtibay", directs: ["2026-11-13"], photo: "builders/thoby.png", face: { cx: 0.554, eye: 0.194, chin: 0.344 } },
+  { id: "bernadette", first: "Bernadette", last: "Haguring", directs: ["2026-11-16"], photo: "builders/bernadette.png", face: { cx: 0.461, eye: 0.226, chin: 0.390 } },
   // No JDC Elite Society direct in GHL as of Nov 23 (he is Mark's direct), so he is left out of the line-up until one is recorded.
-  { id: "malvin", first: "Malvin", last: "Pontecilla", directs: ["2026-11-14"], photo: "builders/malvin.png", face: { cx: 0.423, eye: 0.226, chin: 0.372 } },
+  { id: "malvin", first: "Malvin", last: "Pontecilla", directs: ["2026-11-14"], photo: "builders/malvin.png", face: { cx: 0.419, eye: 0.228, chin: 0.372 } },
   // No photo yet: shows initials in the line-up; no solo card until her picture arrives.
   { id: "eva", first: "Eva", last: "Prieto", directs: ["2026-11-21"] },
   // First direct Gorgonio Reambillo Jr. (payment recorded Nov 23).
-  { id: "grace", first: "Grace", last: "Guatlo", directs: ["2026-11-22"], photo: "builders/grace.png", face: { cx: 0.517, eye: 0.274, chin: 0.422 } },
+  { id: "grace", first: "Grace", last: "Guatlo", directs: ["2026-11-22"], photo: "builders/grace.png", face: { cx: 0.523, eye: 0.279, chin: 0.429 } },
   // First direct Rodulfo Escobido (Nov 23; owner said to treat it as approved).
   // October-only builders (order dates; payments were logged Nov 3). Photos from the owner, Nov 23.
   // Rodel Almeda (Oct 16) left off at the owner's request (Nov 23).
   { id: "jedh", first: "Jedh", last: "Marcus Mamangon", directs: ["2026-10-10"], photo: "builders/jedh.png", face: { cx: 0.55, eye: 0.12, chin: 0.27 } },
-  { id: "francis", first: "Francis", last: "Joel Ishikawa Agor", directs: ["2026-10-16"], photo: "builders/francis.png", face: { cx: 0.415, eye: 0.279, chin: 0.471 } },
-  { id: "daniel", first: "Daniel", last: "Malicdem", directs: ["2026-10-19"], photo: "builders/daniel.png", face: { cx: 0.481, eye: 0.237, chin: 0.448 } },
-  { id: "michelle", first: "Michelle", last: "Escobido", directs: ["2026-11-23"], photo: "builders/michelle.png", face: { cx: 0.518, eye: 0.163, chin: 0.270 } },
+  { id: "francis", first: "Francis", last: "Joel Ishikawa Agor", directs: ["2026-10-16"], photo: "builders/francis.png", face: { cx: 0.409, eye: 0.259, chin: 0.432 } },
+  { id: "daniel", first: "Daniel", last: "Malicdem", directs: ["2026-10-19"], photo: "builders/daniel.png", face: { cx: 0.473, eye: 0.253, chin: 0.425 } },
+  { id: "michelle", first: "Michelle", last: "Escobido", directs: ["2026-11-23"], photo: "builders/michelle.png", face: { cx: 0.519, eye: 0.166, chin: 0.270 } },
   // First direct Alfred Capuyan (Nov 24). Payment still in verification; owner said to treat it as approved for the card (Nov 24).
-  { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26"], photo: "builders/randy.png", face: { cx: 0.442, eye: 0.269, chin: 0.467 } },
+  { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26"], photo: "builders/randy.png", face: { cx: 0.437, eye: 0.268, chin: 0.434 } },
   // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
-  { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"], photo: "builders/rowena.png", face: { cx: 0.414, eye: 0.242, chin: 0.408 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
+  { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.228, chin: 0.387 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
 ];
 
 export const starsOn = (b: Builder, date: string) => b.directs.filter((d) => d <= date).length;
