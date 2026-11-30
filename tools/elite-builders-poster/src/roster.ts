@@ -36,10 +36,11 @@ export const ROSTER: Builder[] = [
     id: "amira",
     first: "Amira",
     last: "Estayani",
-    directs: ["2026-11-10", "2026-11-14", "2026-11-17", "2026-11-27"],
+    directs: ["2026-11-10", "2026-11-14", "2026-11-17", "2026-11-27", "2026-11-30"],
+    // Owner's new photo (Nov 30).
     photo: "builders/amira.png",
-    face: { cx: 0.527, eye: 0.311, chin: 0.457 },
-    hero: { height: 0.86, x: 0, y: 95, fade: true },
+    face: { cx: 0.443, eye: 0.224, chin: 0.341 },
+    hero: { height: 0.92, x: 0, y: 60, fade: true },
   },
   { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-20"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } },
   { id: "lenie", first: "Lenie", last: "Del Rosario", directs: ["2026-11-11"], photo: "builders/lenie.png", face: { cx: 0.476, eye: 0.545, chin: 0.821 } },
@@ -94,6 +95,8 @@ export const POSTERS: PosterSpec[] = [
   { ...since("randy", "2026-11-27"), spotlight: true },
   // Amira's 4th November direct (order Nov 27, paid Nov 28). Owner: date the card Nov 27.
   { ...since("amira", "2026-11-27"), spotlight: true },
+  // Amira's 5th November direct (paid + recorded in the Nov 30 nightly sync). Owner's new photo.
+  { ...since("amira", "2026-11-30"), spotlight: true },
 ];
 
 /**
