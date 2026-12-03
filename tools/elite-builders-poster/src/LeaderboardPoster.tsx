@@ -19,7 +19,7 @@ const MEDAL = {
 const MEDAL_TEXT = { 1: GOLD, 2: "linear-gradient(180deg, #ffffff 0%, #c9d1dd 50%, #7d8797 100%)", 3: "linear-gradient(180deg, #ffe0c2 0%, #d98c4c 50%, #8a4a1c 100%)" } as const;
 
 /** Photo framed by its face marker: eye-to-chin = head px, eye line at eyeY px, face centred at cx px. */
-const FacePhoto = ({ b, head, eyeY, cx }: { b: Builder; head: number; eyeY: number; cx: number }) => {
+export const FacePhoto = ({ b, head, eyeY, cx }: { b: Builder; head: number; eyeY: number; cx: number }) => {
   if (!b.photo) {
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: head * 1.1, color: "rgba(255,255,255,.22)" }}>
@@ -33,7 +33,7 @@ const FacePhoto = ({ b, head, eyeY, cx }: { b: Builder; head: number; eyeY: numb
   return <Img src={staticFile(b.photo)} style={{ position: "absolute", width: imgW, left: cx - face.cx * imgW, top: eyeY - face.eye * imgW }} />;
 };
 
-const Spotlight = ({ strength = 0.5 }: { strength?: number }) => (
+export const Spotlight = ({ strength = 0.5 }: { strength?: number }) => (
   <>
     <div
       style={{
@@ -69,7 +69,7 @@ const RankBadge = ({ rank, size, fill }: { rank: number; size: number; fill: str
   </div>
 );
 
-type Entry = { b: Builder; n: number };
+export type Entry = { b: Builder; n: number };
 
 /** Podium card: rank 1 biggest. Head size grows with the card so #1 reads strongest. */
 const PodiumCard = ({ e, rank, w, h }: { e: Entry; rank: 1 | 2 | 3; w: number; h: number }) => {
@@ -145,7 +145,7 @@ const RowCard = ({ e, rank, w, h }: { e: Entry; rank: number; w: number; h: numb
 };
 
 /** One line of the "more builders" list: round photo, name, stars. */
-const NameChip = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
+export const NameChip = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
   const d = h - 10;
   return (
     <div style={{ width: w, height: h, borderRadius: h / 2, background: "linear-gradient(90deg, rgba(41,98,255,.28), rgba(10,22,64,.55))", border: "1px solid rgba(157,180,255,.28)", display: "flex", alignItems: "center", gap: 10, padding: "0 14px 0 5px", boxSizing: "border-box" }}>
@@ -161,7 +161,7 @@ const NameChip = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
   );
 };
 
-const OpenChip = ({ w, h }: { w: number; h: number }) => (
+export const OpenChip = ({ w, h }: { w: number; h: number }) => (
   <div style={{ width: w, height: h, borderRadius: h / 2, border: "1.5px dashed rgba(246,200,69,.6)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: LABEL, fontWeight: 700, fontSize: 18 * (h / 50), letterSpacing: 1.5, color: "#fff", boxSizing: "border-box" }}>
     <GoldText style={{ fontFamily: DISPLAY, fontSize: 26 * (h / 50), marginRight: 8 }}>+</GoldText> YOUR NAME HERE
   </div>
@@ -302,15 +302,15 @@ export const LeaderboardPoster = ({ month }: { month: string }) => {
 };
 
 /** Tall card for the next builders after the podium (no rank number, owner Dec 3). */
-const RisingCard = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
-  const s = w / 220;
+export const RisingCard = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
+  const s = Math.min(w / 220, h / 330);
   const photoH = h * 0.7;
   return (
     <div style={{ position: "relative", width: w, height: h, borderRadius: 14, padding: 2, background: "linear-gradient(160deg, rgba(157,180,255,.9), rgba(41,98,255,.55) 45%, rgba(246,200,69,.7))", boxShadow: "0 10px 26px rgba(0,0,0,.6)" }}>
       <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 12, overflow: "hidden", background: "#000" }}>
         <Spotlight strength={0.45} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "100%", overflow: "hidden", filter: "drop-shadow(-2px 0 5px rgba(150,190,255,.3))" }}>
-          <FacePhoto b={e.b} head={w * 0.2} eyeY={photoH * 0.38} cx={w / 2} />
+          <FacePhoto b={e.b} head={Math.min(w * 0.2, h * 0.14)} eyeY={photoH * 0.36} cx={w / 2} />
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.5, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.88) 45%, #000 100%)" }} />
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 14 * s, textAlign: "center", color: "#fff" }}>
@@ -323,7 +323,7 @@ const RisingCard = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
   );
 };
 
-const Label = ({ children, left, top, width }: { children: React.ReactNode; left: number; top: number; width: number }) => (
+export const Label = ({ children, left, top, width }: { children: React.ReactNode; left: number; top: number; width: number }) => (
   <div style={{ position: "absolute", left, top, width, display: "flex", alignItems: "center", gap: 14, color: "#fff", fontFamily: LABEL, fontWeight: 700, fontSize: 24, letterSpacing: 5 }}>
     <div style={{ display: "flex", alignItems: "center", gap: 10, whiteSpace: "nowrap" }}>{children}</div>
     <div style={{ flex: 1, height: 1.5, background: "linear-gradient(90deg, rgba(246,200,69,.7), transparent)" }} />

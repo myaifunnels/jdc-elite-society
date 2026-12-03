@@ -1,4 +1,5 @@
-import { Still } from "remotion";
+import { Composition, Still } from "remotion";
+import { LOOP, LeaderboardTall } from "./LeaderboardTall";
 import { Poster } from "./Poster";
 import { MonthPoster } from "./MonthPoster";
 import { LEADERBOARD_POSTERS, MONTH_POSTERS, PANEL_POSTERS, POSTERS, TOP_POSTERS } from "./roster";
@@ -25,6 +26,12 @@ export const Root = () => (
     ))}
     {LEADERBOARD_POSTERS.map((m) => (
       <Still key={`${m.id}-3x2`} id={`${m.id}-3x2`} component={LeaderboardLandscape} width={1920} height={1280} defaultProps={{ month: m.month, height: 1280 }} />
+    ))}
+    {LEADERBOARD_POSTERS.map((m) => (
+      <Still key={`${m.id}-2x3`} id={`${m.id}-2x3`} component={LeaderboardTall} width={1280} height={1920} defaultProps={{ month: m.month, still: true }} />
+    ))}
+    {LEADERBOARD_POSTERS.map((m) => (
+      <Composition key={`${m.id}-2x3-live`} id={`${m.id}-2x3-live`} component={LeaderboardTall} width={1280} height={1920} fps={30} durationInFrames={LOOP * 2} defaultProps={{ month: m.month, still: false }} />
     ))}
     {PANEL_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={PanelPoster} width={1080} height={1350} defaultProps={{ spec: m }} />

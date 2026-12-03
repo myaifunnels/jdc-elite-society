@@ -14,6 +14,7 @@ const comps = await getCompositions(serveUrl, { browserExecutable });
 fs.mkdirSync("out", { recursive: true });
 for (const c of comps) {
   if (only && c.id !== only) continue;
+  if (c.durationInFrames > 1) continue; // videos: node render-video.mjs <id>
   const composition = await selectComposition({ serveUrl, id: c.id, browserExecutable });
   const output = `out/${c.id}.png`;
   await renderStill({ serveUrl, composition, output, imageFormat: "png", browserExecutable });
