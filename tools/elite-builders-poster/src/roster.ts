@@ -71,6 +71,8 @@ export const ROSTER: Builder[] = [
   // Richard Vhal Abalorio (GHL am_id richard6781). Directs Krizzia Faye Abalorio + Rey Alima (orders Nov 30, paid + approved Nov 30). Photo from the owner Dec 3.
   // Lucy Jaymie Gonzales (am_id lucyjaymie5087). First direct Liza Juaymah Valencia (signup Nov 30 10:47 PM, verified in 2K Buyers). Photo from the owner Dec 3 (2nd photo, close selfie).
   { id: "lucy", first: "Jaymie", last: "Gonzales", directs: ["2026-11-30"], photo: "builders/lucy.png", face: { cx: 0.475, eye: 0.37, chin: 0.577 }, hero: { height: 1, x: 0, y: 0, fade: true } },
+  // Reynante Flores (floresreynante764@, am_id reynante3625): leads came via his Duplication Season link by mistake; owner Dec 3 moved them to Elite.
+  { id: "reynante", first: "Reynante", last: "Flores", directs: ["2026-11-21", "2026-11-22"], photo: "builders/reynante.png", face: { cx: 0.475, eye: 0.244, chin: 0.334 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
@@ -113,6 +115,7 @@ export const POSTERS: PosterSpec[] = [
   // Dec 3 combined post (owner): Rad at 4 November stars after his Nov 30 directs; Lucy's first card with her photo.
   { ...since("rad", "2026-11-30"), spotlight: true },
   { ...since("lucy", "2026-11-30"), spotlight: true },
+  { ...since("reynante", "2026-11-22"), spotlight: true },
 ];
 
 /**
