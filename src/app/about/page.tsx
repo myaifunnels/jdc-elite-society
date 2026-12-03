@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ClosingCta, HowIWork, NonNegotiables } from "@/components/sections/home-sections";
 import { siteContent } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -12,48 +14,26 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
-      <main className="section-space">
-        <div className="container-shell grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-          <section className="card-surface rounded-[2rem] p-8">
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--brand-dark)]">
-              {siteContent.mentorEyebrow}
-            </p>
-            <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">{siteContent.mentorHeading}</h1>
-            <p className="mt-4 text-lg leading-8 text-[var(--muted)]">{siteContent.mentorBody}</p>
-
-            <div className="mt-8 grid gap-4">
-              {siteContent.mentorPoints.map((item) => (
-                <div
-                  key={item}
-                  className="rounded-[1.5rem] border border-[var(--line)] bg-[color:var(--surface-elevated)]/70 px-5 py-4 text-sm text-[var(--muted)]"
-                >
-                  {item}
-                </div>
+    <div className="min-h-screen jx-page">
+      <SiteHeader overlay />
+      <main>
+        <section className="jx-page-hero">
+          <Image src="/media/program-mindset.jpg" alt="" fill priority sizes="100vw" className="jx-page-hero-bg" />
+          <div className="jx-page-hero-scrim" aria-hidden="true" />
+          <div className="container-shell jx-page-hero-inner">
+            <p className="jx-kicker">About Coach JDC · {siteContent.mentorEyebrow}</p>
+            <h1 className="jx-display">{siteContent.mentorHeading}</h1>
+            <p className="jx-lead">{siteContent.mentorBody}</p>
+            <ul className="jx-checks">
+              {siteContent.mentorPoints.map((point) => (
+                <li key={point}>{point}</li>
               ))}
-            </div>
-          </section>
-
-          <section className="card-surface rounded-[2rem] p-8">
-            <p className="text-sm font-semibold">{siteContent.frameworkHeading}</p>
-            <p className="mt-4 text-[var(--muted)]">{siteContent.frameworkBody}</p>
-
-            <ol className="mt-6 grid gap-3">
-              {siteContent.frameworkItems.map((item, index) => (
-                <li
-                  key={item}
-                  className="flex gap-4 rounded-[1.5rem] bg-[#fff5e9] px-5 py-4 text-sm"
-                >
-                  <span className="font-semibold text-[var(--brand-dark)]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </div>
+            </ul>
+          </div>
+        </section>
+        <NonNegotiables />
+        <HowIWork />
+        <ClosingCta />
       </main>
       <SiteFooter />
     </div>
