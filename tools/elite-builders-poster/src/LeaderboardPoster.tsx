@@ -310,7 +310,7 @@ export const RisingCard = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
       <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 12, overflow: "hidden", background: "#000" }}>
         <Spotlight strength={0.45} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "100%", overflow: "hidden", filter: "drop-shadow(-2px 0 5px rgba(150,190,255,.3))" }}>
-          <FacePhoto b={e.b} head={Math.min(w * 0.2, h * 0.18)} eyeY={photoH * 0.3} cx={w / 2} />
+          <FacePhoto b={e.b} head={Math.min(w * 0.18, h * 0.18)} eyeY={Math.max(photoH * 0.3, Math.min(w * 0.18, h * 0.18) * 1.5)} cx={w / 2} />
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.5, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.88) 45%, #000 100%)" }} />
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 14 * s, textAlign: "center", color: "#fff" }}>

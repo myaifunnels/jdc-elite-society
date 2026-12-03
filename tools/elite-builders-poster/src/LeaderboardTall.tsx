@@ -1,7 +1,7 @@
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { monthName, monthRanking } from "./roster";
-import { BRAND, CROWN_EVERY, Crown, DISPLAY, GoldText, Grain, INK, LABEL, Stars, fontFaces } from "./Poster";
-import { Entry, FacePhoto, Label, NameChip, OpenChip, RisingCard, Spotlight } from "./LeaderboardPoster";
+import { BRAND, CROWN_EVERY, Crown, DISPLAY, GoldText, Grain, INK, LABEL, OpenSlot, Stars, fontFaces } from "./Poster";
+import { Entry, FacePhoto, Label, RisingCard, Spotlight } from "./LeaderboardPoster";
 
 /**
  * 2:3 portrait leaderboard (owner, Dec 3) with "live" metal: gold / silver / bronze frames that shine,
@@ -279,25 +279,25 @@ export const LeaderboardTall = ({ month, still = false }: { month: string; still
   const gap = 16;
   const w1 = 468;
   const w2 = (inner - w1 - gap * 2) / 2;
-  const podBottom = 1040;
-  const h1 = 760;
-  const h2 = 650;
-  const h3 = 590;
+  const podBottom = 970;
+  const h1 = 700;
+  const h2 = 600;
+  const h3 = 545;
   // rising
   const risingLabel = podBottom + 28;
   const risingTop = risingLabel + 46;
   const cardGap = 18;
   const cardW = (inner - cardGap * 2) / 3;
-  const cardH = 320;
+  const cardH = 280;
   // list
-  const listLabel = risingTop + cardH + 24;
+  const listLabel = risingTop + cardH + 22;
   const listTop = listLabel + 46;
-  const cols = 3;
-  const chipGap = 14;
+  const cols = 6;
+  const chipGap = 12;
   const chipW = (inner - chipGap * (cols - 1)) / cols;
-  const chipH = 76;
+  const chipH = 212;
   const rows = Math.ceil((others.length + 1) / cols);
-  const rowStep = Math.min(86, (H - footerH - 24 - listTop - chipH) / Math.max(1, rows - 1));
+  const rowStep = Math.min(chipH + 12, (H - footerH - 24 - listTop - chipH) / Math.max(1, rows - 1));
 
   const x1 = P + w2 + gap;
   return (
@@ -367,7 +367,7 @@ export const LeaderboardTall = ({ month, still = false }: { month: string; still
       </Label>
       {Array.from({ length: others.length + 1 }).map((_, i) => (
         <div key={i} style={{ position: "absolute", left: P + (i % cols) * (chipW + chipGap), top: listTop + Math.floor(i / cols) * rowStep }}>
-          {i < others.length ? <NameChip e={others[i]} w={chipW} h={chipH} /> : <OpenChip w={chipW} h={chipH} />}
+          {i < others.length ? <RisingCard e={others[i]} w={chipW} h={chipH} /> : <OpenSlot w={chipW} h={chipH} />}
         </div>
       ))}
 
