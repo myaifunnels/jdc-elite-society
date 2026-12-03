@@ -538,3 +538,33 @@
     letter-spacing: 0.12em;
   }
 }
+
+/* ---------- JDC Elite Society logo (chrome lockup, ~3.2:1) ---------- */
+
+.brand-logo .brand-logo-elite {
+  display: block;
+  height: 2.75rem;
+  width: auto;
+  max-width: min(12rem, 46vw);
+  object-fit: contain;
+}
+
+.site-footer .brand-logo .brand-logo-elite {
+  height: 3.6rem;
+  max-width: min(14rem, 70vw);
+}
+
+.auth-fullscreen-brand .brand-logo .brand-logo-elite {
+  height: 3.2rem;
+}
+
+.dashboard-sidebar-brand .brand-logo .brand-logo-elite {
+  height: 2.4rem;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .site-header .brand-logo .brand-logo-elite {
+    height: 2.3rem;
+  }
+}

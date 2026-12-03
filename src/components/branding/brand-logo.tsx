@@ -3,16 +3,17 @@
 import { useState } from "react";
 
 import { JdcWordmark } from "@/components/branding/jdc-wordmark";
-import { BRAND_LOGO_BLUE_URL, BRAND_LOGO_WHITE_URL } from "@/lib/branding";
 import { cn } from "@/lib/utils";
 
+/** The JDC Elite Society logo (chrome JDC, ELITE, SOCIETY lockup), self-hosted so it never breaks. */
+export const ELITE_LOGO_SRC = "/brand/jdc-elite-society-logo-web.webp";
+
 /**
- * The JDC mark in both colorways. The white version shows on dark themes, the blue version on light
- * ones (toggled in CSS by the `.dark` class on <html>, so there is no flash). `onDark` pins it to the
- * white version for surfaces that are always dark (hero overlays, the Elite landing pages).
+ * The JDC Elite Society logo, used everywhere the site shows its brand (header, footer, dashboard,
+ * sign-in). The same artwork reads on dark and light surfaces, so `onDark` only adds a class.
  */
 export function BrandLogo({
-  alt = "Coach JDC",
+  alt = "JDC Elite Society",
   onDark = false,
   compact = false,
   className,
@@ -29,21 +30,11 @@ export function BrandLogo({
     <span className={cn("brand-logo", onDark && "is-on-dark", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        className="brand-logo-white site-logo-image"
-        src={BRAND_LOGO_WHITE_URL}
+        className="brand-logo-elite site-logo-image"
+        src={ELITE_LOGO_SRC}
         alt={alt}
-        width={188}
-        height={82}
-        onError={() => setFailed(true)}
-      />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        className="brand-logo-blue site-logo-image"
-        src={BRAND_LOGO_BLUE_URL}
-        alt=""
-        aria-hidden="true"
-        width={188}
-        height={82}
+        width={640}
+        height={201}
         onError={() => setFailed(true)}
       />
     </span>
