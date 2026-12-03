@@ -100,8 +100,8 @@ export const POSTERS: PosterSpec[] = [
   { ...since("amira", "2026-11-27"), spotlight: true },
   // Amira's 5th November direct (paid + recorded in the Nov 30 nightly sync). Owner's new photo.
   { ...since("amira", "2026-11-30"), spotlight: true },
-  // Rowena's first card: photo from the owner Nov 30 (first direct Nov 28).
-  { ...since("rowena", "2026-11-30"), spotlight: true },
+  // Rowena's first card: photo from the owner Nov 30. Dated by her lead's signup (Michael Villalobos, Nov 28) per owner (Dec 3).
+  { ...since("rowena", "2026-11-28"), spotlight: true },
   // Richard's first card: 2 directs Nov 30, photo from the owner Dec 3 (owner: add him, then post).
   { ...since("richard", "2026-11-30"), spotlight: true },
 ];
