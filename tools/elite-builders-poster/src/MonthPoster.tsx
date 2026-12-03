@@ -1,6 +1,6 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { RecapSpec, monthName, rankingFor } from "./roster";
-import { BRAND, DISPLAY, GOLD, GoldText, Grain, INK, LABEL, OpenSlot, Stars, Tile, fontFaces, layoutGrid } from "./Poster";
+import { BRAND, CROWN_EVERY, Crown, DISPLAY, GOLD, GoldText, Grain, INK, LABEL, OpenSlot, Stars, Tile, fontFaces, layoutGrid } from "./Poster";
 
 const W = 1080;
 const H = 1350;
@@ -29,7 +29,8 @@ export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
   const gridH = H - FOOTER_H - 14 - restY - headH - 8;
   const gridW = W - PAD * 2;
   const grid = layoutGrid(rest.length, gridW, gridH, 12);
-  const openSlots = grid.cols * grid.rows - rest.length;
+  // Owner (Nov 26): only one "+ YOUR NAME COULD BE HERE" slot.
+  const openSlots = Math.min(1, grid.cols * grid.rows - rest.length);
 
   const lg = 18;
   const ltw = Math.min(300, (gridW - 4 - 40 - lg * (leaders.length - 1)) / leaders.length);
@@ -59,6 +60,12 @@ export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
         <div style={{ fontFamily: LABEL, fontWeight: 600, fontSize: 20, letterSpacing: 5, color: "#9db4ff", marginTop: 8, display: "flex", alignItems: "center", gap: 10 }}>
           {spec.range ?? spec.months[0].slice(0, 4)} · {builders.length} BUILDERS · {total} DIRECTS ·
           <Stars n={1} size={18} />= 1 DIRECT
+          {builders.some((x) => x.n >= CROWN_EVERY) && (
+            <>
+              {" · "}
+              <Crown size={22} k={9} />= {CROWN_EVERY} DIRECTS
+            </>
+          )}
         </div>
       </div>
 

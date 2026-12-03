@@ -14,7 +14,7 @@ export const Root = () => (
       <Still key={m.id} id={m.id} component={MonthPoster} width={1080} height={1350} defaultProps={{ spec: m }} />
     ))}
     {TOP_POSTERS.map((m) => (
-      <Still key={m.id} id={m.id} component={TopPoster} width={1080} height={1350} defaultProps={{ month: m.month }} />
+      <Still key={m.id} id={m.id} component={TopPoster} width={1080} height={1350} defaultProps={{ month: m.month, count: m.count }} />
     ))}
     {PANEL_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={PanelPoster} width={1080} height={1350} defaultProps={{ spec: m }} />

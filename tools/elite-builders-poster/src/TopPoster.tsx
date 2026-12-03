@@ -1,6 +1,6 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { monthName, monthRanking } from "./roster";
-import { BRAND, DEEP, DISPLAY, GOLD, GoldText, Grain, INK, LABEL, OpenSlot, Stars, Tile, fontFaces } from "./Poster";
+import { BRAND, CROWN_EVERY, Crown, DEEP, DISPLAY, GOLD, GoldText, Grain, INK, LABEL, OpenSlot, Stars, Tile, fontFaces } from "./Poster";
 
 const W = 1080;
 const H = 1350;
@@ -29,9 +29,9 @@ const RankBadge = ({ rank, size }: { rank: number; size: number }) => (
   </div>
 );
 
-/** Top 5 builders of a month: #1 in a big hero panel, #2-#5 below. Counts that month's directs only. */
-export const TopPoster = ({ month }: { month: string }) => {
-  const top = monthRanking(month).slice(0, 5);
+/** Top N (default 5) builders of a month: #1 in a big hero panel, the rest in one row below. Counts that month's directs only. */
+export const TopPoster = ({ month, count = 5 }: { month: string; count?: number }) => {
+  const top = monthRanking(month).slice(0, count);
   const ranks = top.map((x) => 1 + top.filter((y) => y.n > x.n).length);
   const leaders = top.filter((_, i) => ranks[i] === 1);
   const tied = leaders.length > 1;
@@ -44,7 +44,8 @@ export const TopPoster = ({ month }: { month: string }) => {
   const heroH = 520;
   const rowTop = heroTop + heroH + 24;
   const gap = 14;
-  const tileW = (W - PAD * 2 - gap * 3) / 4;
+  const cols = count - 1;
+  const tileW = (W - PAD * 2 - gap * (cols - 1)) / cols;
   const ctaH = 84;
   const tileH = H - FOOTER_H - ctaH - 22 - rowTop - 16;
   const hb = first.b;
@@ -65,7 +66,7 @@ export const TopPoster = ({ month }: { month: string }) => {
         <Img src={staticFile("logo.png")} style={{ position: "absolute", right: 0, top: 0, width: 138 }} />
         <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
           <div style={{ fontFamily: DISPLAY, fontSize: 112, lineHeight: 0.95, color: "#fff", letterSpacing: 2, textShadow: `0 0 36px rgba(41,98,255,.55)` }}>
-            TOP 5
+            TOP {count}
           </div>
         </div>
         <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 38, letterSpacing: 9, color: "#fff", marginTop: 6 }}>
@@ -74,6 +75,12 @@ export const TopPoster = ({ month }: { month: string }) => {
         <div style={{ fontFamily: LABEL, fontWeight: 600, fontSize: 20, letterSpacing: 5, color: "#9db4ff", marginTop: 8, display: "flex", alignItems: "center", gap: 10 }}>
           {mon} {month.slice(0, 4)} DIRECTS ONLY ·
           <Stars n={1} size={18} />= 1 DIRECT
+          {top.some((x) => x.n >= CROWN_EVERY) && (
+            <>
+              {" · "}
+              <Crown size={22} k={9} />= {CROWN_EVERY} DIRECTS
+            </>
+          )}
         </div>
       </div>
 
@@ -177,12 +184,12 @@ export const TopPoster = ({ month }: { month: string }) => {
         <div key={x.b.id} style={{ position: "absolute", left: PAD + i * (tileW + gap), top: rowTop, width: tileW, height: tileH }}>
           <Tile b={{ ...x.b, since: x.first }} date={x.reached} w={tileW} h={tileH} stars={x.n} />
           <div style={{ position: "absolute", right: -8, top: -12 }}>
-            <RankBadge rank={restRank(i)} size={54} />
+            <RankBadge rank={restRank(i)} size={cols > 4 ? 48 : 54} />
           </div>
         </div>
       ))}
 
-      {Array.from({ length: Math.max(0, 4 - rest.length) }).map((_, i) => (
+      {Array.from({ length: Math.max(0, cols - rest.length) }).map((_, i) => (
         <div key={`open-${i}`} style={{ position: "absolute", left: PAD + (rest.length + i) * (tileW + gap), top: rowTop, width: tileW, height: tileH }}>
           <OpenSlot w={tileW} h={tileH} />
         </div>
@@ -210,7 +217,7 @@ export const TopPoster = ({ month }: { month: string }) => {
           letterSpacing: 3,
         }}
       >
-        REFER A PARTNER · <GoldText>DECEMBER&apos;S TOP 5 COULD BE YOU</GoldText>
+        REFER A PARTNER · <GoldText>DECEMBER&apos;S TOP {count} COULD BE YOU</GoldText>
       </div>
 
       <div

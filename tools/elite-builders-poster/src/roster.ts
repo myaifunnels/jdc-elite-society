@@ -144,7 +144,11 @@ export const MONTH_POSTERS: RecapSpec[] = [
   { id: "all-time", months: ["2026-10", "2026-11"], title: "ALL TIME", tag: "SINCE OCTOBER", range: "2026" },
 ];
 /** Top-5-of-the-month posters (same ranking, first five). */
-export const TOP_POSTERS = [{ id: "2026-11-top5", month: "2026-11" }];
+export const TOP_POSTERS: { id: string; month: string; count?: number }[] = [
+  { id: "2026-11-top5", month: "2026-11" },
+  // Owner (Dec 3): Top 6 for November (three builders tied on 2 directs; ties go to who reached it first).
+  { id: "2026-11-top6", month: "2026-11", count: 6 },
+];
 
 /**
  * Panel posters (owner's "October Leaderboard" layout): one tall photo panel per builder, name plate below.
