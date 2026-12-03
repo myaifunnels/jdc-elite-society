@@ -56,13 +56,15 @@ export const ROSTER: Builder[] = [
   // No photo yet: shows initials in the line-up; no solo card until her picture arrives.
   { id: "eva", first: "Eva", last: "Prieto", directs: ["2026-11-21"] },
   // First direct Gorgonio Reambillo Jr. (payment recorded Nov 23).
-  { id: "grace", first: "Grace", last: "Guatlo", directs: ["2026-11-22"], photo: "builders/grace.png", face: { cx: 0.523, eye: 0.279, chin: 0.429 } },
+  // Dec 3: Maria Socorro Duya (signup Dec 3 4:48 PM Manila, paid Dec 3).
+  { id: "grace", first: "Grace", last: "Guatlo", directs: ["2026-11-22", "2026-12-03"], photo: "builders/grace.png", face: { cx: 0.523, eye: 0.279, chin: 0.429 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // First direct Rodulfo Escobido (Nov 23; owner said to treat it as approved).
   // October-only builders (order dates; payments were logged Nov 3). Photos from the owner, Nov 23.
   // Rodel Almeda (Oct 16) left off at the owner's request (Nov 23).
   { id: "jedh", first: "Jedh", last: "Marcus Mamangon", directs: ["2026-10-10"], photo: "builders/jedh.png", face: { cx: 0.55, eye: 0.12, chin: 0.27 } },
   { id: "francis", first: "Francis", last: "Joel Ishikawa Agor", directs: ["2026-10-16"], photo: "builders/francis.png", face: { cx: 0.409, eye: 0.259, chin: 0.432 } },
-  { id: "daniel", first: "Daniel", last: "Malicdem", directs: ["2026-10-19"], photo: "builders/daniel.png", face: { cx: 0.473, eye: 0.253, chin: 0.425 } },
+  // Dec 2: Jayson Carlos (signup Dec 2 6:21 PM Manila). Order carries Francis's am_id but he first came via daniel9286; owner moved it to Daniel (Dec 3).
+  { id: "daniel", first: "Daniel", last: "Malicdem", directs: ["2026-10-19", "2026-12-02"], photo: "builders/daniel.png", face: { cx: 0.473, eye: 0.253, chin: 0.425 } },
   { id: "michelle", first: "Michelle", last: "Escobido", directs: ["2026-11-23"], photo: "builders/michelle.png", face: { cx: 0.519, eye: 0.166, chin: 0.270 } },
   // First direct Alfred Capuyan (Nov 24). Payment still in verification; owner said to treat it as approved for the card (Nov 24).
   { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26"], photo: "builders/randy.png", face: { cx: 0.437, eye: 0.268, chin: 0.434 } },
@@ -73,6 +75,8 @@ export const ROSTER: Builder[] = [
   { id: "lucy", first: "Jaymie", last: "Gonzales", directs: ["2026-11-30"], photo: "builders/lucy.png", face: { cx: 0.475, eye: 0.37, chin: 0.577 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // Reynante Flores (floresreynante764@, am_id reynante3625): leads came via his Duplication Season link by mistake; owner Dec 3 moved them to Elite.
   { id: "reynante", first: "Reynante", last: "Flores", directs: ["2026-11-21", "2026-11-22"], photo: "builders/reynante.png", face: { cx: 0.475, eye: 0.244, chin: 0.334 }, hero: { height: 1, x: 0, y: 0, fade: true } },
+  // Marilou Mendoza (am_id marilou2902). First Elite direct Antonio Mendoza (signup Dec 3 8:37 PM Manila, paid Dec 3). Photo from the owner Dec 4 (AI Connect portrait, cropped to her).
+  { id: "marilou", first: "Marilou", last: "Mendoza", directs: ["2026-12-03"], photo: "builders/marilou.png", face: { cx: 0.36, eye: 0.286, chin: 0.488 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
@@ -87,7 +91,8 @@ export const monthName = (iso: string) => MONTHS_LONG[Number(iso.slice(5, 7)) - 
 /** One poster per builder-of-the-day. Add a line here, then `npm run render`. */
 /** `chip` replaces the default "TODAY · NOV xx" label above the name (e.g. for a builder with no new direct that day). */
 /** `spotlight` adds a soft light backdrop behind the builder of the day (owner, Nov 25). */
-export type PosterSpec = { id: string; date: string; builder: string; chip?: string; spotlight?: boolean };
+/** `xmas` = Christmas look (December cards); `monthStars` = stars count only the card month's directs. */
+export type PosterSpec = { id: string; date: string; builder: string; chip?: string; spotlight?: boolean; xmas?: boolean; monthStars?: boolean };
 
 const since = (id: string, date: string) => {
   const b = ROSTER.find((x) => x.id === id)!;
@@ -116,6 +121,14 @@ export const POSTERS: PosterSpec[] = [
   { ...since("rad", "2026-11-30"), spotlight: true },
   { ...since("lucy", "2026-11-30"), spotlight: true },
   { ...since("reynante", "2026-11-22"), spotlight: true },
+  // December cards (owner, Dec 4): Christmas look, December directs only, dated by the lead's signup day.
+  ...(
+    [
+      ["daniel", "2026-12-02"],
+      ["grace", "2026-12-03"],
+      ["marilou", "2026-12-03"],
+    ] as const
+  ).map(([id, date]) => ({ ...since(id, date), spotlight: true, xmas: true, monthStars: true })),
 ];
 
 /**

@@ -1,5 +1,6 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { Builder, ROSTER, joinedBy, monthName, shortDate, starsOn } from "./roster";
+import { Bauble, Bokeh, Drifts, LightString, Snow, Snowflake, XMAS_RED } from "./Christmas";
 
 // Brand (JDC cobalt / chrome, dark mode)
 export const BRAND = "#2962ff";
@@ -185,7 +186,7 @@ export const Tile = ({ b, date, w, h, stars }: { b: Builder; date: string; w: nu
 
 /** Line-up tile in the same look as the featured builder (owner, Nov 30): blue spotlight panel, no gold frame,
  *  date chip above the name, big name, stars. Faces use the same one-scale framing as Tile. */
-export const PanelTile = ({ b, date, w, h, stars }: { b: Builder; date: string; w: number; h: number; stars?: number }) => {
+export const PanelTile = ({ b, date, w, h, stars, chipDate }: { b: Builder; date: string; w: number; h: number; stars?: number; chipDate?: string }) => {
   const s = w / 180;
   const photoH = h * 0.72;
   const face = b.face ?? { cx: 0.5, eye: 0.25, chin: 0.4 };
@@ -228,7 +229,7 @@ export const PanelTile = ({ b, date, w, h, stars }: { b: Builder; date: string; 
             boxShadow: "0 3px 10px rgba(41,98,255,.45)",
           }}
         >
-          {shortDate(b.since ?? b.directs[0])}
+          {shortDate(chipDate ?? b.since ?? b.directs[0])}
         </div>
         <div style={{ fontFamily: DISPLAY, fontSize: 36 * s, lineHeight: 1, letterSpacing: 0.5, marginTop: 5 * s }}>{b.first.toUpperCase()}</div>
         <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 13 * s, letterSpacing: 2.5 * s, color: "#dfe6ff", margin: `${3 * s}px 0 ${6 * s}px` }}>
@@ -268,7 +269,23 @@ export const OpenSlot = ({ w, h }: { w: number; h: number }) => {
   );
 };
 
-export const Poster = ({ date, builder, chip, spotlight }: { date: string; builder: string; chip?: string; spotlight?: boolean }) => {
+export const Poster = ({
+  date,
+  builder,
+  chip,
+  spotlight,
+  xmas,
+  monthStars,
+}: {
+  date: string;
+  builder: string;
+  chip?: string;
+  spotlight?: boolean;
+  /** Christmas look (owner, Dec 4 2026). */
+  xmas?: boolean;
+  /** Stars count only this month's directs (owner rule: a month card counts that month's leads only). */
+  monthStars?: boolean;
+}) => {
   const star = ROSTER.find((b) => b.id === builder);
   if (!star) throw new Error(`Unknown builder ${builder}`);
   // The card is a month card ("NOVEMBER"), so only builders with a direct in that month so far.
@@ -283,8 +300,9 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
     if (da !== db) return da < db ? 1 : -1;
     return ROSTER.indexOf(b) - ROSTER.indexOf(a);
   });
-  const totalDirects = everyone.reduce((n, b) => n + starsOn(b, date), 0);
-  const heroStars = starsOn(star, date);
+  const st = (b: Builder) => (monthStars ? b.directs.filter((d) => d.startsWith(month) && d <= date).length : starsOn(b, date));
+  const totalDirects = everyone.reduce((n, b) => n + st(b), 0);
+  const heroStars = st(star);
 
   const bodyTop = HEADER_H + 18;
   const bodyH = H - bodyTop - FOOTER_H - 14;
@@ -308,18 +326,36 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
                        linear-gradient(180deg, #050b24 0%, ${INK} 55%, #000 100%)`,
         }}
       />
+      {xmas && (
+        <>
+          <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 30% at 15% 100%, rgba(215,38,61,.16), transparent 70%), radial-gradient(ellipse 45% 25% at 90% 0%, rgba(57,217,138,.10), transparent 70%)" }} />
+          <Snow w={W} h={H} n={170} seed={3} />
+          <Bauble x={640} len={58} r={17} color="#d7263d" k={1} />
+          <Bauble x={716} len={96} r={21} color="#f6c845" k={2} />
+          <Bauble x={796} len={44} r={15} color="#2962ff" k={3} />
+          <LightString w={W} y={2} swags={4} sag={16} />
+        </>
+      )}
 
       {/* header */}
       <div style={{ position: "absolute", top: 34, left: PAD, right: PAD, height: HEADER_H - 34 }}>
         <Img src={staticFile("logo.png")} style={{ position: "absolute", right: 0, top: 0, width: 138 }} />
-        <div style={{ fontFamily: DISPLAY, fontSize: 104, lineHeight: 0.95, color: "#fff", letterSpacing: 2, textShadow: `0 0 36px rgba(41,98,255,.55)` }}>
+        <div style={{ fontFamily: DISPLAY, fontSize: 104, lineHeight: 0.95, color: "#fff", letterSpacing: 2, textShadow: `0 0 36px rgba(41,98,255,.55)`, display: "flex", alignItems: "center", gap: 14 }}>
           {monthName(date)}
+          {xmas && <Snowflake size={54} />}
         </div>
-        <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 36, letterSpacing: 9, color: "#fff", marginTop: 6 }}>ELITE BUILDERS</div>
+        <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 36, letterSpacing: 9, color: "#fff", marginTop: 6, display: "flex", alignItems: "center", gap: 14 }}>
+          ELITE BUILDERS
+          {xmas && (
+            <span style={{ fontSize: 18, letterSpacing: 4, padding: "4px 12px", borderRadius: 4, background: XMAS_RED, border: "1.5px solid #f6c845", transform: "skewX(-10deg)", display: "inline-block" }}>
+              CHRISTMAS EDITION
+            </span>
+          )}
+        </div>
         <div style={{ fontFamily: LABEL, fontWeight: 600, fontSize: 20, letterSpacing: 5, color: "#9db4ff", marginTop: 6, display: "flex", alignItems: "center", gap: 10 }}>
-          {date.slice(0, 4)} · {everyone.length} BUILDERS ·
+          {date.slice(0, 4)} · {everyone.length} BUILDER{everyone.length === 1 ? "" : "S"} ·
           <Stars n={1} size={18} />= 1 DIRECT
-          {everyone.some((b) => starsOn(b, date) >= CROWN_EVERY) && (
+          {everyone.some((b) => st(b) >= CROWN_EVERY) && (
             <>
               {" · "}
               <Crown size={22} k={9} />= {CROWN_EVERY} DIRECTS
@@ -341,6 +377,12 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
         />
         <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(0,0,0,.75) 100%)" }} />
         <Grain opacity={0.22} />
+        {xmas && (
+          <>
+            <Bokeh w={LEFT_W} h={bodyH} />
+            <Snow w={LEFT_W} h={bodyH} n={60} seed={11} opacity={0.8} />
+          </>
+        )}
         {spotlight && (
           <>
             {/* soft light from above, falling behind the builder */}
@@ -406,7 +448,8 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
             style={{
               display: "inline-block",
               padding: "5px 16px",
-              background: BRAND,
+              background: xmas ? XMAS_RED : BRAND,
+              border: xmas ? "1.5px solid #f6c845" : undefined,
               fontFamily: LABEL,
               fontWeight: 700,
               fontSize: 22,
@@ -447,7 +490,7 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
           }}
         >
           {lineup.map((b) => (
-            <PanelTile key={b.id} b={b} date={date} w={grid.tw} h={grid.th} />
+            <PanelTile key={b.id} b={b} date={date} w={grid.tw} h={grid.th} stars={st(b)} chipDate={monthStars ? b.directs.find((d) => d.startsWith(month)) : undefined} />
           ))}
           {Array.from({ length: openSlots }).map((_, i) => (
             <OpenSlot key={`open-${i}`} w={grid.tw} h={grid.th} />
@@ -492,6 +535,7 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
         </div>
       </div>
 
+      {xmas && <Drifts w={W} h={120} />}
       {/* footer */}
       <div
         style={{
@@ -510,7 +554,7 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
           color: "#fff",
         }}
       >
-        JDC ELITE SOCIETY
+        {xmas ? "MERRY CHRISTMAS · JDC ELITE SOCIETY" : "JDC ELITE SOCIETY"}
       </div>
       <Grain opacity={0.06} />
     </AbsoluteFill>

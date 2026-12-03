@@ -10,7 +10,7 @@ import { LeaderboardLandscape, LeaderboardPoster } from "./LeaderboardPoster";
 export const Root = () => (
   <>
     {POSTERS.map((p) => (
-      <Still key={p.id} id={p.id} component={Poster} width={1080} height={1350} defaultProps={{ date: p.date, builder: p.builder, chip: p.chip, spotlight: p.spotlight }} />
+      <Still key={p.id} id={p.id} component={Poster} width={1080} height={1350} defaultProps={{ date: p.date, builder: p.builder, chip: p.chip, spotlight: p.spotlight, xmas: p.xmas, monthStars: p.monthStars }} />
     ))}
     {MONTH_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={MonthPoster} width={1080} height={1350} defaultProps={{ spec: m }} />
