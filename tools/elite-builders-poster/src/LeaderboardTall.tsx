@@ -1,5 +1,5 @@
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { monthName, monthRanking } from "./roster";
+import { monthName, rankingFor } from "./roster";
 import { BRAND, CROWN_EVERY, Crown, DISPLAY, GoldText, Grain, INK, LABEL, OpenSlot, Stars, fontFaces } from "./Poster";
 import { Entry, FacePhoto, Label, RisingCard, Spotlight } from "./LeaderboardPoster";
 
@@ -261,17 +261,30 @@ const MedalCard = ({ e, rank, w, h, frame }: { e: Entry; rank: Rank; w: number; 
   );
 };
 
-export const LeaderboardTall = ({ month, still = false }: { month: string; still?: boolean }) => {
+/** `months` ranks several months together (all-time board); `title` replaces the month name, `footer` the bottom line. */
+export const LeaderboardTall = ({
+  month,
+  still = false,
+  months,
+  title,
+  footer,
+}: {
+  month: string;
+  still?: boolean;
+  months?: string[];
+  title?: string;
+  footer?: string;
+}) => {
   const f = useCurrentFrame();
   const frame = still ? Math.round(LOOP * 0.33) : f;
   const { width: W, height: H } = useVideoConfig();
   const P = 56;
   const inner = W - P * 2;
-  const all = monthRanking(month);
+  const all = rankingFor(months ?? [month]);
   const top3 = all.slice(0, 3);
   const next3 = all.slice(3, 6);
   const others = all.slice(6);
-  const mon = monthName(`${month}-01`);
+  const mon = title ?? monthName(`${month}-01`);
   const totalDirects = all.reduce((t, x) => t + x.n, 0);
 
   const footerH = 66;
@@ -292,11 +305,18 @@ export const LeaderboardTall = ({ month, still = false }: { month: string; still
   // list
   const listLabel = risingTop + cardH + 22;
   const listTop = listLabel + 46;
-  const cols = 6;
+  // 6 per row; more columns (smaller cards) only when the rows would not fit.
   const chipGap = 12;
-  const chipW = (inner - chipGap * (cols - 1)) / cols;
-  const chipH = 212;
-  const rows = Math.ceil((others.length + 1) / cols);
+  const listAvail = H - footerH - 24 - listTop;
+  let cols = 6;
+  const sizeFor = (c: number) => {
+    const w = (inner - chipGap * (c - 1)) / c;
+    const h = Math.min(212, w * 1.55);
+    const r = Math.ceil((others.length + 1) / c);
+    return { w, h, r, fits: r * h + (r - 1) * 12 <= listAvail };
+  };
+  while (!sizeFor(cols).fits && cols < 10) cols++;
+  const { w: chipW, h: chipH, r: rows } = sizeFor(cols);
   const rowStep = Math.min(chipH + 12, (H - footerH - 24 - listTop - chipH) / Math.max(1, rows - 1));
 
   const x1 = P + w2 + gap;
@@ -363,7 +383,7 @@ export const LeaderboardTall = ({ month, still = false }: { month: string; still
 
       {/* everyone else */}
       <Label left={P} top={listLabel} width={inner}>
-        ALSO ELITE IN <GoldText>{mon}</GoldText>
+        {title ? <>ALSO ELITE · <GoldText>{mon}</GoldText></> : <>ALSO ELITE IN <GoldText>{mon}</GoldText></>}
       </Label>
       {Array.from({ length: others.length + 1 }).map((_, i) => (
         <div key={i} style={{ position: "absolute", left: P + (i % cols) * (chipW + chipGap), top: listTop + Math.floor(i / cols) * rowStep }}>
@@ -391,7 +411,7 @@ export const LeaderboardTall = ({ month, still = false }: { month: string; still
           background: "linear-gradient(180deg, rgba(13,54,217,.28), rgba(1,3,9,.95))",
         }}
       >
-        REFER A PARTNER · <GoldText>DECEMBER&apos;S LEADERBOARD COULD BE YOU</GoldText>
+        REFER A PARTNER · <GoldText>{footer ?? "DECEMBER'S LEADERBOARD COULD BE YOU"}</GoldText>
       </div>
       <Grain opacity={0.06} />
     </AbsoluteFill>

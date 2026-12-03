@@ -165,6 +165,10 @@ export const TOP_POSTERS: { id: string; month: string; count?: number }[] = [
 
 /** Month leaderboard (owner, Dec 3): #1/#2/#3 podium, the next three in a row, everyone else listed. */
 export const LEADERBOARD_POSTERS: { id: string; month: string }[] = [{ id: "2026-11-leaderboard", month: "2026-11" }];
+/** All-time leaderboard (owner, Dec 4): every month except the current one (October + November), 2:3 + live MP4. */
+export const ALL_TIME_LEADERBOARDS: { id: string; months: string[]; title: string; footer: string }[] = [
+  { id: "all-time-leaderboard", months: ["2026-10", "2026-11"], title: "ALL TIME", footer: "YOUR NAME COULD BE ON THIS BOARD" },
+];
 
 /**
  * Panel posters (owner's "October Leaderboard" layout): one tall photo panel per builder, name plate below.

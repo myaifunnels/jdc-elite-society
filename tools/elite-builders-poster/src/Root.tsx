@@ -2,7 +2,7 @@ import { Composition, Still } from "remotion";
 import { LOOP, LeaderboardTall } from "./LeaderboardTall";
 import { Poster } from "./Poster";
 import { MonthPoster } from "./MonthPoster";
-import { LEADERBOARD_POSTERS, MONTH_POSTERS, PANEL_POSTERS, POSTERS, TOP_POSTERS } from "./roster";
+import { ALL_TIME_LEADERBOARDS, LEADERBOARD_POSTERS, MONTH_POSTERS, PANEL_POSTERS, POSTERS, TOP_POSTERS } from "./roster";
 import { PanelPoster } from "./PanelPoster";
 import { TopPoster } from "./TopPoster";
 import { LeaderboardLandscape, LeaderboardPoster } from "./LeaderboardPoster";
@@ -32,6 +32,12 @@ export const Root = () => (
     ))}
     {LEADERBOARD_POSTERS.map((m) => (
       <Composition key={`${m.id}-2x3-live`} id={`${m.id}-2x3-live`} component={LeaderboardTall} width={1280} height={1920} fps={30} durationInFrames={LOOP * 2} defaultProps={{ month: m.month, still: false }} />
+    ))}
+    {ALL_TIME_LEADERBOARDS.map((m) => (
+      <Still key={`${m.id}-2x3`} id={`${m.id}-2x3`} component={LeaderboardTall} width={1280} height={1920} defaultProps={{ month: m.months[m.months.length - 1], months: m.months, title: m.title, footer: m.footer, still: true }} />
+    ))}
+    {ALL_TIME_LEADERBOARDS.map((m) => (
+      <Composition key={`${m.id}-2x3-live`} id={`${m.id}-2x3-live`} component={LeaderboardTall} width={1280} height={1920} fps={30} durationInFrames={LOOP * 2} defaultProps={{ month: m.months[m.months.length - 1], months: m.months, title: m.title, footer: m.footer, still: false }} />
     ))}
     {PANEL_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={PanelPoster} width={1080} height={1350} defaultProps={{ spec: m }} />
