@@ -69,7 +69,7 @@ export const ROSTER: Builder[] = [
   { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.228, chin: 0.387 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
   // Richard Vhal Abalorio (GHL am_id richard6781). Directs Krizzia Faye Abalorio + Rey Alima (orders Nov 30, paid + approved Nov 30). Photo from the owner Dec 3.
   // Lucy Jaymie Gonzales (am_id lucyjaymie5087). First direct Liza Juaymah Valencia (signup Nov 30 10:47 PM, verified in 2K Buyers). Photo from the owner Dec 3 (2nd photo, close selfie).
-  { id: "lucy", first: "Lucy", last: "Gonzales", directs: ["2026-11-30"], photo: "builders/lucy.png", face: { cx: 0.475, eye: 0.37, chin: 0.577 }, hero: { height: 1, x: 0, y: 0, fade: true } },
+  { id: "lucy", first: "Jaymie", last: "Gonzales", directs: ["2026-11-30"], photo: "builders/lucy.png", face: { cx: 0.475, eye: 0.37, chin: 0.577 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
