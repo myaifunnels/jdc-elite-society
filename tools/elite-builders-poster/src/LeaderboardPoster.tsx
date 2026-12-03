@@ -303,14 +303,14 @@ export const LeaderboardPoster = ({ month }: { month: string }) => {
 
 /** Tall card for the next builders after the podium (no rank number, owner Dec 3). */
 export const RisingCard = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
-  const s = Math.min(w / 220, h / 330);
+  const s = Math.min(w / 220, h / 260);
   const photoH = h * 0.7;
   return (
     <div style={{ position: "relative", width: w, height: h, borderRadius: 14, padding: 2, background: "linear-gradient(160deg, rgba(157,180,255,.9), rgba(41,98,255,.55) 45%, rgba(246,200,69,.7))", boxShadow: "0 10px 26px rgba(0,0,0,.6)" }}>
       <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 12, overflow: "hidden", background: "#000" }}>
         <Spotlight strength={0.45} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "100%", overflow: "hidden", filter: "drop-shadow(-2px 0 5px rgba(150,190,255,.3))" }}>
-          <FacePhoto b={e.b} head={Math.min(w * 0.2, h * 0.14)} eyeY={photoH * 0.36} cx={w / 2} />
+          <FacePhoto b={e.b} head={Math.min(w * 0.2, h * 0.18)} eyeY={photoH * 0.3} cx={w / 2} />
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.5, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.88) 45%, #000 100%)" }} />
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 14 * s, textAlign: "center", color: "#fff" }}>

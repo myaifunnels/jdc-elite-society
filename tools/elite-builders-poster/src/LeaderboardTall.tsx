@@ -74,6 +74,127 @@ const MedalBadge = ({ rank, size, frame }: { rank: Rank; size: number; frame: nu
   );
 };
 
+/** Laurel wreath in the medal's metal, drawn around a rank badge. */
+const Laurel = ({ rank, size }: { rank: Rank; size: number }) => {
+  const id = `laurel${rank}`;
+  const c = size / 2;
+  const R = size * 0.4;
+  const leaves: { x: number; y: number; a: number; side: number }[] = [];
+  const n = 8;
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < n; i++) {
+      // from the bottom (90deg) up to 30deg short of the top, on each side
+      const t = 90 + side * (18 + (i * (180 - 18 - 48)) / (n - 1));
+      const r = (t * Math.PI) / 180;
+      leaves.push({ x: c + R * Math.cos(r), y: c + R * Math.sin(r), a: t + side * 70, side });
+    }
+  }
+  const stops = { 1: ["#fff3b8", "#d4a12a", "#7a560c"], 2: ["#ffffff", "#a9b2bf", "#4f5562"], 3: ["#ffd2a8", "#b0682e", "#4a2610"] }[rank];
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ filter: `drop-shadow(0 0 8px rgba(${METAL[rank].glow},.55))` }}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={stops[0]} />
+          <stop offset=".5" stopColor={stops[1]} />
+          <stop offset="1" stopColor={stops[2]} />
+        </linearGradient>
+      </defs>
+      {[-1, 1].map((side) => (
+        <path
+          key={side}
+          d={`M ${c} ${c + R * 1.02} A ${R} ${R} 0 0 ${side === 1 ? 0 : 1} ${c + side * R * Math.cos((42 * Math.PI) / 180)} ${c - R * Math.sin((42 * Math.PI) / 180)}`}
+          stroke={`url(#${id})`}
+          strokeWidth={size * 0.018}
+          fill="none"
+        />
+      ))}
+      {leaves.map((l, i) => (
+        <ellipse key={i} cx={l.x} cy={l.y} rx={size * 0.075} ry={size * 0.03} transform={`rotate(${l.a} ${l.x} ${l.y})`} fill={`url(#${id})`} stroke="rgba(0,0,0,.35)" strokeWidth={0.6} />
+      ))}
+    </svg>
+  );
+};
+
+/** Metal L-brackets on the four corners of a medal card. */
+const Corners = ({ rank, w, h, frame }: { rank: Rank; w: number; h: number; frame: number }) => {
+  const L = rank === 1 ? 58 : 44;
+  const t = rank === 1 ? 7 : 5;
+  const o = -11;
+  const p = sweep(frame, (rank - 1) * 10) * 170 - 35;
+  const bg = `linear-gradient(115deg, transparent ${p - 20}%, rgba(255,255,255,.9) ${p}%, transparent ${p + 20}%), ${METAL[rank].frame}`;
+  const corner = (key: string, style: React.CSSProperties, rot: number) => (
+    <div key={key} style={{ position: "absolute", width: L, height: L, ...style, transform: `rotate(${rot}deg)`, filter: `drop-shadow(0 0 6px rgba(${METAL[rank].glow},.6))` }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: L, height: t, background: bg, borderRadius: t }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: t, height: L, background: bg, borderRadius: t }} />
+      <div style={{ position: "absolute", left: t + 5, top: t + 5, width: t * 1.4, height: t * 1.4, background: bg, transform: "rotate(45deg)" }} />
+    </div>
+  );
+  return (
+    <>
+      {corner("tl", { left: o, top: o }, 0)}
+      {corner("tr", { left: w - L - o, top: o }, 90)}
+      {corner("br", { left: w - L - o, top: h - L - o }, 180)}
+      {corner("bl", { left: o, top: h - L - o }, 270)}
+    </>
+  );
+};
+
+/** Falling gold / silver / bronze confetti behind the podium (moves in the video). */
+const Confetti = ({ W, top, bottom, frame }: { W: number; top: number; bottom: number; frame: number }) => {
+  const rnd = (i: number, k: number) => {
+    const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  const span = bottom - top;
+  return (
+    <>
+      {Array.from({ length: 46 }).map((_, i) => {
+        const rank = ((i % 3) + 1) as Rank;
+        const x = rnd(i, 1) * W;
+        const speed = 1 + (i % 2); // whole numbers so the 8s video loops without a jump
+        const y = top + ((rnd(i, 3) * span + (frame * speed * span) / (LOOP * 2)) % span);
+        const sz = 7 + rnd(i, 4) * 10;
+        const spin = rnd(i, 5) * 360 + frame * (rnd(i, 6) * 6 - 3);
+        const diamond = i % 4 === 0;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y,
+              width: diamond ? sz : sz * 0.45,
+              height: sz,
+              background: METAL[rank].frame,
+              transform: `rotate(${spin}deg) ${diamond ? "scaleY(1.4)" : ""}`,
+              opacity: 0.35 + rnd(i, 7) * 0.5,
+              boxShadow: `0 0 6px rgba(${METAL[rank].glow},.5)`,
+              borderRadius: diamond ? 1 : 2,
+            }}
+          />
+        );
+      })}
+    </>
+  );
+};
+
+/** Light rays fanning out behind #1. */
+const Rays = ({ cx, cy, frame }: { cx: number; cy: number; frame: number }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: cx - 900,
+      top: cy - 900,
+      width: 1800,
+      height: 1800,
+      transform: `rotate(${(frame / LOOP) * 12}deg)`,
+      background: `repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,226,140,.10) 0deg 5deg, transparent 5deg 15deg)`,
+      WebkitMaskImage: "radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 22%, transparent 48%)",
+      maskImage: "radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 22%, transparent 48%)",
+    }}
+  />
+);
+
 const MedalCard = ({ e, rank, w, h, frame }: { e: Entry; rank: Rank; w: number; h: number; frame: number }) => {
   const s = w / 300;
   const photoH = h * 0.66;
@@ -129,6 +250,10 @@ const MedalCard = ({ e, rank, w, h, frame }: { e: Entry; rank: Rank; w: number; 
           </div>
         </div>
       </div>
+      <Corners rank={rank} w={w} h={h} frame={frame} />
+      <div style={{ position: "absolute", left: "50%", top: -(rank === 1 ? 48 : 38) + (rank === 1 ? 48 : 38) - (rank === 1 ? 92 : 72), transform: "translateX(-50%)" }}>
+        <Laurel rank={rank} size={rank === 1 ? 184 : 144} />
+      </div>
       <div style={{ position: "absolute", left: "50%", top: -(rank === 1 ? 48 : 38), transform: "translateX(-50%)" }}>
         <MedalBadge rank={rank} size={rank === 1 ? 96 : 76} frame={frame} />
       </div>
@@ -154,25 +279,25 @@ export const LeaderboardTall = ({ month, still = false }: { month: string; still
   const gap = 16;
   const w1 = 468;
   const w2 = (inner - w1 - gap * 2) / 2;
-  const podBottom = 1080;
+  const podBottom = 1040;
   const h1 = 760;
   const h2 = 650;
   const h3 = 590;
   // rising
-  const risingLabel = podBottom + 30;
+  const risingLabel = podBottom + 28;
   const risingTop = risingLabel + 46;
   const cardGap = 18;
   const cardW = (inner - cardGap * 2) / 3;
-  const cardH = 340;
+  const cardH = 320;
   // list
-  const listLabel = risingTop + cardH + 26;
+  const listLabel = risingTop + cardH + 24;
   const listTop = listLabel + 46;
   const cols = 3;
   const chipGap = 14;
   const chipW = (inner - chipGap * (cols - 1)) / cols;
-  const chipH = 60;
+  const chipH = 76;
   const rows = Math.ceil((others.length + 1) / cols);
-  const rowStep = Math.min(74, (H - footerH - 24 - listTop - chipH) / Math.max(1, rows - 1));
+  const rowStep = Math.min(86, (H - footerH - 24 - listTop - chipH) / Math.max(1, rows - 1));
 
   const x1 = P + w2 + gap;
   return (
@@ -199,6 +324,8 @@ export const LeaderboardTall = ({ month, still = false }: { month: string; still
         </div>
       </div>
 
+      <Rays cx={x1 + w1 / 2} cy={podBottom - h1 + 40} frame={frame} />
+      <Confetti W={W} top={230} bottom={podBottom + 20} frame={frame} />
       {/* podium */}
       {top3[1] && (
         <div style={{ position: "absolute", left: P, top: podBottom - h2 }}>
