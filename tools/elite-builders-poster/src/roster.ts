@@ -64,6 +64,8 @@ export const ROSTER: Builder[] = [
   { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26"], photo: "builders/randy.png", face: { cx: 0.437, eye: 0.268, chin: 0.434 } },
   // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
   { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.228, chin: 0.387 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
+  // Richard Vhal Abalorio (GHL am_id richard6781). Directs Krizzia Faye Abalorio + Rey Alima (orders Nov 30, paid + approved Nov 30). Photo from the owner Dec 3.
+  { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
 export const starsOn = (b: Builder, date: string) => b.directs.filter((d) => d <= date).length;
@@ -100,6 +102,8 @@ export const POSTERS: PosterSpec[] = [
   { ...since("amira", "2026-11-30"), spotlight: true },
   // Rowena's first card: photo from the owner Nov 30 (first direct Nov 28).
   { ...since("rowena", "2026-11-30"), spotlight: true },
+  // Richard's first card: 2 directs Nov 30, photo from the owner Dec 3 (owner: add him, then post).
+  { ...since("richard", "2026-11-30"), spotlight: true },
 ];
 
 /**
