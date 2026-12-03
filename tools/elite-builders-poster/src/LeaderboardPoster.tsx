@@ -81,7 +81,7 @@ const PodiumCard = ({ e, rank, w, h }: { e: Entry; rank: 1 | 2 | 3; w: number; h
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 15 * s, overflow: "hidden", background: "#000" }}>
           <Spotlight strength={rank === 1 ? 0.6 : 0.45} />
           <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "100%", overflow: "hidden", filter: "drop-shadow(-2px 0 5px rgba(150,190,255,.3)) drop-shadow(3px 0 8px rgba(255,214,170,.15))" }}>
-            <FacePhoto b={e.b} head={w * 0.19} eyeY={photoH * 0.36} cx={w / 2 - 4} />
+            <FacePhoto b={e.b} head={w * 0.19 * Math.min(1.25, Math.max(1, h / w / 1.6))} eyeY={photoH * 0.36} cx={w / 2 - 4} />
           </div>
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.52, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.8) 30%, #000 60%)" }} />
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 18 * s, textAlign: "center", color: "#fff" }}>
@@ -153,17 +153,17 @@ const NameChip = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
         <FacePhoto b={e.b} head={d * 0.36} eyeY={d * 0.42} cx={d / 2} />
       </div>
       <div style={{ flex: 1, minWidth: 0, color: "#fff", fontFamily: LABEL, whiteSpace: "nowrap", overflow: "hidden", lineHeight: 1.05 }}>
-        <div style={{ fontFamily: DISPLAY, fontSize: 21, letterSpacing: 0.5 }}>{e.b.first.toUpperCase()}</div>
-        <div style={{ fontWeight: 700, fontSize: 13, letterSpacing: 1.5, color: "#9db4ff" }}>{e.b.last.toUpperCase()}</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 21 * (h / 50), letterSpacing: 0.5 }}>{e.b.first.toUpperCase()}</div>
+        <div style={{ fontWeight: 700, fontSize: 13 * (h / 50), letterSpacing: 1.5, color: "#9db4ff" }}>{e.b.last.toUpperCase()}</div>
       </div>
-      <Stars n={e.n} size={15} />
+      <Stars n={e.n} size={15 * (h / 50)} />
     </div>
   );
 };
 
 const OpenChip = ({ w, h }: { w: number; h: number }) => (
-  <div style={{ width: w, height: h, borderRadius: h / 2, border: "1.5px dashed rgba(246,200,69,.6)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: LABEL, fontWeight: 700, fontSize: 18, letterSpacing: 1.5, color: "#fff", boxSizing: "border-box" }}>
-    <GoldText style={{ fontFamily: DISPLAY, fontSize: 26, marginRight: 8 }}>+</GoldText> YOUR NAME HERE
+  <div style={{ width: w, height: h, borderRadius: h / 2, border: "1.5px dashed rgba(246,200,69,.6)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: LABEL, fontWeight: 700, fontSize: 18 * (h / 50), letterSpacing: 1.5, color: "#fff", boxSizing: "border-box" }}>
+    <GoldText style={{ fontFamily: DISPLAY, fontSize: 26 * (h / 50), marginRight: 8 }}>+</GoldText> YOUR NAME HERE
   </div>
 );
 
@@ -331,9 +331,10 @@ const Label = ({ children, left, top, width }: { children: React.ReactNode; left
 );
 
 /** Landscape 1920x1080 leaderboard (owner, Dec 3): podium on the left, rising builders + everyone else on the right. */
-export const LeaderboardLandscape = ({ month }: { month: string }) => {
+export const LeaderboardLandscape = ({ month, height = 1080 }: { month: string; height?: number }) => {
   const LW = 1920;
-  const LH = 1080;
+  const LH = height;
+  const tall = LH >= 1200;
   const P = 56;
   const all = monthRanking(month);
   const top3 = all.slice(0, 3);
@@ -345,26 +346,26 @@ export const LeaderboardLandscape = ({ month }: { month: string }) => {
   const footerH = 64;
   // podium (left)
   const gap = 22;
-  const w1 = 400;
-  const w2 = 318;
+  const w1 = tall ? 410 : 400;
+  const w2 = tall ? 320 : 318;
   const podW = w1 + w2 * 2 + gap * 2;
   const podBottom = LH - footerH - 34;
-  const h1 = 760;
-  const h2 = 668;
-  const h3 = 612;
+  const h1 = tall ? 860 : 760;
+  const h2 = tall ? 760 : 668;
+  const h3 = tall ? 700 : 612;
   // right column
   const rx = P + podW + 54;
   const rw = LW - P - rx;
   const risingTop = 210;
   const cardGap = 18;
   const cardW = (rw - cardGap * 2) / 3;
-  const cardH = 340;
+  const cardH = tall ? 430 : 340;
   const listLabelTop = risingTop + 44 + cardH + 30;
   const listTop = listLabelTop + 44;
   const cols = 2;
   const chipGap = 14;
   const chipW = (rw - chipGap) / cols;
-  const chipH = 50;
+  const chipH = tall ? 62 : 50;
   const rowStep = (podBottom - listTop - chipH) / Math.max(1, Math.ceil((others.length + 1) / cols) - 1);
 
   return (

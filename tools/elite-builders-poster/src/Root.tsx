@@ -23,6 +23,9 @@ export const Root = () => (
     {LEADERBOARD_POSTERS.map((m) => (
       <Still key={`${m.id}-landscape`} id={`${m.id}-landscape`} component={LeaderboardLandscape} width={1920} height={1080} defaultProps={{ month: m.month }} />
     ))}
+    {LEADERBOARD_POSTERS.map((m) => (
+      <Still key={`${m.id}-3x2`} id={`${m.id}-3x2`} component={LeaderboardLandscape} width={1920} height={1280} defaultProps={{ month: m.month, height: 1280 }} />
+    ))}
     {PANEL_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={PanelPoster} width={1080} height={1350} defaultProps={{ spec: m }} />
     ))}
