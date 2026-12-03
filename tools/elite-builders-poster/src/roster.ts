@@ -43,7 +43,10 @@ export const ROSTER: Builder[] = [
     face: { cx: 0.443, eye: 0.216, chin: 0.349 },
     hero: { height: 0.92, x: 0, y: 60, fade: true },
   },
-  { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-20"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } /* detector misreads his tilted face; hand-measured */ },
+  // Rad has 2 GHL partner accounts on one email (limluna214@): main radmichael1883 + radreyes9349 (GHL shows it as "Christian Ruiz", his lead's name).
+  // Nov 20 "Try Rad this is shyn" = test (owner, Dec 3), not counted. Rhandy Reyes (Nov 23) commission on hold, not counted.
+  // Nov 30: Vince Sangalang, Charisse Lim, Kien Maverick Viray, Dilshad Omar (all verified in 2K Buyers).
+  { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-30", "2026-11-30", "2026-11-30", "2026-11-30"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } /* detector misreads his tilted face; hand-measured */ },
   { id: "lenie", first: "Lenie", last: "Del Rosario", directs: ["2026-11-11"], photo: "builders/lenie.png", face: { cx: 0.473, eye: 0.548, chin: 0.807 } },
   { id: "thoby", first: "Thoby", last: "Magtibay", directs: ["2026-11-13"], photo: "builders/thoby.png", face: { cx: 0.554, eye: 0.194, chin: 0.344 } },
   { id: "bernadette", first: "Bernadette", last: "Haguring", directs: ["2026-11-16"], photo: "builders/bernadette.png", face: { cx: 0.461, eye: 0.226, chin: 0.390 } },
@@ -65,6 +68,8 @@ export const ROSTER: Builder[] = [
   // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
   { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.228, chin: 0.387 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
   // Richard Vhal Abalorio (GHL am_id richard6781). Directs Krizzia Faye Abalorio + Rey Alima (orders Nov 30, paid + approved Nov 30). Photo from the owner Dec 3.
+  // Lucy Jaymie Gonzales (am_id lucyjaymie5087). First direct Liza Juaymah Valencia (signup Nov 30 10:47 PM, verified in 2K Buyers). No photo yet: initials only.
+  { id: "lucy", first: "Lucy", last: "Gonzales", directs: ["2026-11-30"] },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
