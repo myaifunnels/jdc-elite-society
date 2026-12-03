@@ -150,6 +150,9 @@ export const TOP_POSTERS: { id: string; month: string; count?: number }[] = [
   { id: "2026-11-top6", month: "2026-11", count: 6 },
 ];
 
+/** Month leaderboard (owner, Dec 3): #1/#2/#3 podium, the next three in a row, everyone else listed. */
+export const LEADERBOARD_POSTERS: { id: string; month: string }[] = [{ id: "2026-11-leaderboard", month: "2026-11" }];
+
 /**
  * Panel posters (owner's "October Leaderboard" layout): one tall photo panel per builder, name plate below.
  * `photo` is a full photo in public/ (background kept); `fx`/`fy` = the face point as fractions of the photo,
