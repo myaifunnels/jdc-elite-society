@@ -4,7 +4,7 @@ import { MonthPoster } from "./MonthPoster";
 import { LEADERBOARD_POSTERS, MONTH_POSTERS, PANEL_POSTERS, POSTERS, TOP_POSTERS } from "./roster";
 import { PanelPoster } from "./PanelPoster";
 import { TopPoster } from "./TopPoster";
-import { LeaderboardPoster } from "./LeaderboardPoster";
+import { LeaderboardLandscape, LeaderboardPoster } from "./LeaderboardPoster";
 
 export const Root = () => (
   <>
@@ -19,6 +19,9 @@ export const Root = () => (
     ))}
     {LEADERBOARD_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={LeaderboardPoster} width={1080} height={1350} defaultProps={{ month: m.month }} />
+    ))}
+    {LEADERBOARD_POSTERS.map((m) => (
+      <Still key={`${m.id}-landscape`} id={`${m.id}-landscape`} component={LeaderboardLandscape} width={1920} height={1080} defaultProps={{ month: m.month }} />
     ))}
     {PANEL_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={PanelPoster} width={1080} height={1350} defaultProps={{ spec: m }} />

@@ -80,10 +80,10 @@ const PodiumCard = ({ e, rank, w, h }: { e: Entry; rank: 1 | 2 | 3; w: number; h
       <div style={{ position: "absolute", inset: 0, borderRadius: 18 * s, padding: rank === 1 ? 4 : 3, background: MEDAL[rank], boxShadow: rank === 1 ? "0 0 46px rgba(246,200,69,.35), 0 14px 34px rgba(0,0,0,.7)" : "0 12px 28px rgba(0,0,0,.65)" }}>
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 15 * s, overflow: "hidden", background: "#000" }}>
           <Spotlight strength={rank === 1 ? 0.6 : 0.45} />
-          <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: photoH, overflow: "hidden", filter: "drop-shadow(-2px 0 5px rgba(150,190,255,.3)) drop-shadow(3px 0 8px rgba(255,214,170,.15))" }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "100%", overflow: "hidden", filter: "drop-shadow(-2px 0 5px rgba(150,190,255,.3)) drop-shadow(3px 0 8px rgba(255,214,170,.15))" }}>
             <FacePhoto b={e.b} head={w * 0.19} eyeY={photoH * 0.36} cx={w / 2 - 4} />
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.5, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.88) 40%, #000 100%)" }} />
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.52, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.8) 30%, #000 60%)" }} />
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 18 * s, textAlign: "center", color: "#fff" }}>
             {rank === 1 && (
               <div
@@ -133,10 +133,7 @@ const RowCard = ({ e, rank, w, h }: { e: Entry; rank: number; w: number; h: numb
           <div style={{ position: "absolute", top: 0, right: 0, bottom: 0, width: pw * 0.35, background: "linear-gradient(90deg, transparent, #02050f)" }} />
         </div>
         <div style={{ position: "absolute", left: pw - 6, right: 10, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", color: "#fff" }}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 40, lineHeight: 1 }}>
-            <GoldText>#{rank}</GoldText>
-          </div>
-          <div style={{ fontFamily: DISPLAY, fontSize: 38, lineHeight: 1, marginTop: 8, letterSpacing: 0.5 }}>{e.b.first.toUpperCase()}</div>
+          <div style={{ fontFamily: DISPLAY, fontSize: 44, lineHeight: 1, letterSpacing: 0.5 }}>{e.b.first.toUpperCase()}</div>
           <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 15, letterSpacing: 2.5, color: "#dfe6ff", margin: "4px 0 10px" }}>{e.b.last.toUpperCase()}</div>
           <div style={{ display: "flex" }}>
             <Stars n={e.n} size={22} />
@@ -253,7 +250,7 @@ export const LeaderboardPoster = ({ month }: { month: string }) => {
       {/* #4 to #6 */}
       {next3.length > 0 && (
         <SectionLabel top={rowLabelTop}>
-          RISING ELITES · <Stars n={next3[0].n} size={20} /> {next3[0].n} DIRECTS EACH
+          RISING ELITES · <Stars n={next3[0].n} size={20} />
         </SectionLabel>
       )}
       {next3.map((e, i) => (
@@ -292,6 +289,164 @@ export const LeaderboardPoster = ({ month }: { month: string }) => {
           fontWeight: 700,
           fontSize: 24,
           letterSpacing: 4,
+          color: "#fff",
+          borderTop: "1px solid rgba(246,200,69,.35)",
+          background: "linear-gradient(180deg, rgba(13,54,217,.28), rgba(1,3,9,.95))",
+        }}
+      >
+        REFER A PARTNER · <GoldText>DECEMBER&apos;S LEADERBOARD COULD BE YOU</GoldText>
+      </div>
+      <Grain opacity={0.06} />
+    </AbsoluteFill>
+  );
+};
+
+/** Tall card for the next builders after the podium (no rank number, owner Dec 3). */
+const RisingCard = ({ e, w, h }: { e: Entry; w: number; h: number }) => {
+  const s = w / 220;
+  const photoH = h * 0.7;
+  return (
+    <div style={{ position: "relative", width: w, height: h, borderRadius: 14, padding: 2, background: "linear-gradient(160deg, rgba(157,180,255,.9), rgba(41,98,255,.55) 45%, rgba(246,200,69,.7))", boxShadow: "0 10px 26px rgba(0,0,0,.6)" }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 12, overflow: "hidden", background: "#000" }}>
+        <Spotlight strength={0.45} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: "100%", overflow: "hidden", filter: "drop-shadow(-2px 0 5px rgba(150,190,255,.3))" }}>
+          <FacePhoto b={e.b} head={w * 0.2} eyeY={photoH * 0.38} cx={w / 2} />
+        </div>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.5, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.88) 45%, #000 100%)" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 14 * s, textAlign: "center", color: "#fff" }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 40 * s, lineHeight: 1, letterSpacing: 0.5 }}>{e.b.first.toUpperCase()}</div>
+          <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 15 * s, letterSpacing: 3 * s, color: "#dfe6ff", margin: `${4 * s}px 0 ${8 * s}px` }}>{e.b.last.toUpperCase()}</div>
+          <Stars n={e.n} size={22 * s} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Label = ({ children, left, top, width }: { children: React.ReactNode; left: number; top: number; width: number }) => (
+  <div style={{ position: "absolute", left, top, width, display: "flex", alignItems: "center", gap: 14, color: "#fff", fontFamily: LABEL, fontWeight: 700, fontSize: 24, letterSpacing: 5 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 10, whiteSpace: "nowrap" }}>{children}</div>
+    <div style={{ flex: 1, height: 1.5, background: "linear-gradient(90deg, rgba(246,200,69,.7), transparent)" }} />
+  </div>
+);
+
+/** Landscape 1920x1080 leaderboard (owner, Dec 3): podium on the left, rising builders + everyone else on the right. */
+export const LeaderboardLandscape = ({ month }: { month: string }) => {
+  const LW = 1920;
+  const LH = 1080;
+  const P = 56;
+  const all = monthRanking(month);
+  const top3 = all.slice(0, 3);
+  const next3 = all.slice(3, 6);
+  const others = all.slice(6);
+  const mon = monthName(`${month}-01`);
+  const totalDirects = all.reduce((t, x) => t + x.n, 0);
+
+  const footerH = 64;
+  // podium (left)
+  const gap = 22;
+  const w1 = 400;
+  const w2 = 318;
+  const podW = w1 + w2 * 2 + gap * 2;
+  const podBottom = LH - footerH - 34;
+  const h1 = 760;
+  const h2 = 668;
+  const h3 = 612;
+  // right column
+  const rx = P + podW + 54;
+  const rw = LW - P - rx;
+  const risingTop = 210;
+  const cardGap = 18;
+  const cardW = (rw - cardGap * 2) / 3;
+  const cardH = 340;
+  const listLabelTop = risingTop + 44 + cardH + 30;
+  const listTop = listLabelTop + 44;
+  const cols = 2;
+  const chipGap = 14;
+  const chipW = (rw - chipGap) / cols;
+  const chipH = 50;
+  const rowStep = (podBottom - listTop - chipH) / Math.max(1, Math.ceil((others.length + 1) / cols) - 1);
+
+  return (
+    <AbsoluteFill style={{ background: INK, overflow: "hidden" }}>
+      <style>{fontFaces}</style>
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse 45% 60% at 28% 45%, rgba(41,98,255,.42), transparent 70%),
+                       radial-gradient(ellipse 40% 50% at 80% 40%, rgba(13,54,217,.18), transparent 70%),
+                       linear-gradient(180deg, #050b24 0%, ${INK} 60%, #000 100%)`,
+        }}
+      />
+
+      {/* header */}
+      <div style={{ position: "absolute", top: 34, left: P, right: P }}>
+        <Img src={staticFile("logo.png")} style={{ position: "absolute", right: 0, top: 0, width: 150 }} />
+        <div style={{ display: "flex", alignItems: "baseline", gap: 26 }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 96, lineHeight: 1, color: "#fff", letterSpacing: 2, textShadow: "0 0 36px rgba(41,98,255,.55)" }}>
+            <GoldText>{mon}</GoldText> LEADERBOARD
+          </div>
+          <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 30, letterSpacing: 10, color: "#9db4ff" }}>ELITE BUILDERS</div>
+        </div>
+        <div style={{ fontFamily: LABEL, fontWeight: 600, fontSize: 21, letterSpacing: 4, color: "#9db4ff", marginTop: 8, display: "flex", alignItems: "center", gap: 10 }}>
+          <Stars n={1} size={19} />= 1 DIRECT ·<Crown size={23} k={7} />= {CROWN_EVERY} DIRECTS · {all.length} BUILDERS · {totalDirects} DIRECTS
+        </div>
+      </div>
+
+      {/* podium */}
+      {top3[1] && (
+        <div style={{ position: "absolute", left: P, top: podBottom - h2 }}>
+          <PodiumCard e={top3[1]} rank={2} w={w2} h={h2} />
+        </div>
+      )}
+      {top3[0] && (
+        <div style={{ position: "absolute", left: P + w2 + gap, top: podBottom - h1 }}>
+          <PodiumCard e={top3[0]} rank={1} w={w1} h={h1} />
+        </div>
+      )}
+      {top3[2] && (
+        <div style={{ position: "absolute", left: P + w2 + gap + w1 + gap, top: podBottom - h3 }}>
+          <PodiumCard e={top3[2]} rank={3} w={w2} h={h3} />
+        </div>
+      )}
+
+      {/* rising builders */}
+      {next3.length > 0 && (
+        <Label left={rx} top={risingTop} width={rw}>
+          RISING ELITES · <Stars n={next3[0].n} size={20} />
+        </Label>
+      )}
+      {next3.map((e, i) => (
+        <div key={e.b.id} style={{ position: "absolute", left: rx + i * (cardW + cardGap), top: risingTop + 44 }}>
+          <RisingCard e={e} w={cardW} h={cardH} />
+        </div>
+      ))}
+
+      {/* everyone else */}
+      <Label left={rx} top={listLabelTop} width={rw}>
+        ALSO ELITE IN <GoldText>{mon}</GoldText>
+      </Label>
+      {Array.from({ length: others.length + 1 }).map((_, i) => (
+        <div key={i} style={{ position: "absolute", left: rx + (i % cols) * (chipW + chipGap), top: listTop + Math.floor(i / cols) * rowStep }}>
+          {i < others.length ? <NameChip e={others[i]} w={chipW} h={chipH} /> : <OpenChip w={chipW} h={chipH} />}
+        </div>
+      ))}
+
+      {/* footer */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: footerH,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 14,
+          fontFamily: LABEL,
+          fontWeight: 700,
+          fontSize: 26,
+          letterSpacing: 5,
           color: "#fff",
           borderTop: "1px solid rgba(246,200,69,.35)",
           background: "linear-gradient(180deg, rgba(13,54,217,.28), rgba(1,3,9,.95))",
