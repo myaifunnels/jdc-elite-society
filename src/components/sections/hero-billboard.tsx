@@ -243,21 +243,24 @@ export function HeroBillboard() {
 
         {!pip ? playButton : null}
 
-        <div className="hero-copy container-shell">
-          <p className="hero-kicker">{siteContent.eyebrow}</p>
-          <h1 className="hero-title">{siteContent.headline}</h1>
-          <p className="hero-meta">
+        <div className="hero-copy container-shell jx-hero-copy">
+          <p className="hero-kicker jx-kicker">{siteContent.eyebrow}</p>
+          <h1 className="hero-title jx-hero-title">
+            <span className="jx-line">{siteContent.headline}</span>
+            <span className="jx-line jx-accent">{siteContent.headlineAccent}</span>
+          </h1>
+          <p className="hero-meta jx-tags">
             {siteContent.heroTags.map((tag) => (
               <span key={tag}>{tag}</span>
             ))}
           </p>
-          <p className="hero-synopsis">{siteContent.subheadline}</p>
+          <p className="hero-synopsis jx-synopsis">{siteContent.subheadline}</p>
 
-          <div className="hero-actions">
-            <Link href={siteContent.primaryCta.href} className="button-primary pressable hero-cta">
+          <div className="hero-actions jx-actions">
+            <Link href={siteContent.primaryCta.href} className="jx-btn jx-btn-primary pressable">
               {siteContent.primaryCta.label}
             </Link>
-            <Link href={siteContent.secondaryCta.href} className="button-secondary pressable hero-cta hero-cta-more">
+            <Link href={siteContent.secondaryCta.href} className="jx-btn jx-btn-ghost pressable">
               {siteContent.secondaryCta.label}
             </Link>
           </div>

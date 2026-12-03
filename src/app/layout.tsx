@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter, Playfair_Display } from "next/font/google";
+import { Anton, Geist, Geist_Mono, Inter, Playfair_Display } from "next/font/google";
 import { SiteChatWidget } from "@/components/layout/site-chat-widget";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { membershipTheme } from "@/lib/membership";
 import { getSessionUser } from "@/lib/session";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
+import "./jdc-site.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,6 +25,13 @@ const inter = Inter({
 
 const playfair = Playfair_Display({
   variable: "--font-display",
+  subsets: ["latin"],
+});
+
+// Impact-style web font so phones without Impact (Android, iPhone) still get the brand headline look.
+const anton = Anton({
+  variable: "--font-impact",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -72,7 +80,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       data-membership={membership || undefined}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${playfair.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${playfair.variable} ${anton.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider>{children}</ThemeProvider>
