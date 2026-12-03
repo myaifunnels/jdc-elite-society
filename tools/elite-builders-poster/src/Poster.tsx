@@ -32,22 +32,43 @@ const EYE_Y = 0.3;
 const HERO_HEAD = 80;
 const HERO_EYE = 265;
 
-export const Stars = ({ n, size }: { n: number; size: number }) => (
-  <div style={{ display: "flex", gap: size * 0.18, justifyContent: "center" }}>
-    {Array.from({ length: n }).map((_, i) => (
-      <svg key={i} width={size} height={size} viewBox="0 0 24 24" style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,.6))" }}>
-        <defs>
-          <linearGradient id={`g${i}-${size}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#fff0b0" />
-            <stop offset=".5" stopColor="#f6c845" />
-            <stop offset="1" stopColor="#b8860b" />
-          </linearGradient>
-        </defs>
-        <path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.4 7 14.3 1.7 9.3l7.2-.9z" fill={`url(#g${i}-${size})`} />
-      </svg>
-    ))}
-  </div>
+// Owner, Dec 3: every 5 directs show as one gold crown instead of 5 stars (6 = crown + 1 star).
+export const CROWN_EVERY = 5;
+const GoldDefs = ({ id }: { id: string }) => (
+  <defs>
+    <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#fff0b0" />
+      <stop offset=".5" stopColor="#f6c845" />
+      <stop offset="1" stopColor="#b8860b" />
+    </linearGradient>
+  </defs>
 );
+export const Crown = ({ size, k = 0 }: { size: number; k?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,.6))" }}>
+    <GoldDefs id={`c${k}-${size}`} />
+    <path d="M2.2 7.2l5.2 4.6L12 3.6l4.6 8.2 5.2-4.6-2.1 10.6H4.3z M4.2 19.4h15.6v2.3H4.2z" fill={`url(#c${k}-${size})`} />
+    <circle cx="12" cy="3.4" r="1.5" fill={`url(#c${k}-${size})`} />
+    <circle cx="2.2" cy="7" r="1.4" fill={`url(#c${k}-${size})`} />
+    <circle cx="21.8" cy="7" r="1.4" fill={`url(#c${k}-${size})`} />
+  </svg>
+);
+const Star = ({ size, k }: { size: number; k: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,.6))" }}>
+    <GoldDefs id={`g${k}-${size}`} />
+    <path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.4 7 14.3 1.7 9.3l7.2-.9z" fill={`url(#g${k}-${size})`} />
+  </svg>
+);
+
+export const Stars = ({ n, size }: { n: number; size: number }) => {
+  const crowns = Math.floor(n / CROWN_EVERY);
+  const rest = n % CROWN_EVERY;
+  return (
+    <div style={{ display: "flex", gap: size * 0.18, justifyContent: "center", alignItems: "center" }}>
+      {Array.from({ length: crowns }).map((_, i) => <Crown key={`c${i}`} size={size * 1.2} k={i} />)}
+      {Array.from({ length: rest }).map((_, i) => <Star key={`s${i}`} size={size} k={i} />)}
+    </div>
+  );
+};
 
 export const GoldText = ({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) => (
   <span style={{ background: GOLD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", ...style }}>{children}</span>
@@ -298,6 +319,12 @@ export const Poster = ({ date, builder, chip, spotlight }: { date: string; build
         <div style={{ fontFamily: LABEL, fontWeight: 600, fontSize: 20, letterSpacing: 5, color: "#9db4ff", marginTop: 6, display: "flex", alignItems: "center", gap: 10 }}>
           {date.slice(0, 4)} · {everyone.length} BUILDERS ·
           <Stars n={1} size={18} />= 1 DIRECT
+          {everyone.some((b) => starsOn(b, date) >= CROWN_EVERY) && (
+            <>
+              {" · "}
+              <Crown size={22} k={9} />= {CROWN_EVERY} DIRECTS
+            </>
+          )}
         </div>
       </div>
 
