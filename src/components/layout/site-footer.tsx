@@ -26,7 +26,7 @@ const quickLinks: FooterLink[] = [
   },
   { href: "/about", label: "About Coach JDC" },
   { href: "/about", label: "Success Stories" },
-  { href: "/login", label: "Sign in" },
+  { href: "/login", label: "Sign In" },
 ];
 
 const socialLinks = [
@@ -72,11 +72,12 @@ export async function SiteFooter() {
   const branding = await getResolvedBrandingSettings();
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer jx-footer">
       <div className="container-shell site-footer-grid">
         <div className="site-footer-brand">
           <SiteLogo branding={branding} href="/" inverted compact />
           <p>{siteContent.footerBlurb}</p>
+          <p className="jx-footer-tagline">{siteContent.footerTagline}</p>
           <div className="site-footer-socials">
             {socialLinks.map((item) => (
               <a
@@ -100,7 +101,7 @@ export async function SiteFooter() {
               <li key={item.label}>
                 <Link href={item.href}>
                   {item.label}
-                  {item.comingSoon ? <span className="site-nav-soon-badge">Soon</span> : null}
+                  {item.comingSoon ? <span className="site-nav-soon-badge">Coming Soon</span> : null}
                 </Link>
               </li>
             ))}

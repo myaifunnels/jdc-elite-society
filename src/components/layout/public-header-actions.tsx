@@ -236,7 +236,7 @@ export function PublicHeaderActions({
 }) {
   const [open, setOpen] = useState(false);
   const signedIn = Boolean(account);
-  const items = signedIn ? navItems : [...navItems, { href: "/login", label: "Sign in" }];
+  const items = signedIn ? navItems : [...navItems, { href: "/login", label: "Sign In" }];
 
   useEffect(() => {
     function onResize() {
@@ -266,7 +266,7 @@ export function PublicHeaderActions({
         {account ? (
           <AccountMenu account={account} />
         ) : (
-          <Link href={ctaHref} className="button-primary pressable site-header-cta">
+          <Link href={ctaHref} className="button-primary pressable site-header-cta jx-header-cta">
             {ctaLabel}
           </Link>
         )}

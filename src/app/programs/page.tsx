@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -7,15 +8,17 @@ import { SiteHeader } from "@/components/layout/site-header";
 export const metadata: Metadata = {
   title: "Programs",
   description:
-    "JDC Elite Society, JDC Partnership Program, JDC Mastermind, Group Coaching, and 1-on-1 Coaching from Coach Jayson Dela Cruz.",
+    "You don't need another opportunity. You need to become ready for the right one. Explore JDC Elite Society, the JDC Partnership Program, JDC Mastermind, Group Coaching, and 1-on-1 Coaching from Coach JDC.",
 };
 
 type ProgramEntry = {
   id: string;
   title: string;
+  tagline?: string;
   summary: string;
   href: string;
   cta: string;
+  image: string;
   comingSoon?: boolean;
   tracks?: { href: string; label: string }[];
 };
@@ -24,25 +27,31 @@ const programList: ProgramEntry[] = [
   {
     id: "jdc-elite-society",
     title: "JDC Elite Society",
+    tagline: "Mindset. Discipline. Community.",
     summary:
-      "Structure. Discipline. Direction. The private community and member portal for OFWs, employees, and beginner entrepreneurs who want more in life.",
-    href: "/programs/jdc-elite-society",
-    cta: "View JDC Elite Society",
+      "A private growth community for OFWs, employees, and aspiring entrepreneurs ready to build better habits, develop their potential, and move forward with purpose.",
+    href: "https://society.coachjdc.org",
+    cta: "Explore JDC Elite Society",
+    image: "/media/program-ofw.jpg",
   },
   {
     id: "jdc-partnership",
     title: "JDC Partnership Program",
-    summary: "Become an official partner of Coach Jayson Dela Cruz. Watch the video and sign up.",
+    summary:
+      "Build with purpose. Explore the opportunity to become an official Coach JDC partner and take your next step.",
     href: "/programs/jdc-partnership",
-    cta: "View the Partnership Program",
+    cta: "Explore the Partnership",
+    image: "/media/program-business.jpg",
   },
   {
     id: "jdc-mastermind",
     title: "JDC Mastermind",
+    tagline: "Build the foundation. Strengthen your leadership.",
     summary:
-      "A room of people already in motion. Live working sessions, direct coaching, and accountability that follows you after the session.",
+      "Learn practical business principles, develop your mindset, and grow through real-world lessons from Coach JDC.",
     href: "/building",
-    cta: "Open the Mastermind",
+    cta: "Explore JDC Mastermind",
+    image: "/media/program-leadership.jpg",
     tracks: [
       { href: "/building", label: "Building Season" },
       { href: "/duplication", label: "Duplication Season" },
@@ -51,9 +60,11 @@ const programList: ProgramEntry[] = [
   {
     id: "group-coaching",
     title: "Group Coaching",
-    summary: "Grow alongside builders who take action, online or face to face.",
+    summary:
+      "Grow alongside like-minded individuals through guided coaching, shared learning, and accountability.",
     href: "/programs/group-coaching",
-    cta: "Get notified",
+    cta: "Get Notified",
+    image: "/media/coach-room.jpg",
     comingSoon: true,
     tracks: [
       { href: "/programs/group-coaching/online", label: "Online Coaching" },
@@ -63,9 +74,11 @@ const programList: ProgramEntry[] = [
   {
     id: "1-on-1-coaching",
     title: "1-on-1 Coaching",
-    summary: "Private coaching with Coach JDC, online or face to face.",
+    summary:
+      "Work directly with Coach JDC to strengthen your mindset, clarify your direction, and develop your leadership.",
     href: "/programs/1-on-1-coaching",
-    cta: "Get notified",
+    cta: "Get Notified",
+    image: "/media/program-mindset.jpg",
     comingSoon: true,
     tracks: [
       { href: "/programs/1-on-1-coaching/online", label: "Online Coaching" },
@@ -76,47 +89,68 @@ const programList: ProgramEntry[] = [
 
 export default function ProgramsPage() {
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
-      <main className="section-space">
-        <div className="container-shell">
-          <p className="text-xs uppercase tracking-[0.3em] text-[var(--brand-dark)]">Programs</p>
-          <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            Pick the program that fits your season.
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">
-            Every program has one standard: you do the work. Start with the one that names your actual problem.
-          </p>
+    <div className="min-h-screen jx-page">
+      <SiteHeader overlay />
+      <main>
+        <section className="jx-page-hero">
+          <Image src="/media/coach-room.jpg" alt="" fill priority sizes="100vw" className="jx-page-hero-bg" />
+          <div className="jx-page-hero-scrim" aria-hidden="true" />
+          <div className="container-shell jx-page-hero-inner">
+            <p className="jx-kicker">Programs</p>
+            <h1 className="jx-display">
+              <span className="jx-line">You don&apos;t need another opportunity.</span>
+              <span className="jx-line jx-accent">You need to become ready for the right one.</span>
+            </h1>
+            <p className="jx-lead">
+              More opportunities won&apos;t change your life if the same habits, mindset, and limitations keep holding
+              you back. Explore the programs I&apos;ve built to help you develop the person behind your goals.
+            </p>
+          </div>
+        </section>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {programList.map((program) => (
-              <article key={program.id} id={program.id} className="card-surface interactive-card fade-up rounded-[2rem] p-5 sm:p-8">
-                <p className="eyebrow text-xs">{program.comingSoon ? "Coming soon" : "Program"}</p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">{program.title}</h2>
-                <p className="mt-3 text-sm text-[var(--muted)]">{program.summary}</p>
+        <section className="container-shell jx-programs">
+          {programList.map((program, index) => (
+            <article
+              key={program.id}
+              id={program.id}
+              className={`jx-program fade-up${index % 2 ? " is-flipped" : ""}${program.comingSoon ? " is-soon" : ""}`}
+            >
+              <div className="jx-program-media">
+                <Image src={program.image} alt="" fill sizes="(min-width: 960px) 50vw, 100vw" />
+                <span className="jx-program-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="jx-program-body">
+                <p className={program.comingSoon ? "jx-label jx-label-soon" : "jx-label"}>
+                  {program.comingSoon ? "Coming Soon" : "Program"}
+                </p>
+                <h2 className="jx-program-title">{program.title}</h2>
+                <p className="jx-program-copy">
+                  {program.tagline ? <strong>{program.tagline} </strong> : null}
+                  {program.summary}
+                </p>
                 {program.tracks ? (
-                  <ul className="mt-5 flex flex-wrap gap-2">
+                  <ul className="jx-tracks">
                     {program.tracks.map((track) => (
                       <li key={track.href}>
-                        <Link href={track.href} className="button-secondary pressable rounded-full px-4 py-2 text-sm font-medium">
+                        <Link href={track.href} className="pressable">
                           {track.label}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 ) : null}
-                <div className="mt-6">
-                  <Link
-                    href={program.href}
-                    className={`${program.comingSoon ? "button-secondary" : "button-primary"} pressable inline-flex rounded-full px-5 py-3 font-semibold`}
-                  >
-                    {program.cta}
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+                <Link
+                  href={program.href}
+                  className={`jx-btn ${program.comingSoon ? "jx-btn-ghost" : "jx-btn-primary"} pressable`}
+                >
+                  {program.cta}
+                </Link>
+              </div>
+            </article>
+          ))}
+        </section>
       </main>
       <SiteFooter />
     </div>

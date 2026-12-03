@@ -25,10 +25,11 @@ const iconProps = {
   "aria-hidden": true,
 };
 
-const benefits: { title: string; body: string; icon: ReactNode }[] = [
+const benefits: { title: string; subtitle: string; body: string; icon: ReactNode }[] = [
   {
-    title: "Commission-based earnings",
-    body: "Join the JDC Partnership Program and earn commissions by referring people.",
+    title: "Commission-Based Earnings",
+    subtitle: "Create Value. Earn Through Referrals.",
+    body: "Become a JDC Partner and earn commissions by connecting people with programs that can support their personal and business growth.",
     icon: (
       <svg {...iconProps}>
         <circle cx="12" cy="12" r="9" />
@@ -37,8 +38,9 @@ const benefits: { title: string; body: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "Real-time tracking",
-    body: "A transparent dashboard to monitor clicks, signups, and commissions.",
+    title: "Real-Time Tracking",
+    subtitle: "Know Your Progress. Own Your Results.",
+    body: "Monitor your referrals, signups, and eligible commissions through one transparent dashboard.",
     icon: (
       <svg {...iconProps}>
         <path d="M4 20V10m6 10V4m6 16v-7m4 7H2" />
@@ -46,8 +48,9 @@ const benefits: { title: string; body: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "Long-term partnership",
-    body: "Not a one-time promo. A sustainable income stream.",
+    title: "Long-Term Partnership",
+    subtitle: "Build Relationships. Create Lasting Impact.",
+    body: "More than a one-time promotion, it's an opportunity to build meaningful connections and develop your referral business over time.",
     icon: (
       <svg {...iconProps}>
         <path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11l-3 1-3-3 4-3 3 1 5 4M3 11l5-5 2 2M2 12l6 6a1.4 1.4 0 0 0 2-2" />
@@ -56,11 +59,14 @@ const benefits: { title: string; body: string; icon: ReactNode }[] = [
   },
 ];
 
+const applyTitle = "Apply to become a JDC Partner";
+const applySubtext = "Free to join · Application takes less than a minute";
+
 export function PartnershipPage() {
   return (
     <>
       <SiteHeader />
-      <div className="elite-offer">
+      <div className="elite-offer jx-partner">
         <section className="partner-hero">
           <video className="partner-hero-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true">
             <source src={heroBackgroundVideo} type="video/mp4" />
@@ -68,13 +74,10 @@ export function PartnershipPage() {
           <div className="partner-hero-scrim" />
           <div className="elite-shell partner-hero-grid">
             <div className="partner-area-head">
-              <p className="elite-kicker" style={{ color: "#8fc8ff", fontSize: "0.95rem" }}>
-                The JDC Partnership Program
-              </p>
-              <h1 className="elite-display partner-headline">
-                <span className="partner-line">Earn While You Help Others</span>{" "}
-                <em className="partner-line partner-noline">Transform Their</em>{" "}
-                <em className="partner-line">Life &amp; Business.</em>
+              <p className="jx-kicker">The JDC Partnership Program</p>
+              <h1 className="jx-display jx-partner-title">
+                <span className="jx-line">Help others transform their lives.</span>
+                <span className="jx-line jx-accent">Build an income opportunity with purpose.</span>
               </h1>
             </div>
             <div className="elite-glass partner-video partner-area-video">
@@ -83,12 +86,16 @@ export function PartnershipPage() {
               </div>
             </div>
             <div className="partner-area-body">
-              <p className="partner-sub">
-                Watch the short video, then apply to become a JDC partner. Refer people, earn commissions, and track it
-                all in one place.
+              <p className="partner-sub jx-partner-sub">
+                <strong>
+                  Watch the short video to discover how the JDC Partnership Program works, then apply to become an
+                  official partner.
+                </strong>{" "}
+                Share valuable opportunities, earn referral commissions on qualifying signups, and track your progress
+                in one place.
               </p>
-              <PartnershipApply className="partner-cta-desktop" />
-              <div className="partner-chips">
+              <PartnershipApply className="partner-cta-desktop" title={applyTitle} subtext={applySubtext} />
+              <div className="partner-chips jx-chips">
                 {benefits.map((item) => (
                   <span key={item.title}>
                     <strong>{item.title}</strong>
@@ -100,24 +107,25 @@ export function PartnershipPage() {
         </section>
 
         <section className="elite-shell">
-          <div className="partner-benefits">
+          <div className="partner-benefits jx-benefits">
             {benefits.map((item) => (
-              <div key={item.title} className="elite-glass partner-benefit">
+              <div key={item.title} className="elite-glass partner-benefit jx-benefit">
                 <div className="partner-benefit-icon">{item.icon}</div>
-                <h3>{item.title}</h3>
+                <h3 className="jx-label">{item.title}</h3>
+                <p className="jx-benefit-sub">{item.subtitle}</p>
                 <p>{item.body}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <PartnershipApply className="partner-cta-sticky" />
+        <PartnershipApply className="partner-cta-sticky" title={applyTitle} subtext={applySubtext} />
 
-        <section className="elite-shell partner-final">
-          <h2 className="elite-display partner-headline" style={{ fontSize: "clamp(1.8rem, 3.6vw, 2.6rem)" }}>
-            Ready to <em>partner with us?</em>
+        <section className="elite-shell partner-final jx-partner-final">
+          <h2 className="jx-display jx-final-title">
+            Ready to earn with purpose <span className="jx-accent">and make an impact?</span>
           </h2>
-          <PartnershipApply />
+          <PartnershipApply title={applyTitle} subtext={applySubtext} />
         </section>
       </div>
       <SiteFooter />

@@ -50,13 +50,16 @@ export const heroStats: SiteStat[] = [
 export const siteContent = {
   title: "Coach Jayson Dela Cruz",
   eyebrow: "A message from Coach JDC",
-  headline: "Work isn't the problem.\nThe plan is.",
+  headline: "Don't just build a better business.",
+  headlineAccent: "Become the person capable of building a better life.",
   subheadline:
-    "I coach OFWs, employees, and first-time entrepreneurs: mindset, business, and the discipline to follow through.",
-  heroTags: ["OFWs", "Employees", "First-time entrepreneurs"],
-  primaryCta: { href: "/login", label: "Sign in" },
-  secondaryCta: { href: "/programs", label: "See Programs" },
-  headerCta: "See Programs",
+    "I've spent almost 18 years helping people grow in business and leadership, and I've learned that real success starts with the person behind the results. I'm here to help you build the mindset, skills, and discipline to grow your income capability, lead with purpose, and create a life that matters.",
+  heroTags: ["OFWs", "Employees", "Entrepreneurs", "Aspiring Leaders"],
+  primaryCta: { href: "https://society.coachjdc.org", label: "Start Your Transformation" },
+  secondaryCta: { href: "/programs", label: "Explore JDC Programs" },
+  headerCta: "Start Your Transformation",
+  headerCtaHref: "https://society.coachjdc.org",
+  footerTagline: "Transform the person. Transform the life.",
   programsEyebrow: "Where we start",
   programsHeading: "Five programs. One standard: you do the work.",
   programsLink: "See all programs",
@@ -147,5 +150,5 @@ export const siteContent = {
     ],
   },
   footerBlurb:
-    "I coach OFWs, employees, and first-time entrepreneurs who are done hoping next year will be different. Mindset. Business. A standard you can keep.",
+    "I believe success is more than what you earn. It's who you become along the way. Through mindset, business, leadership, and community, I help people build the foundation for lasting personal growth.",
 };

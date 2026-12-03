@@ -16,7 +16,7 @@ export async function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         </div>
         <PublicHeaderActions
           overlay={overlay}
-          ctaHref="/programs"
+          ctaHref={siteContent.headerCtaHref}
           ctaLabel={siteContent.headerCta}
           account={
             user
