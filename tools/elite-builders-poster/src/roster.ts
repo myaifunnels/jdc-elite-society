@@ -68,8 +68,8 @@ export const ROSTER: Builder[] = [
   // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
   { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.228, chin: 0.387 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
   // Richard Vhal Abalorio (GHL am_id richard6781). Directs Krizzia Faye Abalorio + Rey Alima (orders Nov 30, paid + approved Nov 30). Photo from the owner Dec 3.
-  // Lucy Jaymie Gonzales (am_id lucyjaymie5087). First direct Liza Juaymah Valencia (signup Nov 30 10:47 PM, verified in 2K Buyers). No photo yet: initials only.
-  { id: "lucy", first: "Lucy", last: "Gonzales", directs: ["2026-11-30"] },
+  // Lucy Jaymie Gonzales (am_id lucyjaymie5087). First direct Liza Juaymah Valencia (signup Nov 30 10:47 PM, verified in 2K Buyers). Photo from the owner Dec 3 (2nd photo, close selfie).
+  { id: "lucy", first: "Lucy", last: "Gonzales", directs: ["2026-11-30"], photo: "builders/lucy.png", face: { cx: 0.475, eye: 0.37, chin: 0.525 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
@@ -109,6 +109,9 @@ export const POSTERS: PosterSpec[] = [
   { ...since("rowena", "2026-11-28"), spotlight: true },
   // Richard's first card: 2 directs Nov 30, photo from the owner Dec 3 (owner: add him, then post).
   { ...since("richard", "2026-11-30"), spotlight: true },
+  // Dec 3 combined post (owner): Rad at 4 November stars after his Nov 30 directs; Lucy's first card with her photo.
+  { ...since("rad", "2026-11-30"), spotlight: true },
+  { ...since("lucy", "2026-11-30"), spotlight: true },
 ];
 
 /**
