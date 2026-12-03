@@ -44,9 +44,9 @@ export const ROSTER: Builder[] = [
     hero: { height: 0.92, x: 0, y: 60, fade: true },
   },
   // Rad has 2 GHL partner accounts on one email (limluna214@): main radmichael1883 + radreyes9349 (GHL shows it as "Christian Ruiz", his lead's name).
-  // Nov 20 "Try Rad this is shyn" = test (owner, Dec 3), not counted. Rhandy Reyes (Nov 23) commission on hold, not counted.
+  // Nov 20 "Try Rad this is shyn" = test (owner, Dec 3), not counted. Rhandy Reyes (Nov 23, rz28r@, relative) counted per owner Dec 3.
   // Nov 10: Kien Maverick Viray, Dilshad Omar (paid Nov 11). Nov 30: Vince Sangalang, Charisse Lim. Kien/Dilshad Nov 30 orders are repeats (owner, Dec 3: 4 stars).
-  { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-30", "2026-11-30"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } /* detector misreads his tilted face; hand-measured */ },
+  { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-23", "2026-11-30", "2026-11-30"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } /* detector misreads his tilted face; hand-measured */ },
   { id: "lenie", first: "Lenie", last: "Del Rosario", directs: ["2026-11-11"], photo: "builders/lenie.png", face: { cx: 0.473, eye: 0.548, chin: 0.807 } },
   { id: "thoby", first: "Thoby", last: "Magtibay", directs: ["2026-11-13"], photo: "builders/thoby.png", face: { cx: 0.554, eye: 0.194, chin: 0.344 } },
   { id: "bernadette", first: "Bernadette", last: "Haguring", directs: ["2026-11-16"], photo: "builders/bernadette.png", face: { cx: 0.461, eye: 0.226, chin: 0.390 } },
