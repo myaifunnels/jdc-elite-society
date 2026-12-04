@@ -64,7 +64,6 @@ export const mastermindOffer = {
     session2: "October 9",
     combined: "October 2 & October 9",
   },
-  chatWidgetId: "6a88a07f1f8d51222d5a4b15",
   funnelTrackingId: "tk_05790544d7b7482782736edf17e38d41",
   funnelLocationId: "Col3j2B7jRDX5y8J5bgN",
   payments: {
