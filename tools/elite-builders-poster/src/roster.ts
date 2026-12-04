@@ -53,8 +53,8 @@ export const ROSTER: Builder[] = [
   { id: "bernadette", first: "Bernadette", last: "Haguring", directs: ["2026-11-16"], photo: "builders/bernadette.png", face: { cx: 0.461, eye: 0.226, chin: 0.390 } },
   // No JDC Elite Society direct in GHL as of Nov 23 (he is Mark's direct), so he is left out of the line-up until one is recorded.
   { id: "malvin", first: "Malvin", last: "Pontecilla", directs: ["2026-11-14"], photo: "builders/malvin.png", face: { cx: 0.419, eye: 0.228, chin: 0.372 } },
-  // No photo yet: shows initials in the line-up; no solo card until her picture arrives.
-  { id: "eva", first: "Eva", last: "Prieto", directs: ["2026-11-21"] },
+  // Photo from the owner Dec 4 (selfie, cutout with rembg; face marker from YuNet).
+  { id: "eva", first: "Eva", last: "Prieto", directs: ["2026-11-21"], photo: "builders/eva.png", face: { cx: 0.582, eye: 0.31, chin: 0.567 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // First direct Gorgonio Reambillo Jr. (payment recorded Nov 23).
   // Dec 3: Maria Socorro Duya (signup Dec 3 4:48 PM Manila, paid Dec 3).
   { id: "grace", first: "Grace", last: "Guatlo", directs: ["2026-11-22", "2026-12-03"], photo: "builders/grace.png", face: { cx: 0.523, eye: 0.279, chin: 0.429 }, hero: { height: 1, x: 0, y: 0, fade: true } },
@@ -121,6 +121,8 @@ export const POSTERS: PosterSpec[] = [
   { ...since("rad", "2026-11-30"), spotlight: true },
   { ...since("lucy", "2026-11-30"), spotlight: true },
   { ...since("reynante", "2026-11-22"), spotlight: true },
+  // Eva's first card (owner, Dec 4): photo arrived; dated by her lead's signup (Nov 21).
+  { ...since("eva", "2026-11-21"), spotlight: true },
   // December cards (owner, Dec 4): Christmas look, December directs only, dated by the lead's signup day.
   ...(
     [
