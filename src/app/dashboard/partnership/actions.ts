@@ -7,9 +7,12 @@ import { getPublicUserById, setAffiliateAccess, setAffiliatePrograms } from "@/l
 import { getContactByEmail, setContactAffiliateTag } from "@/lib/crm-store";
 import {
   approveAllPartnerships,
+  deletePayoutAccount,
+  makePrimaryPayoutAccount,
   markCyclePaid,
   recordSale,
-  savePayoutMethod,
+  savePayoutAccount,
+  setPartnerHold,
   upsertCampaign,
   upsertMaterial,
   upsertProfile,
@@ -17,7 +20,7 @@ import {
   wouldCreateSponsorCycle,
 } from "@/lib/affiliate-store";
 import { hasAffiliateWorkspace, parseAffiliatePrograms, type AffiliateProgramId } from "@/lib/affiliate";
-import { DEFAULT_COMMISSION_RATE } from "@/lib/pay-cycle";
+import { DEFAULT_COMMISSION_RATE, formatManilaDate, formatPhp } from "@/lib/pay-cycle";
 import { requireAffiliateAccess, requireCapability, requireSessionUser } from "@/lib/session";
 import { AffiliateStatus, PayoutMethodKind } from "@/lib/types";
 
@@ -211,7 +214,7 @@ export async function markAffiliateCyclePaid(
     return { error: "Missing payout cycle." };
   }
   if (!reference) {
-    return { error: "Add a GCash or bank reference before marking paid." };
+    return { error: "Add the GCash or bank reference number first." };
   }
 
   const payout = await markCyclePaid({ affiliateUserId, scheduledPayDate, reference, note });
@@ -219,18 +222,41 @@ export async function markAffiliateCyclePaid(
     return { error: "There is nothing unpaid in that cycle." };
   }
   revalidatePartnership();
-  return { success: `Marked ₱${payout.amount.toFixed(2)} as paid for ${scheduledPayDate}.` };
+  return { success: `Marked ${formatPhp(payout.amount)} as sent for ${formatManilaDate(scheduledPayDate)}.` };
 }
 
-export async function saveAffiliatePayoutMethod(
+export async function holdPartnerPayout(
+  _prev: PartnershipFormState,
+  formData: FormData,
+): Promise<PartnershipFormState> {
+  await requireCapability("partnership.admin");
+  const affiliateUserId = String(formData.get("affiliateUserId") ?? "").trim();
+  const scheduledPayDate = String(formData.get("scheduledPayDate") ?? "").trim();
+  const release = formData.get("release") === "1";
+  const note = release ? "" : String(formData.get("note") ?? "").trim() || "On hold";
+  if (!affiliateUserId || !scheduledPayDate) {
+    return { error: "Missing payout cycle." };
+  }
+  const count = await setPartnerHold({ affiliateUserId, scheduledPayDate, note });
+  if (count === 0) {
+    return { error: release ? "Nothing on hold." : "Nothing to hold." };
+  }
+  revalidatePartnership();
+  return { success: release ? `Released ${count} commission(s).` : `Put ${count} commission(s) on hold.` };
+}
+
+export async function savePayoutAccountAction(
   _prev: PartnershipFormState,
   formData: FormData,
 ): Promise<PartnershipFormState> {
   const user = await requireAffiliateAccess();
-  const method = String(formData.get("method") ?? "bank") as PayoutMethodKind;
-  const bankName = String(formData.get("bankName") ?? "").trim();
+  const id = String(formData.get("id") ?? "").trim();
+  const rawMethod = String(formData.get("method") ?? "gcash");
+  const method: PayoutMethodKind =
+    rawMethod === "gcash" || rawMethod === "maya" || rawMethod === "other" ? rawMethod : "bank";
+  const bankName = method === "gcash" || method === "maya" ? "" : String(formData.get("bankName") ?? "").trim();
   const accountName = String(formData.get("accountName") ?? "").trim();
-  const accountNumber = String(formData.get("accountNumber") ?? "").trim();
+  const accountNumber = String(formData.get("accountNumber") ?? "").replace(/\s+/g, "").trim();
 
   if (!accountName || !accountNumber) {
     return { error: "Account name and number are required." };
@@ -241,16 +267,31 @@ export async function saveAffiliatePayoutMethod(
   if (method === "other" && !bankName) {
     return { error: "Tell us which e-wallet." };
   }
+  if ((method === "gcash" || method === "maya") && !/^(\+?63|0)9\d{9}$/.test(accountNumber)) {
+    return { error: "Enter the 11-digit mobile number, e.g. 09171234567." };
+  }
 
-  await savePayoutMethod({
-    userId: user.id,
-    method: method === "gcash" || method === "maya" || method === "other" ? method : "bank",
-    bankName,
-    accountName,
-    accountNumber,
-  });
+  try {
+    await savePayoutAccount({ id: id || undefined, userId: user.id, method, bankName, accountName, accountNumber });
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "Could not save that account." };
+  }
   revalidatePartnership();
-  return { success: "Payout details saved. Only you and admins can see the full account number." };
+  return { success: id ? "Payout account updated." : "Payout account added." };
+}
+
+export async function makePrimaryPayoutAccountAction(formData: FormData) {
+  const user = await requireAffiliateAccess();
+  const id = String(formData.get("id") ?? "").trim();
+  if (id) await makePrimaryPayoutAccount(user.id, id);
+  revalidatePartnership();
+}
+
+export async function deletePayoutAccountAction(formData: FormData) {
+  const user = await requireAffiliateAccess();
+  const id = String(formData.get("id") ?? "").trim();
+  if (id) await deletePayoutAccount(user.id, id);
+  revalidatePartnership();
 }
 
 export async function saveAffiliateCampaign(

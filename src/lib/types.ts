@@ -104,6 +104,21 @@ export type AffiliateSale = {
   level: number;
   /** For level 2 and 3 rows: the level-1 sale they were generated from. */
   parentSaleId: string;
+  /** Non-empty when an admin put this commission on hold; held commissions skip the Friday run. */
+  holdNote: string;
+};
+
+/** One of a partner's saved payout cards (GCash, Maya, bank). Exactly one is primary. */
+export type AffiliatePayoutAccount = {
+  id: string;
+  userId: string;
+  method: PayoutMethodKind;
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  isPrimary: boolean;
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type AffiliatePayout = {
@@ -117,6 +132,8 @@ export type AffiliatePayout = {
   paidAt: string;
   reference: string;
   note: string;
+  /** Snapshot of the payout account the money went to, e.g. "GCash · Juan Cruz · 09171234567". */
+  sentTo: string;
   createdAt: string;
 };
 

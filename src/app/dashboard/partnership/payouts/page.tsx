@@ -1,106 +1,189 @@
+import Link from "next/link";
+
 import { MacosWindow } from "@/components/dashboard/macos-window";
-import { PayoutMethodForm } from "@/components/dashboard/partnership-forms";
-import { getPayoutMethod, listPayouts, listSales } from "@/lib/affiliate-store";
-import { maskAccountNumber } from "@/lib/affiliate";
-import { formatManilaDate, formatPhp, PAYOUT_COPY } from "@/lib/pay-cycle";
+import { PayoutAccountCards } from "@/components/dashboard/payout-cards";
+import { getProductCampaign, maskAccountNumber, payoutMethodLabel } from "@/lib/affiliate";
+import { listPayoutAccounts, listPayouts, listSales, MAX_PAYOUT_ACCOUNTS } from "@/lib/affiliate-store";
+import {
+  addDays,
+  followingPayDate,
+  formatManilaDate,
+  formatPhp,
+  manilaYmd,
+  nextPayDate,
+  PAYOUT_COPY,
+} from "@/lib/pay-cycle";
 import { requireAffiliateAccess } from "@/lib/session";
+import { AffiliateSale } from "@/lib/types";
+
+function friday(ymd: string) {
+  return `Fri, ${formatManilaDate(ymd)}`;
+}
+
+function statusFor(sale: AffiliateSale, payday: string) {
+  if (sale.status === "void") return { label: "Cancelled", tone: "is-void" };
+  if (sale.payoutId) return { label: "Paid", tone: "is-paid" };
+  if (sale.status === "pending") return { label: "Being checked", tone: "is-pending" };
+  if (sale.holdNote) return { label: "On hold", tone: "is-hold" };
+  const when = sale.scheduledPayDate <= payday ? payday : sale.scheduledPayDate;
+  return { label: `Ready · ${friday(when)}`, tone: "is-ready" };
+}
 
 export default async function PartnershipPayoutsPage() {
   const user = await requireAffiliateAccess();
-  const method = await getPayoutMethod(user.id);
-  const sales = await listSales(user.id);
-  const payouts = await listPayouts(user.id);
+  const [accounts, sales, payouts] = await Promise.all([
+    listPayoutAccounts(user.id),
+    listSales(user.id),
+    listPayouts(user.id),
+  ]);
+  const today = manilaYmd();
+  const payday = nextPayDate(today);
+  const following = followingPayDate(today);
+  const primary = accounts.find((item) => item.isPrimary) ?? null;
 
-  const cycles = new Map<
-    string,
-    { date: string; start: string; end: string; commission: number; paid: number; items: typeof sales }
-  >();
-
-  for (const sale of sales) {
-    const current = cycles.get(sale.scheduledPayDate) ?? {
-      date: sale.scheduledPayDate,
-      start: sale.periodStart,
-      end: sale.periodEnd,
-      commission: 0,
-      paid: 0,
-      items: [],
-    };
-    if (sale.status !== "void") {
-      current.commission += sale.commissionAmount;
-      if (sale.payoutId) {
-        current.paid += sale.commissionAmount;
-      }
-    }
-    current.items.push(sale);
-    cycles.set(sale.scheduledPayDate, current);
-  }
-
-  const ordered = [...cycles.values()].sort((a, b) => b.date.localeCompare(a.date));
+  const open = sales.filter((item) => item.status !== "void" && !item.payoutId);
+  const sum = (list: AffiliateSale[]) => list.reduce((total, item) => total + item.commissionAmount, 0);
+  const dueThisFriday = open.filter(
+    (item) => item.status === "approved" && !item.holdNote && item.scheduledPayDate <= payday,
+  );
+  const later = open.filter((item) => item.status === "approved" && !item.holdNote && item.scheduledPayDate > payday);
+  const checking = open.filter((item) => item.status === "pending");
+  const held = open.filter((item) => item.status === "approved" && item.holdNote);
+  const paidToDate = payouts.filter((item) => item.status === "paid").reduce((total, item) => total + item.amount, 0);
+  const isFriday = payday === today;
 
   return (
     <div className="dashboard-widget-grid">
-      <MacosWindow title="Bank / e-wallet" className="dashboard-span-2">
-        <p className="macos-lead" style={{ textAlign: "left" }}>
-          {PAYOUT_COPY} Account numbers are masked for anyone who is not you or an admin.
+      <section className="pp-hero dashboard-span-2" aria-label="Next payout">
+        <p className="pp-eyebrow">
+          Next payout · {isFriday ? "today, " : ""}
+          {friday(payday)}
         </p>
-        {method ? (
-          <p className="mt-3 text-sm text-[var(--muted)]">
-            On file: {method.method} · {method.accountName} · {maskAccountNumber(method.accountNumber)}
+        <p className="pp-hero-value">{formatPhp(sum(dueThisFriday))}</p>
+        <p className="pp-hero-copy">
+          {primary
+            ? `Goes to your ${payoutMethodLabel(primary)} ending in ${primary.accountNumber.slice(-4)} (${primary.accountName}).`
+            : "Add a payout account below so Finance knows where to send your money."}
+        </p>
+        <p className="pp-hero-copy" style={{ fontSize: "0.82rem" }}>
+          Covers approved sales up to Thursday, {formatManilaDate(addDays(payday, -1))} 11:59 PM.
+        </p>
+      </section>
+
+      <div className="pp-stats dashboard-span-2">
+        <article className="pp-stat">
+          <p className="pp-stat-label">Next week</p>
+          <p className="pp-stat-value">{formatPhp(sum(later))}</p>
+          <p className="pp-stat-note">{friday(following)}</p>
+        </article>
+        <article className="pp-stat">
+          <p className="pp-stat-label">Being checked</p>
+          <p className="pp-stat-value">{formatPhp(sum(checking))}</p>
+          <p className="pp-stat-note">Waiting for payment to be confirmed</p>
+        </article>
+        <article className="pp-stat">
+          <p className="pp-stat-label">On hold</p>
+          <p className="pp-stat-value">{formatPhp(sum(held))}</p>
+          <p className="pp-stat-note">{held.length ? "Finance will message you" : "Nothing on hold"}</p>
+        </article>
+        <article className="pp-stat">
+          <p className="pp-stat-label">Paid to date</p>
+          <p className="pp-stat-value">{formatPhp(paidToDate)}</p>
+          <p className="pp-stat-note">
+            {payouts.length} payout{payouts.length === 1 ? "" : "s"}
           </p>
-        ) : null}
-        <div className="mt-4">
-          <PayoutMethodForm method={method} />
-        </div>
+        </article>
+      </div>
+
+      <MacosWindow title="My payout accounts" className="dashboard-span-2">
+        <p className="macos-lead mb-4" style={{ textAlign: "left" }}>
+          Your money goes to the card marked <strong>Primary</strong>. You can save up to {MAX_PAYOUT_ACCOUNTS}.
+        </p>
+        <PayoutAccountCards accounts={accounts} max={MAX_PAYOUT_ACCOUNTS} />
       </MacosWindow>
 
-      <MacosWindow title="Pay cycles" className="dashboard-span-2">
-        {ordered.length === 0 ? (
-          <p className="macos-lead" style={{ textAlign: "left" }}>
-            No recorded sales yet. Commissions land in the 1–15 or 16–end cycle after a sale is recorded.
-          </p>
+      <MacosWindow title="My commissions" className="dashboard-span-2">
+        {sales.length === 0 ? (
+          <div className="pp-empty">
+            <p>
+              No commissions yet. Share your <Link href="/dashboard/partnership/link">link</Link> and every approved sale
+              shows up here.
+            </p>
+          </div>
         ) : (
-          <div className="grid gap-4">
-            {ordered.map((cycle) => (
-              <div key={cycle.date} className="rounded-2xl border border-[var(--line)] p-4">
-                <p className="font-semibold">Due {formatManilaDate(cycle.date)}</p>
-                <p className="text-sm text-[var(--muted)]">
-                  {formatManilaDate(cycle.start)} – {formatManilaDate(cycle.end)} · {formatPhp(cycle.commission)}{" "}
-                  earned · {formatPhp(cycle.paid)} paid
-                </p>
-                <ul className="mt-3 grid gap-2 text-sm">
-                  {cycle.items.map((sale) => (
-                    <li key={sale.id}>
-                      {formatManilaDate(sale.soldAt)} · {sale.campaignSlug || sale.source || "Sale"}{sale.level > 1 ? ` · level ${sale.level}` : ""} · {formatPhp(sale.commissionAmount)} ·{" "}
-                      {sale.status}
-                      {sale.payoutId ? " · included in payout" : ""}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="overflow-x-auto">
+            <table className="dashboard-table po-table">
+              <thead>
+                <tr>
+                  <th>Sale date</th>
+                  <th>Program</th>
+                  <th className="text-right">Commission</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sales.map((sale) => {
+                  const status = statusFor(sale, payday);
+                  const program = getProductCampaign(sale.campaignSlug)?.title ?? (sale.source || "Sale");
+                  return (
+                    <tr key={sale.id}>
+                      <td>{formatManilaDate(sale.soldAt)}</td>
+                      <td>
+                        {program}
+                        {sale.level > 1 ? <span className="po-muted"> · team level {sale.level}</span> : null}
+                      </td>
+                      <td className="text-right font-semibold">{formatPhp(sale.commissionAmount)}</td>
+                      <td>
+                        <span className={`po-status ${status.tone}`}>{status.label}</span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         )}
       </MacosWindow>
 
-      <details className="dashboard-disclosure dashboard-span-2">
-        <summary>Paid history · {payouts.length}</summary>
-        <div className="dashboard-disclosure-body">
-          {payouts.length === 0 ? (
-            <p className="macos-lead" style={{ textAlign: "left" }}>
-              Paid batches will show here with the GCash or bank reference.
-            </p>
-          ) : (
-            <ul className="grid gap-2 text-sm">
-              {payouts.map((payout) => (
-                <li key={payout.id}>
-                  {formatManilaDate(payout.scheduledPayDate)} · {formatPhp(payout.amount)} · {payout.status}
-                  {payout.reference ? ` · ${payout.reference}` : ""}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </details>
+      <MacosWindow title="Payout history" className="dashboard-span-2">
+        {payouts.length === 0 ? (
+          <div className="pp-empty">
+            <p>Every Friday payout shows here with the GCash or bank reference number.</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="dashboard-table po-table">
+              <thead>
+                <tr>
+                  <th>Payout Friday</th>
+                  <th className="text-right">Amount</th>
+                  <th>Sent to</th>
+                  <th>Reference no.</th>
+                </tr>
+              </thead>
+              <tbody>
+                {payouts.map((payout) => (
+                  <tr key={payout.id}>
+                    <td>{friday(payout.scheduledPayDate)}</td>
+                    <td className="text-right font-semibold">{formatPhp(payout.amount)}</td>
+                    <td>{maskSentTo(payout.sentTo)}</td>
+                    <td className="po-mono">{payout.reference || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </MacosWindow>
+
+      <p className="po-footnote dashboard-span-2">{PAYOUT_COPY}</p>
     </div>
   );
+}
+
+function maskSentTo(value: string) {
+  if (!value) return "—";
+  const parts = value.split(" · ");
+  const number = parts.pop() ?? "";
+  return [...parts, maskAccountNumber(number).slice(-8)].join(" · ");
 }

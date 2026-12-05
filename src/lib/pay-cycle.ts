@@ -38,64 +38,50 @@ export function formatYmd(year: number, month: number, day: number) {
   return `${year}-${pad(month)}-${pad(day)}`;
 }
 
-export function cycleForYmd(ymd: string): PayCycle {
+// Weekly Friday payouts (owner rule): a cycle runs Friday 12:00 AM to Thursday 11:59 PM
+// Asia/Manila, and its commissions are released on the Friday right after it ends.
+const FRIDAY = 5;
+
+function ymdToUtc(ymd: string) {
   const { year, month, day } = parseYmd(ymd);
+  return new Date(Date.UTC(year, month - 1, day));
+}
 
-  if (day <= 15) {
-    return {
-      periodStart: formatYmd(year, month, 1),
-      periodEnd: formatYmd(year, month, 15),
-      scheduledPayDate: formatYmd(year, month, 15),
-      label: "1–15",
-    };
-  }
+function utcToYmd(date: Date) {
+  return formatYmd(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+}
 
-  const last = lastDayOfMonth(year, month);
-  const payDay = secondCyclePayDay(year, month);
+export function addDays(ymd: string, days: number) {
+  const date = ymdToUtc(ymd);
+  date.setUTCDate(date.getUTCDate() + days);
+  return utcToYmd(date);
+}
+
+export function cycleForYmd(ymd: string): PayCycle {
+  const weekday = ymdToUtc(ymd).getUTCDay();
+  const periodStart = addDays(ymd, -((weekday - FRIDAY + 7) % 7));
+  const periodEnd = addDays(periodStart, 6);
+  const scheduledPayDate = addDays(periodStart, 7);
   return {
-    periodStart: formatYmd(year, month, 16),
-    periodEnd: formatYmd(year, month, last),
-    scheduledPayDate: formatYmd(year, month, payDay),
-    label: "16–end",
+    periodStart,
+    periodEnd,
+    scheduledPayDate,
+    label: `${formatManilaDate(periodStart)} – ${formatManilaDate(periodEnd)}`,
   };
 }
 
+/** The next payout Friday: today if today is a Friday, otherwise the coming Friday. */
 export function nextPayDate(ymd = manilaYmd()) {
-  const { year, month, day } = parseYmd(ymd);
-  const second = secondCyclePayDay(year, month);
-
-  if (day <= 15) {
-    return formatYmd(year, month, 15);
-  }
-
-  if (day <= second) {
-    return formatYmd(year, month, second);
-  }
-
-  const nextMonth = month === 12 ? 1 : month + 1;
-  const nextYear = month === 12 ? year + 1 : year;
-  return formatYmd(nextYear, nextMonth, 15);
+  const weekday = ymdToUtc(ymd).getUTCDay();
+  return addDays(ymd, (FRIDAY - weekday + 7) % 7);
 }
 
 export function followingPayDate(ymd = manilaYmd()) {
-  const next = nextPayDate(ymd);
-  const { year, month, day } = parseYmd(next);
-
-  if (day === 15) {
-    return formatYmd(year, month, secondCyclePayDay(year, month));
-  }
-
-  const nextMonth = month === 12 ? 1 : month + 1;
-  const nextYear = month === 12 ? year + 1 : year;
-  return formatYmd(nextYear, nextMonth, 15);
+  return addDays(nextPayDate(ymd), 7);
 }
 
 export function cycleForPayDate(scheduledPayDate: string): PayCycle {
-  const { year, month, day } = parseYmd(scheduledPayDate);
-  if (day <= 15) {
-    return cycleForYmd(formatYmd(year, month, 1));
-  }
-  return cycleForYmd(formatYmd(year, month, 16));
+  return cycleForYmd(addDays(scheduledPayDate, -7));
 }
 
 export function formatManilaDate(ymd: string) {
@@ -117,4 +103,4 @@ export function formatPhp(amount: number) {
 }
 
 export const PAYOUT_COPY =
-  "You earn commission on recorded sales. Payouts are reviewed and released on the 15th and 30th of each month (last day of February). Nothing is deposited automatically.";
+  "You earn commission on every approved sale. Payouts are released every Friday to your primary payout account, covering sales from the Friday before up to Thursday 11:59 PM (Manila time).";

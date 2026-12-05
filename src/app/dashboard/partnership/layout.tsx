@@ -14,7 +14,7 @@ export default async function PartnershipLayout({
   return (
     <DashboardShell
       title="JDC Partnership Program"
-      description="Promote our programs with your own link and QR per campaign. Commissions are paid on the 15th and 30th."
+      description="Promote our programs with your own link and QR per campaign. Commissions are paid every Friday."
     >
       <PartnershipNav isAdmin={user.role === "admin"} />
       {children}

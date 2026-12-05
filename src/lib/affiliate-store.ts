@@ -5,6 +5,7 @@ import {
   canPromoteCampaign,
   defaultCampaignForPrograms,
   getProductCampaign,
+  describeAccount,
   normalizeAffiliateCode,
   parseAffiliatePrograms,
   PRODUCT_CAMPAIGNS,
@@ -26,6 +27,7 @@ import {
   AffiliateClick,
   AffiliateMaterial,
   AffiliatePayout,
+  AffiliatePayoutAccount,
   AffiliatePayoutMethod,
   AffiliatePayoutStatus,
   AffiliateProfile,
@@ -39,7 +41,7 @@ import {
 
 const memory = {
   profiles: [] as AffiliateProfile[],
-  methods: [] as AffiliatePayoutMethod[],
+  accounts: [] as AffiliatePayoutAccount[],
   sales: [] as AffiliateSale[],
   payouts: [] as AffiliatePayout[],
   campaigns: [] as AffiliateCampaign[],
@@ -78,6 +80,22 @@ function asNumber(value: unknown, fallback = 0) {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
+// node-postgres returns DATE and TIMESTAMPTZ columns as Date objects; String(date) is not
+// something Postgres or our YYYY-MM-DD helpers can read back, so normalise them here.
+function asYmd(value: unknown) {
+  if (value instanceof Date) {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
+  }
+  return String(value ?? "").slice(0, 10);
+}
+
+function asIso(value: unknown, fallback = "") {
+  if (value instanceof Date) return value.toISOString();
+  if (value === null || value === undefined || value === "") return fallback;
+  return String(value);
+}
+
 function asBool(value: unknown) {
   return value === true || value === "t" || value === "true" || value === 1 || value === "1";
 }
@@ -90,19 +108,26 @@ function mapProfile(row: Record<string, unknown>): AffiliateProfile {
     status: row.status === "paused" || row.status === "invited" ? row.status : "active",
     commissionRate: asNumber(row.commission_rate, DEFAULT_COMMISSION_RATE),
     programs: parseAffiliatePrograms(row.programs),
-    activatedAt: String(row.activated_at ?? new Date().toISOString()),
+    activatedAt: asIso(row.activated_at, new Date().toISOString()),
   };
 }
 
-function mapMethod(row: Record<string, unknown>): AffiliatePayoutMethod {
-  const method = String(row.method ?? "bank");
+function asMethodKind(value: unknown): PayoutMethodKind {
+  const method = String(value ?? "bank");
+  return method === "gcash" || method === "maya" || method === "other" ? method : "bank";
+}
+
+function mapAccount(row: Record<string, unknown>): AffiliatePayoutAccount {
   return {
+    id: String(row.id ?? ""),
     userId: String(row.user_id ?? ""),
-    method: method === "gcash" || method === "maya" || method === "other" ? method : "bank",
+    method: asMethodKind(row.method),
     bankName: String(row.bank_name ?? ""),
     accountName: String(row.account_name ?? ""),
     accountNumber: String(row.account_number ?? ""),
-    updatedAt: String(row.updated_at ?? new Date().toISOString()),
+    isPrimary: asBool(row.is_primary),
+    createdAt: asIso(row.created_at, new Date().toISOString()),
+    updatedAt: asIso(row.updated_at, new Date().toISOString()),
   };
 }
 
@@ -116,14 +141,15 @@ function mapSale(row: Record<string, unknown>): AffiliateSale {
     source: String(row.source ?? ""),
     campaignSlug: String(row.campaign_slug ?? ""),
     status: status === "pending" || status === "void" ? status : "approved",
-    soldAt: String(row.sold_at ?? ""),
-    periodStart: String(row.period_start ?? ""),
-    periodEnd: String(row.period_end ?? ""),
-    scheduledPayDate: String(row.scheduled_pay_date ?? ""),
+    soldAt: asYmd(row.sold_at),
+    periodStart: asYmd(row.period_start),
+    periodEnd: asYmd(row.period_end),
+    scheduledPayDate: asYmd(row.scheduled_pay_date),
     payoutId: String(row.payout_id ?? ""),
-    createdAt: String(row.created_at ?? new Date().toISOString()),
+    createdAt: asIso(row.created_at, new Date().toISOString()),
     level: Math.max(1, asNumber(row.level, 1)),
     parentSaleId: String(row.parent_sale_id ?? ""),
+    holdNote: String(row.hold_note ?? ""),
   };
 }
 
@@ -134,13 +160,14 @@ function mapPayout(row: Record<string, unknown>): AffiliatePayout {
     affiliateUserId: String(row.affiliate_user_id ?? ""),
     amount: asNumber(row.amount),
     status: status === "approved" || status === "paid" ? status : "pending",
-    periodStart: String(row.period_start ?? ""),
-    periodEnd: String(row.period_end ?? ""),
-    scheduledPayDate: String(row.scheduled_pay_date ?? ""),
-    paidAt: String(row.paid_at ?? ""),
+    periodStart: asYmd(row.period_start),
+    periodEnd: asYmd(row.period_end),
+    scheduledPayDate: asYmd(row.scheduled_pay_date),
+    paidAt: asIso(row.paid_at),
     reference: String(row.reference ?? ""),
     note: String(row.note ?? ""),
-    createdAt: String(row.created_at ?? new Date().toISOString()),
+    sentTo: String(row.sent_to ?? ""),
+    createdAt: asIso(row.created_at, new Date().toISOString()),
   };
 }
 
@@ -180,7 +207,7 @@ function mapClick(row: Record<string, unknown>): AffiliateClick {
     campaignSlug: String(row.campaign_slug ?? ""),
     path: String(row.path ?? ""),
     userAgent: String(row.user_agent ?? ""),
-    createdAt: String(row.created_at ?? new Date().toISOString()),
+    createdAt: asIso(row.created_at, new Date().toISOString()),
   };
 }
 
@@ -193,7 +220,7 @@ function mapAttribution(row: Record<string, unknown>): AffiliateAttribution {
     email: String(row.email ?? ""),
     name: String(row.name ?? ""),
     userId: String(row.user_id ?? ""),
-    createdAt: String(row.created_at ?? new Date().toISOString()),
+    createdAt: asIso(row.created_at, new Date().toISOString()),
   };
 }
 
@@ -262,6 +289,42 @@ async function ensureTable(client: Pool) {
       note TEXT NOT NULL DEFAULT '',
       created_at TIMESTAMPTZ DEFAULT NOW()
     )
+  `);
+  await client.query(`ALTER TABLE affiliate_payouts ADD COLUMN IF NOT EXISTS sent_to TEXT NOT NULL DEFAULT ''`);
+  await client.query(`ALTER TABLE affiliate_sales ADD COLUMN IF NOT EXISTS hold_note TEXT NOT NULL DEFAULT ''`);
+  // Weekly Friday payouts: move every unpaid commission onto its Friday cycle
+  // (Fri 12:00 AM to Thu 11:59 PM Manila, paid the Friday after). Idempotent; paid rows keep their history.
+  await client.query(`
+    UPDATE affiliate_sales
+    SET period_start = sold_at - ((EXTRACT(DOW FROM sold_at)::int + 2) % 7),
+        period_end = sold_at - ((EXTRACT(DOW FROM sold_at)::int + 2) % 7) + 6,
+        scheduled_pay_date = sold_at - ((EXTRACT(DOW FROM sold_at)::int + 2) % 7) + 7
+    WHERE payout_id = ''
+      AND scheduled_pay_date <> sold_at - ((EXTRACT(DOW FROM sold_at)::int + 2) % 7) + 7
+  `);
+  // Partners can keep several payout cards; one is primary and receives the Friday payout.
+  await client.query(`
+    CREATE TABLE IF NOT EXISTS affiliate_payout_accounts (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      method TEXT NOT NULL,
+      bank_name TEXT NOT NULL DEFAULT '',
+      account_name TEXT NOT NULL DEFAULT '',
+      account_number TEXT NOT NULL DEFAULT '',
+      is_primary BOOLEAN NOT NULL DEFAULT FALSE,
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    )
+  `);
+  await client.query(`CREATE INDEX IF NOT EXISTS affiliate_payout_accounts_user_idx ON affiliate_payout_accounts (user_id)`);
+  // Carry the old single payout method over as the partner's primary card. The old row is
+  // deleted as soon as the partner touches their cards, so this never re-adds a deleted card.
+  await client.query(`
+    INSERT INTO affiliate_payout_accounts (id, user_id, method, bank_name, account_name, account_number, is_primary, created_at, updated_at)
+    SELECT 'acct-' || m.user_id, m.user_id, m.method, m.bank_name, m.account_name, m.account_number, TRUE, m.updated_at, m.updated_at
+    FROM affiliate_payout_methods m
+    WHERE NOT EXISTS (SELECT 1 FROM affiliate_payout_accounts a WHERE a.user_id = m.user_id)
+    ON CONFLICT (id) DO NOTHING
   `);
   await client.query(`
     CREATE TABLE IF NOT EXISTS affiliate_campaigns (
@@ -535,58 +598,159 @@ export async function wouldCreateSponsorCycle(userId: string, sponsorId: string)
   return false;
 }
 
-export async function getPayoutMethod(userId: string) {
+export const MAX_PAYOUT_ACCOUNTS = 4;
+
+function sortAccounts(list: AffiliatePayoutAccount[]) {
+  return list
+    .slice()
+    .sort((x, y) => Number(y.isPrimary) - Number(x.isPrimary) || x.createdAt.localeCompare(y.createdAt));
+}
+
+export async function listPayoutAccounts(userId?: string) {
   return withStore(
     async (client) => {
-      const result = await client.query(
-        "SELECT * FROM affiliate_payout_methods WHERE user_id = $1 LIMIT 1",
-        [userId],
-      );
-      return result.rows[0] ? mapMethod(result.rows[0]) : null;
+      const result = userId
+        ? await client.query("SELECT * FROM affiliate_payout_accounts WHERE user_id = $1", [userId])
+        : await client.query("SELECT * FROM affiliate_payout_accounts");
+      return sortAccounts(result.rows.map(mapAccount));
     },
-    () => memory.methods.find((item) => item.userId === userId) ?? null,
+    () => sortAccounts(memory.accounts.filter((item) => !userId || item.userId === userId)),
   );
 }
 
-export async function savePayoutMethod(input: {
+export async function getPrimaryPayoutAccount(userId: string) {
+  const accounts = await listPayoutAccounts(userId);
+  return accounts.find((item) => item.isPrimary) ?? accounts[0] ?? null;
+}
+
+/** The partner's primary payout account in the older single-method shape. */
+export async function getPayoutMethod(userId: string): Promise<AffiliatePayoutMethod | null> {
+  const account = await getPrimaryPayoutAccount(userId);
+  return account
+    ? {
+        userId: account.userId,
+        method: account.method,
+        bankName: account.bankName,
+        accountName: account.accountName,
+        accountNumber: account.accountNumber,
+        updatedAt: account.updatedAt,
+      }
+    : null;
+}
+
+export async function savePayoutAccount(input: {
+  id?: string;
   userId: string;
   method: PayoutMethodKind;
   bankName: string;
   accountName: string;
   accountNumber: string;
 }) {
-  const next: AffiliatePayoutMethod = {
-    ...input,
-    updatedAt: new Date().toISOString(),
-  };
-  const index = memory.methods.findIndex((item) => item.userId === input.userId);
-  if (index >= 0) {
-    memory.methods[index] = next;
-  } else {
-    memory.methods.unshift(next);
+  const existing = await listPayoutAccounts(input.userId);
+  const current = input.id ? existing.find((item) => item.id === input.id) : undefined;
+  if (input.id && !current) {
+    throw new Error("That payout account was not found.");
   }
+  if (!current && existing.length >= MAX_PAYOUT_ACCOUNTS) {
+    throw new Error(`You can keep up to ${MAX_PAYOUT_ACCOUNTS} payout accounts. Delete one first.`);
+  }
+  const now = new Date().toISOString();
+  const next: AffiliatePayoutAccount = {
+    id: current?.id ?? newId("acct"),
+    userId: input.userId,
+    method: input.method,
+    bankName: input.bankName,
+    accountName: input.accountName,
+    accountNumber: input.accountNumber,
+    isPrimary: current ? current.isPrimary : existing.length === 0,
+    createdAt: current?.createdAt ?? now,
+    updatedAt: now,
+  };
+  const index = memory.accounts.findIndex((item) => item.id === next.id);
+  if (index >= 0) memory.accounts[index] = next;
+  else memory.accounts.push(next);
 
   await withStore(
     async (client) => {
       await client.query(
         `
-        INSERT INTO affiliate_payout_methods (user_id, method, bank_name, account_name, account_number, updated_at)
-        VALUES ($1, $2, $3, $4, $5, $6)
-        ON CONFLICT (user_id) DO UPDATE SET
+        INSERT INTO affiliate_payout_accounts
+          (id, user_id, method, bank_name, account_name, account_number, is_primary, created_at, updated_at)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+        ON CONFLICT (id) DO UPDATE SET
           method = EXCLUDED.method,
           bank_name = EXCLUDED.bank_name,
           account_name = EXCLUDED.account_name,
           account_number = EXCLUDED.account_number,
           updated_at = EXCLUDED.updated_at
         `,
-        [next.userId, next.method, next.bankName, next.accountName, next.accountNumber, next.updatedAt],
+        [
+          next.id,
+          next.userId,
+          next.method,
+          next.bankName,
+          next.accountName,
+          next.accountNumber,
+          next.isPrimary,
+          next.createdAt,
+          next.updatedAt,
+        ],
       );
+      await client.query("DELETE FROM affiliate_payout_methods WHERE user_id = $1", [input.userId]);
       return next;
     },
     () => next,
   );
-
   return next;
+}
+
+export async function makePrimaryPayoutAccount(userId: string, id: string) {
+  const existing = await listPayoutAccounts(userId);
+  if (!existing.some((item) => item.id === id)) {
+    return false;
+  }
+  for (const item of memory.accounts) {
+    if (item.userId === userId) item.isPrimary = item.id === id;
+  }
+  await withStore(
+    async (client) => {
+      await client.query("UPDATE affiliate_payout_accounts SET is_primary = (id = $2) WHERE user_id = $1", [userId, id]);
+      await client.query("DELETE FROM affiliate_payout_methods WHERE user_id = $1", [userId]);
+      return true;
+    },
+    () => true,
+  );
+  return true;
+}
+
+export async function deletePayoutAccount(userId: string, id: string) {
+  const existing = await listPayoutAccounts(userId);
+  const target = existing.find((item) => item.id === id);
+  if (!target) {
+    return false;
+  }
+  const nextPrimary = target.isPrimary ? existing.find((item) => item.id !== id) : undefined;
+  memory.accounts = memory.accounts.filter((item) => item.id !== id);
+  if (nextPrimary) {
+    for (const item of memory.accounts) {
+      if (item.userId === userId) item.isPrimary = item.id === nextPrimary.id;
+    }
+  }
+  await withStore(
+    async (client) => {
+      await client.query("DELETE FROM affiliate_payout_accounts WHERE id = $1 AND user_id = $2", [id, userId]);
+      if (nextPrimary) {
+        await client.query("UPDATE affiliate_payout_accounts SET is_primary = (id = $2) WHERE user_id = $1", [
+          userId,
+          nextPrimary.id,
+        ]);
+      }
+      await client.query("DELETE FROM affiliate_payout_methods WHERE user_id = $1", [userId]);
+      return true;
+    },
+    () => true,
+  );
+  return true;
 }
 
 export async function listSales(affiliateUserId?: string) {
@@ -659,6 +823,7 @@ export async function recordSale(input: {
     commissionAmount: commissionFor(campaign, 1, input.grossAmount),
     level: 1,
     parentSaleId: "",
+    holdNote: "",
   };
 
   // Override commissions: level 2 pays the referrer's sponsor, level 3 the sponsor's sponsor.
@@ -680,6 +845,7 @@ export async function recordSale(input: {
         commissionAmount: amount,
         level,
         parentSaleId: sale.id,
+        holdNote: "",
       });
     }
     sponsorId = sponsor.sponsorId;
@@ -961,33 +1127,41 @@ export async function unpaidApprovedSales(affiliateUserId?: string) {
   return sales.filter((item) => item.status === "approved" && !item.payoutId);
 }
 
+/** Commissions that go out on this Friday: approved, unpaid, not on hold, due on or before it. */
+function dueOn(sales: AffiliateSale[], payDate: string) {
+  return sales.filter(
+    (item) => item.status === "approved" && !item.payoutId && !item.holdNote && item.scheduledPayDate <= payDate,
+  );
+}
+
 export async function markCyclePaid(input: {
   affiliateUserId: string;
   scheduledPayDate: string;
   reference: string;
   note?: string;
 }) {
-  const unpaid = (await unpaidApprovedSales(input.affiliateUserId)).filter(
-    (item) => item.scheduledPayDate === input.scheduledPayDate,
-  );
+  const unpaid = dueOn(await listSales(input.affiliateUserId), input.scheduledPayDate);
 
   if (unpaid.length === 0) {
     return null;
   }
 
+  const account = await getPrimaryPayoutAccount(input.affiliateUserId);
   const cycle = cycleForPayDate(input.scheduledPayDate);
+  const earliest = unpaid.reduce((min, item) => (item.periodStart < min ? item.periodStart : min), cycle.periodStart);
   const amount = Math.round(unpaid.reduce((sum, item) => sum + item.commissionAmount, 0) * 100) / 100;
   const payout: AffiliatePayout = {
     id: newId("payout"),
     affiliateUserId: input.affiliateUserId,
     amount,
     status: "paid",
-    periodStart: cycle.periodStart,
+    periodStart: earliest,
     periodEnd: cycle.periodEnd,
     scheduledPayDate: input.scheduledPayDate,
     paidAt: new Date().toISOString(),
     reference: input.reference.trim(),
     note: input.note?.trim() ?? "",
+    sentTo: account ? describeAccount(account) : "",
     createdAt: new Date().toISOString(),
   };
 
@@ -1006,9 +1180,9 @@ export async function markCyclePaid(input: {
         `
         INSERT INTO affiliate_payouts (
           id, affiliate_user_id, amount, status, period_start, period_end,
-          scheduled_pay_date, paid_at, reference, note, created_at
+          scheduled_pay_date, paid_at, reference, note, sent_to, created_at
         )
-        VALUES ($1,$2,$3,'paid',$4,$5,$6,$7,$8,$9,$10)
+        VALUES ($1,$2,$3,'paid',$4,$5,$6,$7,$8,$9,$10,$11)
         `,
         [
           payout.id,
@@ -1020,6 +1194,7 @@ export async function markCyclePaid(input: {
           payout.paidAt,
           payout.reference,
           payout.note,
+          payout.sentTo,
           payout.createdAt,
         ],
       );
@@ -1033,6 +1208,91 @@ export async function markCyclePaid(input: {
   );
 
   return payout;
+}
+
+/** Put a partner's unpaid commissions due by this Friday on hold, or release them (empty note). */
+export async function setPartnerHold(input: { affiliateUserId: string; scheduledPayDate: string; note: string }) {
+  const note = input.note.trim();
+  const sales = (await listSales(input.affiliateUserId)).filter(
+    (item) =>
+      item.status === "approved" &&
+      !item.payoutId &&
+      item.scheduledPayDate <= input.scheduledPayDate &&
+      (note ? !item.holdNote : Boolean(item.holdNote)),
+  );
+  if (sales.length === 0) {
+    return 0;
+  }
+  const ids = new Set(sales.map((item) => item.id));
+  for (const item of memory.sales) {
+    if (ids.has(item.id)) item.holdNote = note;
+  }
+  await withStore(
+    async (client) => {
+      await client.query("UPDATE affiliate_sales SET hold_note = $1 WHERE id = ANY($2::text[])", [note, [...ids]]);
+      return true;
+    },
+    () => true,
+  );
+  return sales.length;
+}
+
+export type PayoutRunRow = {
+  affiliateUserId: string;
+  amount: number;
+  sales: AffiliateSale[];
+  overdue: number;
+  held: AffiliateSale[];
+  heldAmount: number;
+  account: AffiliatePayoutAccount | null;
+  accountCount: number;
+};
+
+/** Everything Finance needs for one Friday: who is due, how much, and where to send it. */
+export async function payoutRun(payDate: string) {
+  const [sales, accounts, payouts] = await Promise.all([listSales(), listPayoutAccounts(), listPayouts()]);
+  const rows = new Map<string, PayoutRunRow>();
+  const rowFor = (userId: string) => {
+    let row = rows.get(userId);
+    if (!row) {
+      const mine = accounts.filter((item) => item.userId === userId);
+      row = {
+        affiliateUserId: userId,
+        amount: 0,
+        sales: [],
+        overdue: 0,
+        held: [],
+        heldAmount: 0,
+        account: mine.find((item) => item.isPrimary) ?? mine[0] ?? null,
+        accountCount: mine.length,
+      };
+      rows.set(userId, row);
+    }
+    return row;
+  };
+  for (const sale of sales) {
+    if (sale.status !== "approved" || sale.payoutId || sale.scheduledPayDate > payDate) continue;
+    const row = rowFor(sale.affiliateUserId);
+    if (sale.holdNote) {
+      row.held.push(sale);
+      row.heldAmount += sale.commissionAmount;
+    } else {
+      row.sales.push(sale);
+      row.amount += sale.commissionAmount;
+      if (sale.scheduledPayDate < payDate) row.overdue += 1;
+    }
+  }
+  const paid = payouts.filter((item) => item.status === "paid" && item.scheduledPayDate === payDate);
+  const pending = sales.filter(
+    (item) => item.status === "pending" && !item.payoutId && item.scheduledPayDate <= payDate,
+  );
+  return {
+    payDate,
+    due: [...rows.values()].filter((row) => row.amount > 0).sort((a, b) => b.amount - a.amount),
+    held: [...rows.values()].filter((row) => row.heldAmount > 0),
+    paid,
+    pendingReview: pending,
+  };
 }
 
 export async function listCampaigns(activeOnly = true) {
@@ -1382,9 +1642,9 @@ export async function affiliateDashboardStats(userId: string) {
   const now = Date.now();
   const day = 86400000;
 
-  const approvedUnpaid = sales.filter((item) => item.status === "approved" && !item.payoutId);
+  const approvedUnpaid = sales.filter((item) => item.status === "approved" && !item.payoutId && !item.holdNote);
   const thisCycle = approvedUnpaid
-    .filter((item) => item.scheduledPayDate === payday)
+    .filter((item) => item.scheduledPayDate <= payday)
     .reduce((sum, item) => sum + item.commissionAmount, 0);
   const nextCycle = approvedUnpaid
     .filter((item) => item.scheduledPayDate === following)
@@ -1418,7 +1678,7 @@ export async function adminPartnershipSnapshot() {
   const payday = nextPayDate();
   const following = followingPayDate();
   const dueThis = unpaid
-    .filter((item) => item.scheduledPayDate === payday)
+    .filter((item) => item.scheduledPayDate <= payday && !item.holdNote)
     .reduce((sum, item) => sum + item.commissionAmount, 0);
   return {
     activeAffiliates: profiles.filter((item) => item.status === "active").length,
@@ -1427,18 +1687,6 @@ export async function adminPartnershipSnapshot() {
     followingPayday: following,
     unpaidCount: unpaid.length,
   };
-}
-
-export async function cycleQueue(scheduledPayDate: string) {
-  const unpaid = await unpaidApprovedSales();
-  const grouped = new Map<string, { amount: number; sales: AffiliateSale[] }>();
-  for (const sale of unpaid.filter((item) => item.scheduledPayDate === scheduledPayDate)) {
-    const current = grouped.get(sale.affiliateUserId) ?? { amount: 0, sales: [] };
-    current.amount += sale.commissionAmount;
-    current.sales.push(sale);
-    grouped.set(sale.affiliateUserId, current);
-  }
-  return grouped;
 }
 
 export type { AffiliatePayoutStatus };

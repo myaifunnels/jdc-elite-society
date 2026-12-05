@@ -6,19 +6,16 @@ import {
   PartnershipFormState,
   saveAffiliateCampaign,
   saveAffiliateMaterial,
-  saveAffiliatePayoutMethod,
   approveAllPartnershipsAction,
   grantAffiliateAccess,
-  markAffiliateCyclePaid,
   recordAffiliateSale,
   updateAffiliateProfile,
   voidAffiliateSale,
 } from "@/app/dashboard/partnership/actions";
 import { programs } from "@/data/programs";
 import { FloatField } from "@/components/forms/float-field";
-import { AffiliatePayoutMethod, AffiliateProfile, AuthUser, PayoutMethodKind } from "@/lib/types";
-import { maskAccountNumber, PRODUCT_CAMPAIGNS, programLabel } from "@/lib/affiliate";
-import { formatPhp } from "@/lib/pay-cycle";
+import { AffiliateProfile, AuthUser } from "@/lib/types";
+import { PRODUCT_CAMPAIGNS, programLabel } from "@/lib/affiliate";
 
 const initial: PartnershipFormState = {};
 
@@ -243,36 +240,6 @@ export function RecordSaleForm({
   );
 }
 
-export function MarkPaidForm({
-  affiliateUserId,
-  scheduledPayDate,
-  amount,
-}: {
-  affiliateUserId: string;
-  scheduledPayDate: string;
-  amount: number;
-}) {
-  const [state, action, pending] = useActionState(markAffiliateCyclePaid, initial);
-
-  return (
-    <form action={action} className="grid gap-2">
-      <input type="hidden" name="affiliateUserId" value={affiliateUserId} />
-      <input type="hidden" name="scheduledPayDate" value={scheduledPayDate} />
-      <FloatField label="GCash / bank reference">
-        <input name="reference" required placeholder=" " />
-      </FloatField>
-      <FloatField label="Note">
-        <input name="note" placeholder=" " />
-      </FloatField>
-      {state.error ? <p className="text-sm text-red-500">{state.error}</p> : null}
-      {state.success ? <p className="text-sm text-emerald-400">{state.success}</p> : null}
-      <button type="submit" disabled={pending} className="macos-btn macos-btn-primary pressable w-fit disabled:opacity-70">
-        {pending ? "Saving…" : `Mark ${formatPhp(amount)} paid`}
-      </button>
-    </form>
-  );
-}
-
 export function VoidSaleForm({ saleId }: { saleId: string }) {
   const [state, action, pending] = useActionState(voidAffiliateSale, initial);
   return (
@@ -282,53 +249,6 @@ export function VoidSaleForm({ saleId }: { saleId: string }) {
         {pending ? "Voiding…" : "Void"}
       </button>
       {state.error ? <p className="text-xs text-red-500">{state.error}</p> : null}
-    </form>
-  );
-}
-
-export function PayoutMethodForm({ method }: { method: AffiliatePayoutMethod | null }) {
-  const [state, action, pending] = useActionState(saveAffiliatePayoutMethod, initial);
-  const [payoutKind, setPayoutKind] = useState<PayoutMethodKind>(method?.method ?? "gcash");
-
-  return (
-    <form action={action} className="grid gap-3">
-      <label className="auth-field">
-        Method
-        <select
-          name="method"
-          className="macos-select"
-          value={payoutKind}
-          onChange={(event) => setPayoutKind(event.target.value as PayoutMethodKind)}
-        >
-          <option value="gcash">GCash</option>
-          <option value="maya">Maya</option>
-          <option value="bank">Bank transfer</option>
-          <option value="other">Other e-wallet</option>
-        </select>
-      </label>
-      {payoutKind === "other" ? (
-        <FloatField label="Which e-wallet?">
-          <input name="bankName" defaultValue={method?.bankName ?? ""} placeholder=" " required />
-        </FloatField>
-      ) : (
-        <FloatField label="Bank or wallet name">
-          <input name="bankName" defaultValue={method?.bankName ?? ""} placeholder=" " />
-        </FloatField>
-      )}
-      <FloatField label="Account name">
-        <input name="accountName" defaultValue={method?.accountName ?? ""} required placeholder=" " />
-      </FloatField>
-      <FloatField label="Account or mobile number">
-        <input name="accountNumber" defaultValue={method?.accountNumber ?? ""} required placeholder=" " />
-      </FloatField>
-      {method?.accountNumber ? (
-        <p className="text-xs text-[var(--muted)]">Currently on file: {maskAccountNumber(method.accountNumber)}</p>
-      ) : null}
-      {state.error ? <p className="text-sm text-red-500">{state.error}</p> : null}
-      {state.success ? <p className="text-sm text-emerald-400">{state.success}</p> : null}
-      <button type="submit" disabled={pending} className="macos-btn macos-btn-primary pressable w-fit disabled:opacity-70">
-        {pending ? "Saving…" : "Save payout details"}
-      </button>
     </form>
   );
 }

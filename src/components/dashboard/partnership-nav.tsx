@@ -6,6 +6,7 @@ import {
   FolderDown,
   LayoutDashboard,
   Megaphone,
+  Landmark,
   Network,
   QrCode,
   Shield,
@@ -26,7 +27,11 @@ const items = [
 export function PartnershipNav({ isAdmin }: { isAdmin: boolean }) {
   const pathname = usePathname();
   const links = isAdmin
-    ? [...items, { href: "/dashboard/partnership/admin", label: "Admin", icon: Shield }]
+    ? [
+        ...items,
+        { href: "/dashboard/partnership/admin/payouts", label: "Payout Run", icon: Landmark },
+        { href: "/dashboard/partnership/admin", label: "Admin", icon: Shield },
+      ]
     : items;
 
   return (
@@ -36,7 +41,9 @@ export function PartnershipNav({ isAdmin }: { isAdmin: boolean }) {
         const active =
           item.href === "/dashboard/partnership"
             ? pathname === item.href
-            : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            : item.href === "/dashboard/partnership/admin"
+              ? pathname === item.href
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (
           <Link
             key={item.href}

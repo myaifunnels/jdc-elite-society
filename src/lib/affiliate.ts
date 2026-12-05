@@ -99,6 +99,23 @@ export function affiliateLinkPath(code: string, campaignSlug = "") {
   return campaign ? `/go/${safe}/${campaign}` : `/go/${safe}`;
 }
 
+type AccountLike = { method: string; bankName: string; accountName: string; accountNumber: string };
+
+export function payoutMethodLabel(account: Pick<AccountLike, "method" | "bankName">) {
+  if (account.method === "gcash") return "GCash";
+  if (account.method === "maya") return "Maya";
+  return account.bankName || (account.method === "bank" ? "Bank" : "E-wallet");
+}
+
+export function payoutMethodType(account: Pick<AccountLike, "method">) {
+  return account.method === "bank" ? "Bank" : "E-wallet";
+}
+
+/** e.g. "GCash · Juan Dela Cruz · 09171234567" — admins and Finance only. */
+export function describeAccount(account: AccountLike) {
+  return `${payoutMethodLabel(account)} · ${account.accountName} · ${account.accountNumber}`;
+}
+
 export function maskAccountNumber(value: string) {
   const digits = value.replace(/\s+/g, "");
   if (digits.length < 4) {
