@@ -1,7 +1,9 @@
 import Link from "next/link";
 
 import { MacosWindow } from "@/components/dashboard/macos-window";
+import { MemberCard } from "@/components/dashboard/member-card";
 import { PayoutAccountCards } from "@/components/dashboard/payout-cards";
+import { getMemberCardData } from "@/lib/member-card";
 import { getProductCampaign, maskAccountNumber, payoutMethodLabel } from "@/lib/affiliate";
 import { listPayoutAccounts, listPayouts, listSales, MAX_PAYOUT_ACCOUNTS } from "@/lib/affiliate-store";
 import {
@@ -31,10 +33,11 @@ function statusFor(sale: AffiliateSale, payday: string) {
 
 export default async function PartnershipPayoutsPage() {
   const user = await requireAffiliateAccess();
-  const [accounts, sales, payouts] = await Promise.all([
+  const [accounts, sales, payouts, card] = await Promise.all([
     listPayoutAccounts(user.id),
     listSales(user.id),
     listPayouts(user.id),
+    getMemberCardData(user, true),
   ]);
   const today = manilaYmd();
   const payday = nextPayDate(today);
@@ -54,6 +57,9 @@ export default async function PartnershipPayoutsPage() {
 
   return (
     <div className="dashboard-widget-grid">
+      <div className="dashboard-span-2">
+        <MemberCard data={card} />
+      </div>
       <section className="pp-hero dashboard-span-2" aria-label="Next payout">
         <p className="pp-eyebrow">
           Next payout · {isFriday ? "today, " : ""}

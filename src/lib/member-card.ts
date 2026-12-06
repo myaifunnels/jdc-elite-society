@@ -35,7 +35,7 @@ export async function getMemberCardData(user: AuthUser, partner: boolean): Promi
     ]);
     if (profile) {
       const active = new Set(rules.map((item) => item.slug));
-      const allowed = campaignsForPrograms(profile.programs ?? user.affiliatePrograms, user.role === "admin").filter(
+      const allowed = campaignsForPrograms(profile.programs?.length ? profile.programs : user.affiliatePrograms, user.role === "admin").filter(
         (item) => active.has(item.slug),
       );
       const pick = allowed.find((item) => item.slug === ELITE_SLUG) ?? allowed[0];

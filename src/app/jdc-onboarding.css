@@ -588,3 +588,5 @@ body > .notification-scrim { z-index: 85; }
 .notification-badge { box-shadow: 0 0 0 2px #010309; }
 @keyframes jdc-notif-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .notification-panel { animation: none; } }
+.mc-meta { flex-direction: column; gap: 0.1rem; }
+.mc-meta > span[aria-hidden] { display: none; }

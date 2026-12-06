@@ -7,6 +7,8 @@ import { ContactAvatar } from "@/components/dashboard/contact-avatar";
 import { ContactAddressVerifyNotice } from "@/components/dashboard/contact-address-verify-notice";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { MacosWindow } from "@/components/dashboard/macos-window";
+import { MemberCard } from "@/components/dashboard/member-card";
+import { getMemberCardData } from "@/lib/member-card";
 import { PartnersMap } from "@/components/dashboard/partners-map";
 import { QuickLinksCard } from "@/components/dashboard/quick-links-card";
 import { dashboardMetrics } from "@/data/crm";
@@ -57,6 +59,7 @@ export default async function DashboardPage() {
         }
       >
         <div className="account-dash-stack">
+          <MemberCard data={await getMemberCardData(user, hasAccess(access, "partnership"))} />
           {universityOpen ? (
             <>
               <div className="dashboard-span-2" style={{ minHeight: "28rem" }}>
@@ -144,6 +147,9 @@ export default async function DashboardPage() {
         description="Only your assigned contacts and your own coverage. You do not see the full admin workspace."
       >
         <div className="dashboard-widget-grid">
+          <div className="dashboard-span-2">
+            <MemberCard data={await getMemberCardData(user, hasAccess(access, "partnership"))} />
+          </div>
           {metrics.map((metric) => (
             <article key={metric.label} className="dashboard-metric-card">
               <p className="macos-kicker">{metric.label}</p>
