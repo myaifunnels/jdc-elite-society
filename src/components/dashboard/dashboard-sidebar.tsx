@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import {
   Clapperboard,
+  ClipboardList,
   Globe,
   GraduationCap,
   Handshake,
@@ -53,6 +54,7 @@ const navCatalog: Array<{
   { href: "/dashboard/project-jdc", label: "Project JDC", icon: ListChecks, capability: "projectJdc" },
   { href: "/dashboard/partnership", label: "Partnership", icon: Handshake, capability: "partnership" },
   { href: "/dashboard/access", label: "Access", icon: Shield, capability: "access" },
+  { href: "/dashboard/onboarding-answers", label: "Member answers", icon: ClipboardList, capability: "access" },
   { href: "/dashboard/integrations", label: "Integrations", icon: Plug, capability: "integrations" },
   { href: "/dashboard/automation", label: "Automation", icon: Zap, capability: "automation" },
   { href: "/dashboard/webinars", label: "Webinars", icon: Clapperboard, capability: "webinars" },

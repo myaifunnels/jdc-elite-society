@@ -3,6 +3,9 @@ import Link from "next/link";
 
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { OnboardingChecklist, OnboardingIntro, type OnboardingStep } from "@/components/dashboard/onboarding-start";
+import { OnboardingQuiz } from "@/components/dashboard/onboarding-quiz";
+import { getOnboardingAnswers } from "@/lib/onboarding-answers-store";
+import { isOnboardingComplete } from "@/lib/onboarding-questions";
 import { hasAccess } from "@/lib/access";
 import { resolveAccess } from "@/lib/access-store";
 import { requireCapability } from "@/lib/session";
@@ -13,14 +16,24 @@ export const metadata = { title: "Start here" };
 export default async function StartHerePage() {
   const { user } = await requireCapability("profile");
   const access = await resolveAccess(user);
-  const [tickets] = await Promise.all([
+  const [tickets, answerRecord] = await Promise.all([
     hasAccess(access, "support") ? listSupportTicketsForUser(user.id).catch(() => []) : Promise.resolve([]),
+    getOnboardingAnswers(user.id),
   ]);
+  const answered = isOnboardingComplete(answerRecord?.answers);
 
   const firstName = user.name.split(" ")[0] || "there";
   const partner = hasAccess(access, "partnership");
 
   const steps: OnboardingStep[] = [
+    {
+      id: "questions",
+      title: "Answer 5 quick questions",
+      why: "Tell us your goal so your coach can guide you better.",
+      href: "#about-you",
+      cta: "Answer now",
+      done: answered,
+    },
     {
       id: "photo",
       title: "Add your photo",
@@ -133,7 +146,17 @@ export default async function StartHerePage() {
     >
       <div className="ob-stack">
         <OnboardingIntro firstName={firstName} />
+        {answered ? null : (
+          <div id="about-you" className="ob-anchor">
+            <OnboardingQuiz firstName={firstName} initial={answerRecord?.answers} saved={false} />
+          </div>
+        )}
         <OnboardingChecklist firstName={firstName} steps={steps} />
+        {answered ? (
+          <div id="about-you" className="ob-anchor">
+            <OnboardingQuiz firstName={firstName} initial={answerRecord?.answers} saved />
+          </div>
+        ) : null}
 
         <section aria-labelledby="ob-tiles-title">
           <h2 id="ob-tiles-title" className="ob-section-title">

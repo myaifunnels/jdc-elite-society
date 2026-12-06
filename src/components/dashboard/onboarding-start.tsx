@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   Camera,
+  ClipboardList,
   Check,
   GraduationCap,
   Handshake,
@@ -81,6 +82,7 @@ function useLocalSteps() {
 }
 
 const ICONS = {
+  questions: ClipboardList,
   photo: Camera,
   profile: UserRoundPen,
   university: GraduationCap,
