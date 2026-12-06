@@ -9,12 +9,15 @@ import { ShowcaseMotion } from "@/components/sections/showcase-motion";
  * Never add returns, income promises or invented counts.
  */
 
+// Branded JDC Elite graphics (Higgsfield, Dec 6 2026), served from public/showcase.
 const MEDIA = {
-  community: "https://vibe.filesafe.space/1780838141047994819/attachments/2b57348a-2482-4cc9-90c1-801a9818bc25.jpg",
-  foundation: "https://vibe.filesafe.space/1780838141047994819/attachments/f5485024-ec42-4296-bed7-4db0c14623f5.jpg",
-  execution: "https://vibe.filesafe.space/1780838141047994819/attachments/3e79791e-ce26-46ba-ab78-c8b32e283601.jpg",
-  replays: "https://vibe.filesafe.space/1780838141047994819/attachments/99372c93-30ac-4d60-86a2-a6a73ec22a69.jpg",
-  partnership: "https://assets.cdn.filesafe.space/Col3j2B7jRDX5y8J5bgN/media/6abb5c5bdf795f5ccc776551.png",
+  community: "/showcase/elite-society.webp",
+  foundation: "/showcase/mastermind-foundation.webp",
+  execution: "/showcase/mastermind-execution.webp",
+  replays: "/showcase/replays-app.webp",
+  partnership: "/showcase/partnership-network.webp",
+  coaching: "/showcase/coaching-room.webp",
+  marketplace: "/showcase/marketplace.webp",
 };
 
 /* ---------------------------------------------------------------- backdrop */
@@ -229,7 +232,7 @@ const products = [
     tag: "Coming soon",
     title: "Group & 1-on-1 Coaching",
     line: "Online and face-to-face coaching with Coach JDC.",
-    image: "/media/coach-room.jpg",
+    image: MEDIA.coaching,
     href: "/programs/group-coaching",
     soon: true,
   },
@@ -237,7 +240,7 @@ const products = [
     tag: "Coming next",
     title: "Elite Partner Marketplace",
     line: "Verified brands. Trained Elite Partners. JDC holds the money.",
-    image: "/showcase/marketplace-samples.webp",
+    image: MEDIA.marketplace,
     href: "#marketplace",
     soon: true,
     banner: true,
