@@ -4,6 +4,8 @@ import Link from "next/link";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { OnboardingChecklist, OnboardingIntro, type OnboardingStep } from "@/components/dashboard/onboarding-start";
 import { OnboardingQuiz } from "@/components/dashboard/onboarding-quiz";
+import { MemberCard } from "@/components/dashboard/member-card";
+import { getMemberCardData } from "@/lib/member-card";
 import { getOnboardingAnswers } from "@/lib/onboarding-answers-store";
 import { isOnboardingComplete } from "@/lib/onboarding-questions";
 import { hasAccess } from "@/lib/access";
@@ -24,6 +26,7 @@ export default async function StartHerePage() {
 
   const firstName = user.name.split(" ")[0] || "there";
   const partner = hasAccess(access, "partnership");
+  const card = await getMemberCardData(user, partner);
 
   const steps: OnboardingStep[] = [
     {
@@ -146,6 +149,7 @@ export default async function StartHerePage() {
     >
       <div className="ob-stack">
         <OnboardingIntro firstName={firstName} />
+        <MemberCard data={card} />
         {answered ? null : (
           <div id="about-you" className="ob-anchor">
             <OnboardingQuiz firstName={firstName} initial={answerRecord?.answers} saved={false} />
