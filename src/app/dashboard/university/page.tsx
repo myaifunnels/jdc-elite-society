@@ -1,6 +1,7 @@
 import { PaymentRejectedNotice } from "@/components/dashboard/payment-rejected-notice";
 import { UniversityCommunityEmbed } from "@/components/dashboard/university-community-embed";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { OnboardingMark } from "@/components/dashboard/onboarding-start";
 import { hasAccess } from "@/lib/access";
 import { resolveAccess } from "@/lib/access-store";
 import { listEliteCheckoutOrdersForUser } from "@/lib/elite-checkout-store";
@@ -38,6 +39,7 @@ export default async function UniversityPage() {
           : "University is locked because payment was not verified."
       }
     >
+      {unlocked ? <OnboardingMark step="university" /> : null}
       <UniversityCommunityEmbed unlocked={unlocked} verifyHref={verifyHref} />
     </DashboardShell>
   );

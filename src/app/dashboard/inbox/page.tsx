@@ -1,4 +1,5 @@
 import { CalendarDays, Mail, MessageSquareText } from "lucide-react";
+import Link from "next/link";
 
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { listCommunicationsForRecipients } from "@/lib/communication-log-store";
@@ -34,8 +35,15 @@ export default async function InboxPage() {
       description="Every email and text notification we've sent to your account, in one place."
     >
       {items.length === 0 ? (
-        <div className="card-surface p-8 text-center text-[var(--muted)]">
-          <p className="m-0">Nothing here yet — email and text notifications will show up as they arrive.</p>
+        <div className="dash-empty">
+          <span className="dash-empty-icon" aria-hidden>
+            <Mail size={26} />
+          </span>
+          <h2>Your inbox is empty</h2>
+          <p>Every email and text we send you (payment updates, session reminders, welcome notes) will show up here.</p>
+          <Link href="/dashboard" className="macos-btn macos-btn-secondary">
+            Back to home
+          </Link>
         </div>
       ) : (
         <div className="grid gap-2.5">

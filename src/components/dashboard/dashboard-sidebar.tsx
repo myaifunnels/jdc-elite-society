@@ -18,6 +18,7 @@ import {
   Plug,
   Settings2,
   Shield,
+  Sparkles,
   UserRound,
   Users,
   Video,
@@ -42,6 +43,7 @@ const navCatalog: Array<{
   capability: Capability;
 }> = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, capability: "dashboard" },
+  { href: "/dashboard/start", label: "Start here", icon: Sparkles, capability: "profile" },
   { href: "/dashboard/university", label: "University", icon: GraduationCap, capability: "university" },
   { href: "/dashboard/support", label: "Support", icon: MessageCircle, capability: "support" },
   { href: "/dashboard/profile", label: "Account", icon: UserRound, capability: "profile" },
@@ -61,7 +63,15 @@ const navCatalog: Array<{
 function navItems(access: AccessMap, role: DashboardRole) {
   return navCatalog
     .filter((item) => {
-      if (role !== "admin" && (item.capability === "programs" || item.capability === "partnership")) {
+      if (item.href === "/dashboard/start") {
+        // Admins have their own home; everyone else gets "Start here".
+        return role !== "admin" && access.profile;
+      }
+      if (role !== "admin" && item.capability === "partnership") {
+        // Partners only see Partnership once the team has granted them access.
+        return access.partnership;
+      }
+      if (role !== "admin" && item.capability === "programs") {
         return false;
       }
       if (item.href === "/dashboard/contacts") {
@@ -77,6 +87,10 @@ function navItems(access: AccessMap, role: DashboardRole) {
         ? { ...item, href: "/programs/jdc-partnership" }
         : item,
     );
+}
+
+function roleLabel(role: DashboardRole) {
+  return role.charAt(0).toUpperCase() + role.slice(1);
 }
 
 function isActivePath(pathname: string, href: string) {
@@ -174,10 +188,15 @@ function SidebarPanel({
 
       <div className="dashboard-sidebar-footer mt-auto grid gap-2 border-t border-[var(--line)] p-2">
         <div className="flex items-center justify-between gap-3">
-          <p className="truncate text-xs font-semibold text-[var(--muted)]">
-            {role === "member" || role === "contact"
-              ? `${role} · ${accountStatus === "verified" ? "Verified" : "Pending"}`
-              : role}
+          <p className="dashboard-status-chip" data-status={role === "member" || role === "contact" ? accountStatus === "verified" ? "verified" : "pending" : "role"}>
+            <span aria-hidden className="dashboard-status-dot" />
+            <span className="truncate">
+              {role === "member" || role === "contact"
+                ? accountStatus === "verified"
+                  ? `${roleLabel(role)} · Verified`
+                  : `${roleLabel(role)} · In review`
+                : roleLabel(role)}
+            </span>
           </p>
           <div className="flex items-center gap-1">
             <NotificationBell items={notifications} />

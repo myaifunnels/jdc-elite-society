@@ -7,6 +7,7 @@ import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./jdc-site.css";
 import "./jdc-showcase.css";
+import "./jdc-onboarding.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

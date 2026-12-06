@@ -41,7 +41,14 @@ export default async function SupportPage({
       }
     >
       <div className="support-workspace">
-        <SupportAnalytics metrics={metrics} compact />
+        {isAdmin ? (
+          <SupportAnalytics metrics={metrics} compact />
+        ) : (
+          <div className="support-member-intro">
+            <strong>Need help? Message the JDC team.</strong>
+            <span>Payment, access, or a question about the program. We usually reply within 24 hours.</span>
+          </div>
+        )}
         <SupportMessenger
           tickets={tickets}
           messagesByTicket={messagesByTicket}

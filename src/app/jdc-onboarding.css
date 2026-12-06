@@ -1,0 +1,360 @@
+/* "Start here" onboarding + small dashboard polish (Dec 2026). Prefix: ob-, dash-empty, dashboard-status-. */
+
+.ob-stack {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 68rem;
+}
+
+.ob-kicker {
+  margin: 0;
+  color: #8fb0ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Welcome intro ---------- */
+.ob-intro {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 0.6rem;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  border: 1px solid rgba(143, 176, 255, 0.22);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(41, 98, 255, 0.55) 0%, transparent 55%),
+    radial-gradient(80% 120% at 0% 100%, rgba(13, 54, 217, 0.45) 0%, transparent 60%),
+    linear-gradient(160deg, #0a1440 0%, #010309 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 60px rgba(1, 3, 9, 0.55);
+  animation: ob-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.ob-intro.is-closing { opacity: 0; transform: translateY(-8px) scale(0.99); }
+.ob-intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.4px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(200deg, #000 0%, transparent 45%);
+  opacity: 0.25;
+  pointer-events: none;
+}
+.ob-intro h2 {
+  margin: 0;
+  max-width: 34ch;
+  color: #fff;
+  font-family: Impact, "Anton", "Arial Narrow Bold", sans-serif;
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.ob-intro h2 span {
+  background: linear-gradient(180deg, #ffffff 0%, #b9c9ff 55%, #6f8fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ob-intro-lead { margin: 0; color: rgba(255, 255, 255, 0.72); font-size: 0.98rem; }
+.ob-intro-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  margin-top: 0.6rem;
+}
+.ob-intro-tile {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  animation: ob-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ob-intro-tile h3 { margin: 0.2rem 0 0; color: #fff; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+.ob-intro-tile p { margin: 0; color: rgba(255, 255, 255, 0.7); font-size: 0.88rem; line-height: 1.5; }
+.ob-intro-icon {
+  display: inline-grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #2962ff, #0d36d9);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(41, 98, 255, 0.35);
+}
+.ob-intro-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+.ob-intro-cta {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  min-height: 2.9rem;
+  margin-top: 0.7rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a70ff, #0d36d9);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 26px rgba(41, 98, 255, 0.4);
+}
+
+/* ---------- Checklist ---------- */
+.ob-card {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  border: 1px solid rgba(143, 176, 255, 0.16);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(20, 34, 80, 0.72), rgba(6, 10, 26, 0.82));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 44px rgba(0, 0, 0, 0.32);
+  animation: ob-rise 520ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ob-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.1rem;
+}
+.ob-head-copy h2 { margin: 0.15rem 0 0.2rem; color: #fff; font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; }
+.ob-head-copy p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.ob-ring { position: relative; width: 4.6rem; height: 4.6rem; }
+.ob-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ob-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 7; }
+.ob-ring-fill {
+  fill: none;
+  stroke: #2962ff;
+  stroke-linecap: round;
+  stroke-width: 7;
+  filter: drop-shadow(0 0 6px rgba(41, 98, 255, 0.6));
+  transition: stroke-dashoffset 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ob-ring > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.ob-ring small { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.ob-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.9rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a70ff, #0d36d9);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px rgba(41, 98, 255, 0.35);
+}
+.ob-next.is-done { background: rgba(52, 199, 123, 0.16); box-shadow: none; color: #7ee2a8; }
+
+.ob-steps { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.ob-step {
+  display: grid;
+  grid-template-columns: 2rem 2.6rem 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.ob-step.is-current {
+  border-color: rgba(41, 98, 255, 0.55);
+  background: rgba(41, 98, 255, 0.1);
+  box-shadow: 0 0 0 4px rgba(41, 98, 255, 0.08);
+}
+.ob-step-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.ob-step.is-current .ob-step-mark { border-color: #2962ff; color: #fff; }
+.ob-step.is-done .ob-step-mark { border-color: transparent; background: #2962ff; color: #fff; animation: ob-pop 360ms cubic-bezier(0.2, 0.8, 0.2, 1.4); }
+.ob-step-icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(143, 176, 255, 0.1);
+  color: #9db7ff;
+}
+.ob-step-copy { display: grid; gap: 0.1rem; min-width: 0; }
+.ob-step-copy strong { color: #fff; font-size: 0.98rem; font-weight: 650; }
+.ob-step-copy em { color: var(--muted); font-size: 0.84rem; font-style: normal; line-height: 1.4; }
+.ob-step.is-done .ob-step-copy strong { color: rgba(255, 255, 255, 0.6); text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, 0.3); }
+.ob-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ob-step-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.ob-step-btn.is-primary { border-color: transparent; background: #2962ff; box-shadow: 0 6px 16px rgba(41, 98, 255, 0.35); }
+.ob-step.is-done .ob-step-btn { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Shortcut tiles ---------- */
+.ob-section-title { margin: 0 0 0.7rem; color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+.ob-tiles { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); }
+.ob-tile {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.05rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 200ms ease, background-color 200ms ease;
+}
+.ob-tile:hover { transform: translateY(-2px); border-color: rgba(41, 98, 255, 0.5); background: rgba(41, 98, 255, 0.08); }
+.ob-tile-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.45rem;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(160deg, rgba(41, 98, 255, 0.35), rgba(13, 54, 217, 0.18));
+  color: #cfdcff;
+}
+.ob-tile strong { color: #fff; font-size: 0.95rem; font-weight: 650; }
+.ob-tile em { color: var(--muted); font-size: 0.8rem; font-style: normal; }
+
+@media (max-width: 640px) {
+  .ob-head { grid-template-columns: auto 1fr; }
+  .ob-next { grid-column: 1 / -1; justify-content: center; }
+  .ob-step { grid-template-columns: 2rem 1fr; row-gap: 0.6rem; }
+  .ob-step-icon { display: none; }
+  .ob-step-btn { grid-column: 2; justify-self: start; }
+}
+
+@keyframes ob-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ob-pop {
+  0% { transform: scale(0.6); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-intro, .ob-intro-tile, .ob-card, .ob-step-mark { animation: none !important; }
+}
+
+/* ---------- Empty states + sidebar status chip + member support intro ---------- */
+.dash-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  max-width: 34rem;
+  margin: 2rem auto;
+  padding: 2.2rem 1.6rem;
+  border: 1px solid rgba(143, 176, 255, 0.14);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(20, 34, 80, 0.6), rgba(6, 10, 26, 0.7));
+  text-align: center;
+}
+.dash-empty h2 { margin: 0.3rem 0 0; color: #fff; font-size: 1.2rem; font-weight: 700; }
+.dash-empty p { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.dash-empty-icon {
+  display: grid;
+  width: 3.6rem;
+  height: 3.6rem;
+  place-items: center;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #2962ff, #0d36d9);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 28px rgba(41, 98, 255, 0.35);
+}
+
+.dashboard-status-chip {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+.dashboard-status-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #8fb0ff; }
+.dashboard-status-chip[data-status="pending"] .dashboard-status-dot { background: #ffb347; box-shadow: 0 0 0 3px rgba(255, 179, 71, 0.18); }
+.dashboard-status-chip[data-status="verified"] .dashboard-status-dot { background: #34c77b; box-shadow: 0 0 0 3px rgba(52, 199, 123, 0.18); }
+
+.support-member-intro {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid rgba(143, 176, 255, 0.16);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(41, 98, 255, 0.18), rgba(13, 54, 217, 0.06));
+}
+.support-member-intro strong { color: #fff; font-size: 0.95rem; }
+.support-member-intro span { color: var(--muted); font-size: 0.84rem; }
+
+@media (max-width: 640px) {
+  .ob-intro-grid { gap: 0.6rem; }
+  .ob-intro-tile { grid-template-columns: auto 1fr; column-gap: 0.85rem; align-items: start; padding: 0.9rem; }
+  .ob-intro-icon { grid-row: span 2; width: 2.3rem; height: 2.3rem; }
+  .ob-intro-tile h3 { margin: 0; }
+  .ob-intro-cta { justify-self: stretch; }
+  .ob-tiles { grid-template-columns: 1fr 1fr; }
+}

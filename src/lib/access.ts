@@ -254,6 +254,10 @@ export function overrideCount(overrides: AccessOverride) {
  */
 export function dashboardHomeHref(access: AccessMap, hasWebinarRegistrations = false) {
   if (access.dashboard) return "/dashboard";
+  // Project JDC students/facilitators keep their daily checklist as home.
+  if (access.projectJdc) return "/dashboard/project-jdc";
+  // Everyone else lands on "Start here": first-run checklist + shortcuts.
+  if (access.profile) return "/dashboard/start";
   if (access.university) return "/dashboard/university";
   if (hasWebinarRegistrations && access.myWebinars) return "/dashboard/my-webinars";
   if (access.projectJdc) return "/dashboard/project-jdc";

@@ -121,7 +121,7 @@ export default async function DashboardPage() {
           />
           {universityOpen && hasAccess(access, "partnership") ? (
             <p className="account-dash-inline-link">
-              You have invite-only partner access — 20% recorded and released on the 15th and 30th.{" "}
+              You have partner access. Commissions are released every Friday.{" "}
               <Link href="/dashboard/partnership">Open Partnership →</Link>
             </p>
           ) : null}
@@ -189,7 +189,7 @@ export default async function DashboardPage() {
                     {
                       href: "/dashboard/partnership",
                       label: "Partnership Program",
-                      description: "Your 20% partnership link, tree, and 15th/30th payouts.",
+                      description: "Your partner link, team, and Friday payouts.",
                       icon: Handshake,
                     },
                   ]
