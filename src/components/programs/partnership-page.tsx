@@ -4,6 +4,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PartnershipApply } from "@/components/programs/partnership-apply";
 import { PartnershipVideo } from "@/components/programs/partnership-video";
+import { BuildersWall, PartnershipShowcase } from "@/components/sections/elite-showcase";
+import { ShowcaseMotion } from "@/components/sections/showcase-motion";
 
 export const partnershipVsl =
   "https://assets.cdn.filesafe.space/Col3j2B7jRDX5y8J5bgN/media/696f53429b21f02c0e67e5f4.mp4";
@@ -118,6 +120,12 @@ export function PartnershipPage() {
             ))}
           </div>
         </section>
+
+        <div className="sx-wrap">
+          <ShowcaseMotion />
+          <PartnershipShowcase withCta={false} />
+          <BuildersWall />
+        </div>
 
         <PartnershipApply className="partner-cta-sticky" title={applyTitle} subtext={applySubtext} />
 

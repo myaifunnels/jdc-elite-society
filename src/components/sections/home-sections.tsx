@@ -3,70 +3,9 @@ import Link from "next/link";
 
 import { siteContent } from "@/data/site-content";
 
-const programTeasers = [
-  {
-    title: "JDC Elite Society",
-    line: "Mindset. Discipline. Community.",
-    href: "https://society.coachjdc.org",
-    image: "/media/program-ofw.jpg",
-  },
-  {
-    title: "JDC Partnership Program",
-    line: "Build with purpose.",
-    href: "/programs/jdc-partnership",
-    image: "/media/program-business.jpg",
-  },
-  {
-    title: "JDC Mastermind",
-    line: "Build the foundation. Strengthen your leadership.",
-    href: "/building",
-    image: "/media/program-leadership.jpg",
-  },
-  {
-    title: "Group Coaching",
-    line: "Coming soon",
-    href: "/programs/group-coaching",
-    image: "/media/coach-room.jpg",
-    soon: true,
-  },
-  {
-    title: "1-on-1 Coaching",
-    line: "Coming soon",
-    href: "/programs/1-on-1-coaching",
-    image: "/media/program-mindset.jpg",
-    soon: true,
-  },
-];
-
 export function HomeSections() {
   return (
     <>
-      {/* Programs */}
-      <section className="jx-section jx-section-programs">
-        <div className="container-shell">
-          <div className="jx-section-head">
-            <div>
-              <p className="jx-kicker">{siteContent.programsEyebrow}</p>
-              <h2 className="jx-display jx-h2">{siteContent.programsHeading}</h2>
-            </div>
-            <Link href="/programs" className="jx-btn jx-btn-ghost pressable">
-              Explore JDC Programs
-            </Link>
-          </div>
-          <div className="jx-teasers">
-            {programTeasers.map((program) => (
-              <Link key={program.title} href={program.href} className={`jx-teaser pressable${program.soon ? " is-soon" : ""}`}>
-                <Image src={program.image} alt="" fill sizes="(min-width: 1100px) 20vw, (min-width: 640px) 45vw, 90vw" />
-                <span className="jx-teaser-body">
-                  <span className={program.soon ? "jx-label jx-label-soon" : "jx-label"}>{program.line}</span>
-                  <span className="jx-teaser-title">{program.title}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Problem */}
       <section className="jx-section jx-section-problem">
         <span className="jx-bigword" aria-hidden="true">Honest</span>

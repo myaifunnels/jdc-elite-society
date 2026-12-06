@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/session";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./jdc-site.css";
+import "./jdc-showcase.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
