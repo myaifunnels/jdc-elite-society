@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        // GHL's badge editor loads these images cross-origin (canvas), so they need CORS.
+        source: "/badges/:path*",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/breakthrough", destination: "/duplication", permanent: true },
