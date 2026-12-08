@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         source: "/badges/:path*",
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
       },
+      {
+        // Course thumbnails are fetched by the GHL course editor upload helper.
+        source: "/course-thumbs/:path*",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
     ];
   },
   async redirects() {
