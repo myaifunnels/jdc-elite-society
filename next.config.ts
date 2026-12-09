@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
       },
       {
+        // Community logo files are loaded by GHL editors (canvas upload helper).
+        source: "/brand/community/:path*",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
+      {
         // Course thumbnails are fetched by the GHL course editor upload helper.
         source: "/course-thumbs/:path*",
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
