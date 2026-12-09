@@ -39,13 +39,10 @@
   text-shadow: none;
 }
 
+/* Owner rule (Dec 9): no decorative dash before kicker labels, on any site. */
 .jx-kicker::before {
-  content: "";
-  flex: none;
-  width: 2.25rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--jx-gold);
+  content: none;
+  display: none;
 }
 
 .jx-display,
