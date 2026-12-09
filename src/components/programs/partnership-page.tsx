@@ -61,8 +61,8 @@ const benefits: { title: string; subtitle: string; body: string; icon: ReactNode
   },
 ];
 
-const applyTitle = "Apply to become a JDC Partner";
-const applySubtext = "Free to join · Application takes less than a minute";
+const applyTitle = "Apply to become a member";
+const applySubtext = "Membership application · Takes under a minute";
 
 export function PartnershipPage() {
   return (
@@ -78,8 +78,8 @@ export function PartnershipPage() {
             <div className="partner-area-head">
               <p className="jx-kicker">The JDC Partnership Program</p>
               <h1 className="jx-display jx-partner-title">
-                <span className="jx-line">Help others transform their lives.</span>
-                <span className="jx-line jx-accent">Build an income opportunity with purpose.</span>
+                <span className="jx-line">Join the Elite. Share the Elite.</span>
+                <span className="jx-line jx-accent">Earn ₱1,000 per Elite sale.</span>
               </h1>
             </div>
             <div className="elite-glass partner-video partner-area-video">
@@ -89,12 +89,9 @@ export function PartnershipPage() {
             </div>
             <div className="partner-area-body">
               <p className="partner-sub jx-partner-sub">
-                <strong>
-                  Watch the short video to discover how the JDC Partnership Program works, then apply to become an
-                  official partner.
-                </strong>{" "}
-                Share valuable opportunities, earn referral commissions on qualifying signups, and track your progress
-                in one place.
+                <strong>The JDC Partnership Program is for JDC Elite Society members.</strong> Apply to become a member
+                and official JDC Partner, share JDC with your own link and QR code, and get paid every Friday for each
+                verified sale.
               </p>
               <PartnershipApply className="partner-cta-desktop" title={applyTitle} subtext={applySubtext} />
               <div className="partner-chips jx-chips">

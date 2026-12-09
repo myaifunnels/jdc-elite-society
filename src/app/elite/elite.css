@@ -49,7 +49,7 @@ body:has(.elite-offer) {
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 42%), linear-gradient(135deg, #3184ff, #0c54e8 58%, #0737a8);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 42%), linear-gradient(135deg, #1f5fe6, #0c48d0 58%, #0733a0);
   box-shadow: 0 12px 32px rgba(15, 91, 245, 0.3), inset 0 1px rgba(255, 255, 255, 0.34), inset 0 -1px rgba(0, 0, 0, 0.3);
   color: #fff !important;
   cursor: pointer;
@@ -69,7 +69,7 @@ body:has(.elite-offer) {
 .elite-cta-rich::before { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24) 48%, transparent 76%); content: ""; opacity: 0; pointer-events: none; transform: translateX(-115%); }
 .elite-cta-copy { position: relative; z-index: 1; display: grid; gap: 0.18rem; }
 .elite-cta-copy strong { font-size: 0.94rem; font-weight: 760; line-height: 1.2; }
-.elite-cta-copy small { color: rgba(235, 243, 255, 0.7); font-size: 0.69rem; font-weight: 520; line-height: 1.3; }
+.elite-cta-copy small { color: rgba(245, 248, 255, 0.94); font-size: 0.69rem; font-weight: 520; line-height: 1.3; }
 .elite-cta-icon { position: relative; z-index: 1; display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; background: rgba(255, 255, 255, 0.1); transition: transform 160ms var(--elite-ease-out), background-color 200ms ease; }
 .elite-cta-icon svg { width: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 .elite-cta:active .elite-cta-icon { background: rgba(255, 255, 255, 0.18); transform: translateX(2px) scale(0.94); }

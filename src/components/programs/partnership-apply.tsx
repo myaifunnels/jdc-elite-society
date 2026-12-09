@@ -7,7 +7,7 @@ const formId = "hEadKGITGhjwVT5DwVcQ";
 
 export function PartnershipApply({
   title = "Apply to become a partner",
-  subtext = "Free to join. Takes less than a minute.",
+  subtext = "For JDC Elite Society members. Apply in under a minute.",
   className,
 }: {
   className?: string;

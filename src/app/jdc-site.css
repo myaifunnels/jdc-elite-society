@@ -962,3 +962,347 @@ body:not(:has(.dashboard-content)):not(:has(.dashboard-toolbar)):not(:has(.unive
     min-height: 13rem;
   }
 }
+
+/* ==========================================================================
+   Dec 9 2026 pass: no orphan words, aligned card rows, contrast fixes,
+   section graphics that match the copy, blue + white Non-Negotiables.
+   ========================================================================== */
+
+/* Headings wrap evenly; paragraphs never end on one lonely word. */
+.jx-display,
+.jx-h2,
+.jx-point h3,
+.jx-six-text,
+.sx-flow-step h3,
+.sx-panel-title,
+.jx-benefit .jx-benefit-sub,
+.jx-cta-title {
+  text-wrap: balance;
+}
+
+.jx-lead,
+.jx-point p,
+.jx-path li p,
+.sx-flow-step p,
+.sx-panel-body,
+.sx-ticks li,
+.sx-product-line,
+.sx-proof-sub,
+.sx-note,
+.jx-benefit p,
+.jx-faq p {
+  text-wrap: pretty;
+}
+
+/* Problem cards: headings and bodies line up across the row (subgrid). */
+.jx-points {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+}
+
+.jx-point {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.75rem;
+  align-content: start;
+}
+
+.jx-point h3 {
+  margin: 0;
+  align-self: end;
+}
+
+@media (max-width: 860px) {
+  .jx-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jx-point {
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+}
+
+/* "How I work" steps: equal cards, text starts on the same line. */
+.jx-path li {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Problem section graphic: the loop the copy describes. */
+.jx-section-problem {
+  position: relative;
+  overflow: hidden;
+}
+
+.jx-loop {
+  position: absolute;
+  top: clamp(4rem, 8vw, 6.5rem);
+  right: max(9rem, calc((100vw - 1180px) / 2 + 8rem));
+  width: 17rem;
+  height: 17rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.jx-loop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jx-loop-track {
+  fill: none;
+  stroke: rgba(143, 176, 255, 0.16);
+  stroke-width: 2;
+}
+
+.jx-loop-run {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 160 632;
+  transform-origin: 160px 160px;
+  animation: jx-loop-spin 9s linear infinite;
+}
+
+.jx-loop-arrow {
+  fill: none;
+  stroke: #8fb0ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jx-loop-dot {
+  fill: #2962ff;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.jx-loop-label {
+  position: absolute;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(143, 176, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(4, 10, 30, 0.92);
+  color: #fff;
+  font-family: var(--jx-label) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.jx-loop-label-0 { left: 50%; top: 10.6%; transform: translate(-50%, -150%); }
+.jx-loop-label-1 { left: calc(89.4% + 14px); top: 50%; transform: translateY(-50%); }
+.jx-loop-label-2 { left: 50%; top: 89.4%; transform: translate(-50%, 55%); }
+.jx-loop-label-3 { right: calc(89.4% + 14px); top: 50%; transform: translateY(-50%); }
+
+.jx-loop-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.jx-loop-core b {
+  font-family: var(--jx-display) !important;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.jx-loop-core em {
+  margin-top: 0.35rem;
+  font-style: normal;
+  font-size: 0.9rem;
+  color: #b9cbff;
+}
+
+@keyframes jx-loop-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jx-loop-run { animation: none; }
+}
+
+@media (max-width: 1359px) {
+  .jx-loop { display: none; }
+}
+
+/* Six Non-Negotiables: blue + white cards, equal size. */
+.jx-section-framework {
+  background:
+    radial-gradient(55% 65% at 100% 0%, rgba(41, 98, 255, 0.16), transparent 70%),
+    radial-gradient(45% 60% at 0% 100%, rgba(13, 54, 217, 0.14), transparent 70%),
+    #030714;
+}
+
+.jx-six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  border-top: 0;
+}
+
+.jx-six li {
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 7.25rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid rgba(143, 176, 255, 0.2);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(41, 98, 255, 0.16), rgba(255, 255, 255, 0.025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -28px rgba(41, 98, 255, 0.6);
+}
+
+.jx-six-num {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 14px;
+  font-size: 1.7rem;
+  background: linear-gradient(180deg, var(--jx-blue) 0%, var(--jx-blue-deep, #0d36d9) 100%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px -10px rgba(41, 98, 255, 0.85);
+}
+
+.jx-six-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .jx-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .jx-six { grid-template-columns: minmax(0, 1fr); }
+  .jx-six li { min-height: 0; }
+}
+
+/* Partnership closing title: two even lines, no stray "and". */
+.jx-partner-final .jx-final-title .jx-accent {
+  display: block;
+}
+
+/* Contrast: contact links were #2962ff on near-black (4.1:1). */
+.site-footer-contact a,
+.site-footer-contact svg {
+  color: #7aa0ff;
+}
+
+/* How I work: blue number badges + blue top edge, like the Six Non-Negotiables. */
+.jx-path li {
+  border-top: 3px solid var(--jx-blue);
+  box-shadow: 0 18px 40px -28px rgba(41, 98, 255, 0.6);
+}
+
+.jx-path-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.jx-path-num {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--jx-blue) 0%, var(--jx-blue-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px -10px rgba(41, 98, 255, 0.85);
+  color: #fff;
+  font-family: var(--jx-display) !important;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.jx-path li p {
+  font-size: 1.02rem;
+}
+
+/* FAQ: blue accents. */
+.jx-section-faq {
+  background:
+    radial-gradient(45% 70% at 100% 40%, rgba(41, 98, 255, 0.14), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, rgba(13, 54, 217, 0.12), transparent 70%),
+    var(--jx-ink);
+}
+
+.jx-faq {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.jx-faq details {
+  border: 1px solid rgba(143, 176, 255, 0.18);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(41, 98, 255, 0.1), rgba(255, 255, 255, 0.02));
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.jx-faq details[open] {
+  border-color: rgba(143, 176, 255, 0.5);
+  background: linear-gradient(160deg, rgba(41, 98, 255, 0.2), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 18px 40px -28px rgba(41, 98, 255, 0.7);
+}
+
+.jx-faq summary {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 3.6rem 1.1rem 1.1rem;
+}
+
+.jx-faq-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--jx-blue) 0%, var(--jx-blue-deep) 100%);
+  color: #fff;
+  font-family: var(--jx-display) !important;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.jx-faq summary::after {
+  right: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid rgba(143, 176, 255, 0.45);
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #fff;
+  background: rgba(41, 98, 255, 0.25);
+}
+
+.jx-faq details p {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem 4.2rem;
+}
+
+@media (max-width: 560px) {
+  .jx-faq details p { padding-left: 1.1rem; }
+}

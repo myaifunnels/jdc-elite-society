@@ -221,7 +221,7 @@ const products = [
     href: "https://community.coachjdc.org",
   },
   {
-    tag: "Free to join",
+    tag: "For Elite members",
     title: "JDC Partnership Program",
     line: "Share JDC with your own link and QR. Commissions released every Friday.",
     image: MEDIA.partnership,
@@ -291,7 +291,7 @@ export function ShowcaseProducts() {
 /* ---------------------------------------------------------------- partnership program */
 
 const partnerSteps = [
-  { icon: "apply", title: "Apply free", body: "Become an official JDC Partner in under a minute." },
+  { icon: "apply", title: "Apply to join", body: "Apply to become a JDC Elite Society member and an official JDC Partner." },
   { icon: "link", title: "Get your link + QR", body: "Your own referral link and QR code for every campaign." },
   { icon: "share", title: "Share JDC", body: "A friend joins JDC Elite Society through your link." },
   { icon: "verify", title: "JDC verifies", body: "We confirm the payment and approve your commission." },
@@ -306,11 +306,11 @@ export function PartnershipShowcase({ withCta = true }: { withCta?: boolean }) {
         <div className="sx-head" data-reveal>
           <p className="jx-kicker">The JDC Partnership Program</p>
           <h2 className="jx-display jx-h2">
-            <span className="jx-line">Share what changed you.</span>
+            <span className="jx-line">Become a member. Share JDC.</span>
             <span className="jx-line jx-accent">Get paid every Friday.</span>
           </h2>
           <p className="jx-lead">
-            Five simple steps from sign-up to payout. Every member who joins through your link earns you a star.
+            Apply to become a JDC Elite Society member, then earn ₱1,000 for every verified Elite sale through your link.
           </p>
         </div>
 
@@ -627,7 +627,7 @@ export function PartnerWithUs() {
             <span className="jx-line">Grow with</span>
             <span className="jx-line jx-accent">JDC Elite Society.</span>
           </h2>
-          <p className="jx-lead sx-mx">A community that already sells, ready for your brand.</p>
+          <p className="jx-lead sx-mx">Trained Elite Partners, ready to promote your brand.</p>
         </div>
         <div className="sx-invite-grid">
           <div className="sx-panel sx-invite-card" data-reveal>
@@ -649,10 +649,7 @@ export function PartnerWithUs() {
           </div>
         </div>
         <div className="jx-actions sx-center" data-reveal>
-          <Link href="/contact" className="jx-btn jx-btn-primary pressable">
-            Book a 30-minute call
-          </Link>
-          <Link href="/programs/jdc-partnership" className="jx-btn jx-btn-ghost pressable">
+          <Link href="/programs/jdc-partnership" className="jx-btn jx-btn-primary pressable">
             See the Partnership Program
           </Link>
         </div>
