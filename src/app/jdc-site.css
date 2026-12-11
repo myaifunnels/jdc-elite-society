@@ -1303,3 +1303,41 @@ body:not(:has(.dashboard-content)):not(:has(.dashboard-toolbar)):not(:has(.unive
 @media (max-width: 560px) {
   .jx-faq details p { padding-left: 1.1rem; }
 }
+
+/* Programs page: official 16:9 thumbnails shown whole (Dec 11 2026) */
+.jx-program-media.is-thumb {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  padding: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.jx-program-media.is-thumb::after {
+  display: none;
+}
+
+.jx-program-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(143, 176, 255, 0.22);
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.9);
+}
+
+@media (min-width: 960px) {
+  .jx-program-media.is-thumb {
+    min-height: 0;
+  }
+}
+
+/* Phone menu: solid navy so the page behind never shows through the open menu (Dec 11 2026) */
+.site-nav-drawer,
+.site-header-overlay .site-nav-drawer {
+  background: #040816;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

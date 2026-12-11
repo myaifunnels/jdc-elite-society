@@ -32,7 +32,7 @@ const programList: ProgramEntry[] = [
       "A private growth community for OFWs, employees, and aspiring entrepreneurs ready to build better habits, develop their potential, and move forward with purpose.",
     href: "https://society.coachjdc.org",
     cta: "Explore JDC Elite Society",
-    image: "/media/program-ofw.jpg",
+    image: "/showcase/thumbs/elite-society.webp",
   },
   {
     id: "jdc-partnership",
@@ -41,7 +41,7 @@ const programList: ProgramEntry[] = [
       "Build with purpose. Explore the opportunity to become an official Coach JDC partner and take your next step.",
     href: "/programs/jdc-partnership",
     cta: "Explore the Partnership",
-    image: "/media/program-business.jpg",
+    image: "/showcase/thumbs/partnership-program.webp",
   },
   {
     id: "jdc-mastermind",
@@ -51,7 +51,7 @@ const programList: ProgramEntry[] = [
       "Learn practical business principles, develop your mindset, and grow through real-world lessons from Coach JDC.",
     href: "/building",
     cta: "Explore JDC Mastermind",
-    image: "/media/program-leadership.jpg",
+    image: "/showcase/thumbs/foundation.webp",
     tracks: [
       { href: "/building", label: "Building Season" },
       { href: "/duplication", label: "Duplication Season" },
@@ -64,7 +64,7 @@ const programList: ProgramEntry[] = [
       "Grow alongside like-minded individuals through guided coaching, shared learning, and accountability.",
     href: "/programs/group-coaching",
     cta: "Get Notified",
-    image: "/media/coach-room.jpg",
+    image: "/showcase/thumbs/coaching.webp",
     comingSoon: true,
     tracks: [
       { href: "/programs/group-coaching/online", label: "Online Coaching" },
@@ -78,7 +78,7 @@ const programList: ProgramEntry[] = [
       "Work directly with Coach JDC to strengthen your mindset, clarify your direction, and develop your leadership.",
     href: "/programs/1-on-1-coaching",
     cta: "Get Notified",
-    image: "/media/program-mindset.jpg",
+    image: "/showcase/thumbs/coaching.webp",
     comingSoon: true,
     tracks: [
       { href: "/programs/1-on-1-coaching/online", label: "Online Coaching" },
@@ -115,10 +115,10 @@ export default function ProgramsPage() {
               id={program.id}
               className={`jx-program fade-up${index % 2 ? " is-flipped" : ""}${program.comingSoon ? " is-soon" : ""}`}
             >
-              <div className="jx-program-media">
-                <Image src={program.image} alt="" fill sizes="(min-width: 960px) 50vw, 100vw" />
-                <span className="jx-program-index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
+              {/* Official 16:9 program thumbnails (Dec 11 2026) carry their own titles: show them whole */}
+              <div className="jx-program-media is-thumb">
+                <span className="jx-program-thumb">
+                  <Image src={program.image} alt={program.title} fill sizes="(min-width: 960px) 50vw, 100vw" />
                 </span>
               </div>
               <div className="jx-program-body">

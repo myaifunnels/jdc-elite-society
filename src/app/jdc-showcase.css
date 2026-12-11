@@ -30,6 +30,11 @@
   z-index: 1;
 }
 
+/* Header (and its Programs/About dropdowns) must stay above the page content, or main covers the menus */
+.sx-page > header {
+  z-index: 30;
+}
+
 .sx-aurora {
   position: absolute;
   width: 70vmax;
