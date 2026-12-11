@@ -87,7 +87,7 @@ export const mastermindOffer = {
     {
       kicker: "Session 1 · Foundation · October 2",
       title: "Foundation: decide what you stand for",
-      image: "https://vibe.filesafe.space/1780838141047994819/attachments/f5485024-ec42-4296-bed7-4db0c14623f5.jpg",
+      image: "/showcase/thumbs/foundation.webp",
       body: "Get honest about where you are, define the vision worth working for, and build the standards that make your direction clear.",
       bullets: [
         "Do's and Don'ts: the rules of the game",
@@ -99,7 +99,7 @@ export const mastermindOffer = {
     {
       kicker: "Session 2 · Execution · October 9",
       title: "Execution: turn standards into momentum",
-      image: "https://vibe.filesafe.space/1780838141047994819/attachments/3e79791e-ce26-46ba-ab78-c8b32e283601.jpg",
+      image: "/showcase/thumbs/execution.webp",
       body: "Translate clarity into repeatable action through practical systems, stronger leadership, and a plan that survives low-motivation days.",
       bullets: [
         "Passive Principles: Grooming Growth · Building Leaders",
@@ -111,7 +111,7 @@ export const mastermindOffer = {
     {
       kicker: "Watch anytime, anywhere",
       title: "Lifetime Access to All Sessions",
-      image: "https://vibe.filesafe.space/1780838141047994819/attachments/99372c93-30ac-4d60-86a2-a6a73ec22a69.jpg",
+      image: "/showcase/thumbs/replays-app.webp",
       body: "Revisit the sessions whenever you need a reset. Pause, take notes, and apply each framework at the pace your season allows.",
       bullets: [
         "Session 1: Foundation · Available Now",
@@ -124,7 +124,7 @@ export const mastermindOffer = {
     {
       kicker: "community.coachjdc.org",
       title: "JDC Elite Society Community",
-      image: "https://vibe.filesafe.space/1780838141047994819/attachments/2b57348a-2482-4cc9-90c1-801a9818bc25.jpg",
+      image: "/showcase/thumbs/elite-society.webp",
       body: "A private room for people serious about growth. Share wins, ask better questions, and stay visible to people who expect follow-through.",
       bullets: [
         "General · Q&A · Share Your Wins · Updates",

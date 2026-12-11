@@ -9,15 +9,17 @@ import { ShowcaseMotion } from "@/components/sections/showcase-motion";
  * Never add returns, income promises or invented counts.
  */
 
-// Branded JDC Elite graphics (Higgsfield, Dec 6 2026), served from public/showcase.
+// Official product thumbnails from the owner's Drive folder (Dec 11 2026), served from public/showcase/thumbs.
+// Each thumbnail already carries its own title and line, so the card shows the thumbnail and keeps
+// the text for screen readers. Partnership has no thumbnail yet and keeps the Higgsfield graphic (Dec 6).
 const MEDIA = {
-  community: "/showcase/elite-society.webp",
-  foundation: "/showcase/mastermind-foundation.webp",
-  execution: "/showcase/mastermind-execution.webp",
-  replays: "/showcase/replays-app.webp",
+  community: "/showcase/thumbs/elite-society.webp",
+  foundation: "/showcase/thumbs/foundation.webp",
+  execution: "/showcase/thumbs/execution.webp",
+  replays: "/showcase/thumbs/replays-app.webp",
   partnership: "/showcase/partnership-network.webp",
-  coaching: "/showcase/coaching-room.webp",
-  marketplace: "/showcase/marketplace.webp",
+  coaching: "/showcase/thumbs/coaching.webp",
+  marketplace: "/showcase/thumbs/marketplace.webp",
 };
 
 /* ---------------------------------------------------------------- backdrop */
@@ -197,6 +199,7 @@ const products = [
     line: "Live trainings, replays and a private community, led by Coach JDC.",
     image: MEDIA.community,
     href: "https://society.coachjdc.org",
+    thumb: true,
     wide: true,
   },
   {
@@ -205,6 +208,7 @@ const products = [
     line: "Decide what you stand for: standards, vision and the network-building foundation.",
     image: MEDIA.foundation,
     href: "/building",
+    thumb: true,
   },
   {
     tag: "Mastermind · Session 2",
@@ -212,6 +216,7 @@ const products = [
     line: "Turn standards into momentum with the 6-Step Partner Growth System.",
     image: MEDIA.execution,
     href: "/building",
+    thumb: true,
   },
   {
     tag: "Included · Lifetime",
@@ -219,6 +224,7 @@ const products = [
     line: "Every session on the portal and the Android and iPhone app.",
     image: MEDIA.replays,
     href: "https://community.coachjdc.org",
+    thumb: true,
   },
   {
     tag: "For Elite members",
@@ -226,7 +232,7 @@ const products = [
     line: "Share JDC with your own link and QR. Commissions released every Friday.",
     image: MEDIA.partnership,
     href: "/programs/jdc-partnership",
-    wide: true,
+    banner: true,
   },
   {
     tag: "Coming soon",
@@ -234,7 +240,7 @@ const products = [
     line: "Online and face-to-face coaching with Coach JDC.",
     image: MEDIA.coaching,
     href: "/programs/group-coaching",
-    soon: true,
+    thumb: true,
   },
   {
     tag: "Coming next",
@@ -242,8 +248,7 @@ const products = [
     line: "Verified brands. Trained Elite Partners. JDC holds the money.",
     image: MEDIA.marketplace,
     href: "#marketplace",
-    soon: true,
-    banner: true,
+    thumb: true,
   },
 ];
 
@@ -267,7 +272,7 @@ export function ShowcaseProducts() {
             <Link
               key={p.title}
               href={p.href}
-              className={`sx-product pressable${p.wide ? " is-wide" : ""}${p.soon ? " is-soon" : ""}${"banner" in p && p.banner ? " is-banner" : ""}`}
+              className={`sx-product pressable${"wide" in p && p.wide ? " is-wide" : ""}${"thumb" in p && p.thumb ? " is-thumb" : ""}${"banner" in p && p.banner ? " is-banner" : ""}`}
               data-reveal
               style={{ transitionDelay: `${(i % 3) * 60}ms` }}
             >
@@ -275,7 +280,8 @@ export function ShowcaseProducts() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.image} alt={p.title} loading="lazy" />
               </span>
-              <span className="sx-product-body">
+              {/* thumbnails carry the same title + line, so the text stays for screen readers only */}
+              <span className={"thumb" in p && p.thumb ? "sx-product-body sx-visually-hidden" : "sx-product-body"}>
                 <span className="sx-chip">{p.tag}</span>
                 <span className="sx-product-title">{p.title}</span>
                 <span className="sx-product-line">{p.line}</span>

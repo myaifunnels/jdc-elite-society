@@ -526,6 +526,73 @@
   }
 }
 
+/* Official product thumbnails (Dec 11 2026): 16:9 image is the whole card, 3-column wall */
+.sx-product-grid:has(.sx-product.is-thumb) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sx-product.is-thumb {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.sx-product.is-thumb.is-wide {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.sx-product.is-thumb::after {
+  display: none;
+}
+
+.sx-product.is-thumb .sx-product-media img {
+  object-position: center;
+}
+
+.sx-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sx-product.is-thumb:hover .sx-product-media img {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 1080px) {
+  .sx-product-grid:has(.sx-product.is-thumb) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sx-product.is-thumb.is-wide {
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 560px) {
+  .sx-product-grid:has(.sx-product.is-thumb) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sx-product.is-thumb {
+    min-height: 0;
+  }
+
+  .sx-product.is-thumb.is-wide {
+    grid-column: auto;
+  }
+}
+
 /* ================================================================ partnership flow */
 
 .sx-flow {
