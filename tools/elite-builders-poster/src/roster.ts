@@ -94,7 +94,7 @@ export const monthName = (iso: string) => MONTHS_LONG[Number(iso.slice(5, 7)) - 
 /** `chip` replaces the default "TODAY · NOV xx" label above the name (e.g. for a builder with no new direct that day). */
 /** `spotlight` adds a soft light backdrop behind the builder of the day (owner, Nov 25). */
 /** `xmas` = Christmas look (December cards); `monthStars` = stars count only the card month's directs. */
-export type PosterSpec = { id: string; date: string; builder: string; chip?: string; spotlight?: boolean; xmas?: boolean; monthStars?: boolean };
+export type PosterSpec = { id: string; date: string; builder: string; chip?: string; spotlight?: boolean; xmas?: boolean; monthStars?: boolean; fullMonth?: boolean };
 
 const since = (id: string, date: string) => {
   const b = ROSTER.find((x) => x.id === id)!;
@@ -136,7 +136,7 @@ export const POSTERS: PosterSpec[] = [
       ["rowena", "2026-12-05"],
       ["reynante", "2026-12-05"],
     ] as const
-  ).map(([id, date]) => ({ ...since(id, date), spotlight: true, xmas: true, monthStars: true })),
+  ).map(([id, date]) => ({ ...since(id, date), spotlight: true, xmas: true, monthStars: true, fullMonth: true })),
 ];
 
 /**

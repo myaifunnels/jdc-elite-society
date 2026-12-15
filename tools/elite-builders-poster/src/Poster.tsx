@@ -276,6 +276,7 @@ export const Poster = ({
   spotlight,
   xmas,
   monthStars,
+  fullMonth,
 }: {
   date: string;
   builder: string;
@@ -285,13 +286,16 @@ export const Poster = ({
   xmas?: boolean;
   /** Stars count only this month's directs (owner rule: a month card counts that month's leads only). */
   monthStars?: boolean;
+  /** Line-up shows every builder of the card's month, not only those joined by the card's date (owner, Dec 15 2026). */
+  fullMonth?: boolean;
 }) => {
   const star = ROSTER.find((b) => b.id === builder);
   if (!star) throw new Error(`Unknown builder ${builder}`);
   // The card is a month card ("NOVEMBER"), so only builders with a direct in that month so far.
   // October-only builders (on the October and all-time posters) stay off it.
   const month = date.slice(0, 7);
-  const everyone = ROSTER.filter((b) => joinedBy(b, date) && b.directs.some((d) => d.startsWith(month) && d <= date));
+  const asOf = fullMonth ? `${month}-31` : date;
+  const everyone = ROSTER.filter((b) => joinedBy(b, asOf) && b.directs.some((d) => d.startsWith(month) && d <= asOf));
   const lineup = everyone.filter((b) => b.id !== builder);
   // newest first: stable sort by join date descending, later roster entries first on ties
   lineup.sort((a, b) => {
@@ -300,7 +304,7 @@ export const Poster = ({
     if (da !== db) return da < db ? 1 : -1;
     return ROSTER.indexOf(b) - ROSTER.indexOf(a);
   });
-  const st = (b: Builder) => (monthStars ? b.directs.filter((d) => d.startsWith(month) && d <= date).length : starsOn(b, date));
+  const st = (b: Builder) => (monthStars ? b.directs.filter((d) => d.startsWith(month) && d <= asOf).length : starsOn(b, asOf));
   const totalDirects = everyone.reduce((n, b) => n + st(b), 0);
   const heroStars = st(star);
 
