@@ -136,7 +136,8 @@ export const POSTERS: PosterSpec[] = [
       ["rowena", "2026-12-05"],
       ["reynante", "2026-12-05"],
     ] as const
-  ).map(([id, date]) => ({ ...since(id, date), spotlight: true, xmas: true, monthStars: true, fullMonth: true })),
+    // Owner (Dec 15): the chip shows the December lead date, not the builder's first-ever direct.
+  ).map(([id, date]) => ({ ...since(id, date), chip: `ELITE SINCE · ${shortDate(date)}`, spotlight: true, xmas: true, monthStars: true, fullMonth: true })),
 ];
 
 /**
