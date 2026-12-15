@@ -67,16 +67,18 @@ export const ROSTER: Builder[] = [
   { id: "daniel", first: "Daniel", last: "Malicdem", directs: ["2026-10-19", "2026-12-02"], photo: "builders/daniel.png", face: { cx: 0.473, eye: 0.253, chin: 0.425 } },
   { id: "michelle", first: "Michelle", last: "Escobido", directs: ["2026-11-23"], photo: "builders/michelle.png", face: { cx: 0.519, eye: 0.166, chin: 0.270 } },
   // First direct Alfred Capuyan (Nov 24). Payment still in verification; owner said to treat it as approved for the card (Nov 24).
-  { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26"], photo: "builders/randy.png", face: { cx: 0.437, eye: 0.268, chin: 0.434 } },
+  { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26", "2026-12-04"], photo: "builders/randy.png", face: { cx: 0.437, eye: 0.268, chin: 0.434 } },
   // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
-  { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.228, chin: 0.387 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
+  { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28", "2026-12-05", "2026-12-05"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.228, chin: 0.387 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
   // Richard Vhal Abalorio (GHL am_id richard6781). Directs Krizzia Faye Abalorio + Rey Alima (orders Nov 30, paid + approved Nov 30). Photo from the owner Dec 3.
   // Lucy Jaymie Gonzales (am_id lucyjaymie5087). First direct Liza Juaymah Valencia (signup Nov 30 10:47 PM, verified in 2K Buyers). Photo from the owner Dec 3 (2nd photo, close selfie).
   { id: "lucy", first: "Jaymie", last: "Gonzales", directs: ["2026-11-30"], photo: "builders/lucy.png", face: { cx: 0.475, eye: 0.37, chin: 0.577 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // Reynante Flores (floresreynante764@, am_id reynante3625): leads came via his Duplication Season link by mistake; owner Dec 3 moved them to Elite.
-  { id: "reynante", first: "Reynante", last: "Flores", directs: ["2026-11-21", "2026-11-22"], photo: "builders/reynante.png", face: { cx: 0.475, eye: 0.244, chin: 0.334 }, hero: { height: 1, x: 0, y: 0, fade: true } },
+  { id: "reynante", first: "Reynante", last: "Flores", directs: ["2026-11-21", "2026-11-22", "2026-12-05"], photo: "builders/reynante.png", face: { cx: 0.475, eye: 0.244, chin: 0.334 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // Marilou Mendoza (am_id marilou2902). First Elite direct Antonio Mendoza (signup Dec 3 8:37 PM Manila, paid Dec 3). Photo from the owner Dec 4 (AI Connect portrait, cropped to her).
   { id: "marilou", first: "Marilou", last: "Mendoza", directs: ["2026-12-03"], photo: "builders/marilou.png", face: { cx: 0.36, eye: 0.286, chin: 0.488 }, hero: { height: 1, x: 0, y: 0, fade: true } },
+  // Maria Violeta Elises (am_id maria2867): first Elite direct Joel Elises, Dec 5 (approved Dec 15). No photo yet = initials tile.
+  { id: "mariavioleta", first: "Maria Violeta", last: "Elises", directs: ["2026-12-05"] },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
@@ -129,6 +131,10 @@ export const POSTERS: PosterSpec[] = [
       ["daniel", "2026-12-02"],
       ["grace", "2026-12-03"],
       ["marilou", "2026-12-03"],
+      // Dec 15 (owner approved the held commissions): Randy ← Renelyn (Dec 4), Rowena ← Maria Roseth + Janette (Dec 5), Reynante ← Jhona (Dec 5).
+      ["randy", "2026-12-04"],
+      ["rowena", "2026-12-05"],
+      ["reynante", "2026-12-05"],
     ] as const
   ).map(([id, date]) => ({ ...since(id, date), spotlight: true, xmas: true, monthStars: true })),
 ];
