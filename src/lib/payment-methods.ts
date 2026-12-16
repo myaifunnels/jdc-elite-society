@@ -18,6 +18,7 @@ export const PAYMENT_SLOTS: Record<
     digits: number;
     example: string;
     blurb: string;
+    qrHint: string;
   }
 > = {
   gcash: {
@@ -29,6 +30,8 @@ export const PAYMENT_SLOTS: Record<
     digits: 11,
     example: "0917 123 4567",
     blurb: "Your Friday payouts go here.",
+    qrHint:
+      "Open GCash, tap your QR (Receive money), then screenshot or download it and upload it here.",
   },
   bpi: {
     label: "BPI",
@@ -39,6 +42,8 @@ export const PAYMENT_SLOTS: Record<
     digits: 10,
     example: "1234 5678 90",
     blurb: "Backup, used if GCash can't receive.",
+    qrHint:
+      "Open the BPI app, go to QR (Receive / QR Ph), save or screenshot your QR and upload it here.",
   },
 };
 
@@ -48,23 +53,36 @@ type AccountLike = Pick<AffiliatePayoutAccount, "method" | "bankName">;
 
 export function slotOf(account: AccountLike): PaymentSlot | null {
   if (account.method === "gcash") return "gcash";
-  if (account.method === "bank" && /^\s*(bpi\b|bank of the philippine islands)/i.test(account.bankName)) return "bpi";
+  if (
+    account.method === "bank" &&
+    /^\s*(bpi\b|bank of the philippine islands)/i.test(account.bankName)
+  )
+    return "bpi";
   return null;
 }
 
 /** Digits only; a GCash number typed as +63 / 63 becomes 09XXXXXXXXX. */
 export function normalizeSlotNumber(slot: PaymentSlot, raw: string) {
   let digits = raw.replace(/\D+/g, "");
-  if (slot === "gcash" && digits.startsWith("63") && digits.length === 12) digits = `0${digits.slice(2)}`;
-  if (slot === "gcash" && digits.startsWith("9") && digits.length === 10) digits = `0${digits}`;
+  if (slot === "gcash" && digits.startsWith("63") && digits.length === 12)
+    digits = `0${digits.slice(2)}`;
+  if (slot === "gcash" && digits.startsWith("9") && digits.length === 10)
+    digits = `0${digits}`;
   return digits;
 }
 
-export function validateSlotNumber(slot: PaymentSlot, digits: string): string | null {
+export function validateSlotNumber(
+  slot: PaymentSlot,
+  digits: string,
+): string | null {
   if (slot === "gcash") {
-    return /^09\d{9}$/.test(digits) ? null : "Enter your 11-digit GCash number, e.g. 0917 123 4567.";
+    return /^09\d{9}$/.test(digits)
+      ? null
+      : "Enter your 11-digit GCash number, e.g. 0917 123 4567.";
   }
-  return /^\d{10}$/.test(digits) ? null : "Enter your 10-digit BPI account number.";
+  return /^\d{10}$/.test(digits)
+    ? null
+    : "Enter your 10-digit BPI account number.";
 }
 
 /** Groups digits while typing: GCash 4-3-4, BPI 4-4-2. */
@@ -82,7 +100,9 @@ export function formatSlotNumber(slot: PaymentSlot, raw: string) {
 }
 
 /** Which saved account should receive Friday payouts: GCash, else BPI, else any older account. */
-export function pickPayoutAccount<T extends AccountLike & { isPrimary: boolean }>(accounts: T[]) {
+export function pickPayoutAccount<
+  T extends AccountLike & { isPrimary: boolean },
+>(accounts: T[]) {
   return (
     accounts.find((item) => slotOf(item) === "gcash") ??
     accounts.find((item) => slotOf(item) === "bpi") ??

@@ -16,6 +16,7 @@ import {
   validateSlotNumber,
   type PaymentSlot,
 } from "@/lib/payment-methods";
+import { isValidQrPh, qrProvider } from "@/lib/qr-ph";
 import { requireSessionUser } from "@/lib/session";
 
 export type PaymentMethodFormState = {
@@ -51,7 +52,10 @@ export async function savePaymentMethodAction(
   const accountName = String(formData.get("accountName") ?? "")
     .replace(/\s+/g, " ")
     .trim();
-  const accountNumber = normalizeSlotNumber(slot, String(formData.get("accountNumber") ?? ""));
+  const accountNumber = normalizeSlotNumber(
+    slot,
+    String(formData.get("accountNumber") ?? ""),
+  );
 
   if (accountName.length < 2) {
     return { error: "Enter the account name exactly as it shows in your app." };
@@ -62,7 +66,30 @@ export async function savePaymentMethodAction(
   }
 
   // One account per slot: editing or re-adding GCash/BPI updates the saved one.
-  const existing = (await listPayoutAccounts(user.id)).find((item) => slotOf(item) === slot);
+  const existing = (await listPayoutAccounts(user.id)).find(
+    (item) => slotOf(item) === slot,
+  );
+
+  // The payment QR is required so Finance can scan it and pay the right person.
+  const qrPayload =
+    String(formData.get("qrPayload") ?? "").trim() || existing?.qrPayload || "";
+  if (!qrPayload) {
+    return {
+      error: `Upload your ${PAYMENT_SLOTS[slot].label} QR code to continue.`,
+    };
+  }
+  if (!isValidQrPh(qrPayload)) {
+    return {
+      error:
+        "That QR code can't be used for payments. Upload the QR from your GCash or BPI app.",
+    };
+  }
+  const provider = qrProvider(qrPayload);
+  if (provider && provider !== PAYMENT_SLOTS[slot].label) {
+    return {
+      error: `That looks like a ${provider} QR. Upload your ${PAYMENT_SLOTS[slot].label} QR here.`,
+    };
+  }
   try {
     await savePayoutAccount({
       id: existing?.id,
@@ -71,13 +98,19 @@ export async function savePaymentMethodAction(
       bankName: slot === "gcash" ? "" : "BPI",
       accountName,
       accountNumber,
+      qrPayload,
     });
     await syncPayoutAccount(user.id);
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Could not save that account." };
+    return {
+      error:
+        error instanceof Error ? error.message : "Could not save that account.",
+    };
   }
   revalidatePaymentMethod();
-  return { success: `${PAYMENT_SLOTS[slot].label} ${existing ? "updated" : "added"}.` };
+  return {
+    success: `${PAYMENT_SLOTS[slot].label} ${existing ? "updated" : "added"}.`,
+  };
 }
 
 export async function removePaymentMethodAction(formData: FormData) {

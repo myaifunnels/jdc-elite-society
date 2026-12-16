@@ -8635,3 +8635,35 @@ a.pjdc-person:hover { background: color-mix(in srgb, var(--foreground) 6%, trans
 .pm-sheet-gcash .pp-btn.is-primary { background: #007dfe; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 18px rgba(0, 125, 254, 0.4); }
 .pm-sheet-bpi .pp-btn.is-primary { background: #b11116; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px rgba(177, 17, 22, 0.4); }
 .pm-sheet-bpi .pp-btn.is-primary:hover { background: #c8242a; }
+/* Payment QR on the card: the QR fills the full card height on the right so it scans easily. */
+.po-card-wrap { container-type: inline-size; width: 100%; }
+.po-card.has-qr { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr; gap: 0.9rem; padding: 1rem; }
+.po-card-info { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; min-width: 0; overflow: hidden; padding: 0.15rem 0 0.1rem 0.25rem; }
+.po-card.has-qr .po-card-name { font-size: 1.08rem; line-height: 1.1; }
+.po-card.has-qr .po-card-badge { padding: 0.16rem 0.42rem; font-size: 0.56rem; letter-spacing: 0.1em; }
+.po-card.has-qr .po-card-mid { justify-content: flex-start; gap: 0.45rem; margin-top: auto; }
+.po-card.has-qr .po-chip { width: 1.9rem; height: 1.45rem; }
+.po-card.has-qr .po-mark { min-width: 1.5rem; height: 1.35rem; font-size: 0.52rem; }
+.po-card.has-qr .po-card-number { font-size: 1rem; letter-spacing: 0.1em; }
+.po-card-holder { max-width: 100% !important; font-size: 0.74rem !important; line-height: 1.25; white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.po-card-qr { position: relative; z-index: 1; display: grid; place-items: center; width: calc(62.5cqw - 2rem); height: calc(62.5cqw - 2rem); padding: 0.3rem; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); cursor: zoom-in; }
+.po-card-qr-svg { display: block; width: 100%; height: 100%; }
+.po-card-qr.is-empty { gap: 0.3rem; align-content: center; padding: 0.6rem; border: 1.5px dashed rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.9); font-size: 0.72rem; font-weight: 700; text-align: center; cursor: default; box-shadow: none; }
+.po-card.is-compact.has-qr { padding: 0.75rem; gap: 0.7rem; }
+.po-card.is-compact.has-qr .po-card-qr { width: calc(62.5cqw - 1.5rem); height: calc(62.5cqw - 1.5rem); border-radius: 10px; padding: 0.2rem; }
+.po-card.is-compact.has-qr .po-card-number { font-size: 0.86rem; }
+.po-card.is-compact.has-qr .po-card-name { font-size: 0.92rem; }
+.po-card.is-compact.has-qr .po-card-mid { display: none; }
+.pm-zoom { display: grid; justify-items: center; gap: 0.75rem; width: min(26rem, 100%); padding: 1.35rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px; background: rgba(14, 20, 40, 0.94); text-align: center; }
+.pm-zoom-qr { width: min(80vw, 22rem); height: auto; border-radius: 14px; }
+.pm-zoom-name { margin: 0; font-size: 0.92rem; font-weight: 700; }
+.pm-qr-upload { display: grid; gap: 0.45rem; }
+.pm-qr-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0 1rem; border: 1.5px dashed rgba(255, 255, 255, 0.28); border-radius: 14px; background: rgba(255, 255, 255, 0.04); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }
+.pm-qr-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.pm-qr-upload.is-done .pm-qr-btn { border-style: solid; border-color: rgba(95, 224, 138, 0.45); color: #7fe7a1; }
+.pm-qr-upload.is-error .pm-qr-btn { border-color: rgba(255, 120, 120, 0.55); }
+.pm-qr-note { display: flex; align-items: flex-start; gap: 0.35rem; margin: 0; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+.pm-qr-note.is-ok { color: #7fe7a1; font-weight: 650; }
+.pm-qr-note.is-error { color: #ff8f8f; }
+.pm-qr-note svg { flex: none; margin-top: 0.15rem; }
+.pm-qr-missing { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.8rem; border: 1px solid rgba(255, 170, 90, 0.4); border-radius: 12px; background: rgba(255, 170, 90, 0.1); color: #ffc58f; font-size: 0.82rem; font-weight: 700; text-align: left; cursor: pointer; }

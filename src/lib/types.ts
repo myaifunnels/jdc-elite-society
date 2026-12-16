@@ -117,6 +117,8 @@ export type AffiliatePayoutAccount = {
   accountName: string;
   accountNumber: string;
   isPrimary: boolean;
+  /** QR Ph payload decoded from the member's uploaded GCash/BPI QR ("" = not uploaded yet). */
+  qrPayload: string;
   createdAt: string;
   updatedAt: string;
 };

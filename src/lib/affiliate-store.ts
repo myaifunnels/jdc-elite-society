@@ -126,6 +126,7 @@ function mapAccount(row: Record<string, unknown>): AffiliatePayoutAccount {
     accountName: String(row.account_name ?? ""),
     accountNumber: String(row.account_number ?? ""),
     isPrimary: asBool(row.is_primary),
+    qrPayload: String(row.qr_payload ?? ""),
     createdAt: asIso(row.created_at, new Date().toISOString()),
     updatedAt: asIso(row.updated_at, new Date().toISOString()),
   };
@@ -317,6 +318,8 @@ async function ensureTable(client: Pool) {
     )
   `);
   await client.query(`CREATE INDEX IF NOT EXISTS affiliate_payout_accounts_user_idx ON affiliate_payout_accounts (user_id)`);
+  // Payment QR (QR Ph payload decoded from the member's GCash/BPI QR) so Finance can scan and pay the right person.
+  await client.query(`ALTER TABLE affiliate_payout_accounts ADD COLUMN IF NOT EXISTS qr_payload TEXT NOT NULL DEFAULT ''`);
   // Carry the old single payout method over as the partner's primary card. The old row is
   // deleted as soon as the partner touches their cards, so this never re-adds a deleted card.
   await client.query(`
@@ -645,6 +648,7 @@ export async function savePayoutAccount(input: {
   bankName: string;
   accountName: string;
   accountNumber: string;
+  qrPayload?: string;
 }) {
   const existing = await listPayoutAccounts(input.userId);
   const current = input.id ? existing.find((item) => item.id === input.id) : undefined;
@@ -663,6 +667,7 @@ export async function savePayoutAccount(input: {
     accountName: input.accountName,
     accountNumber: input.accountNumber,
     isPrimary: current ? current.isPrimary : existing.length === 0,
+    qrPayload: input.qrPayload ?? current?.qrPayload ?? "",
     createdAt: current?.createdAt ?? now,
     updatedAt: now,
   };
@@ -675,13 +680,14 @@ export async function savePayoutAccount(input: {
       await client.query(
         `
         INSERT INTO affiliate_payout_accounts
-          (id, user_id, method, bank_name, account_name, account_number, is_primary, created_at, updated_at)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+          (id, user_id, method, bank_name, account_name, account_number, is_primary, created_at, updated_at, qr_payload)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
         ON CONFLICT (id) DO UPDATE SET
           method = EXCLUDED.method,
           bank_name = EXCLUDED.bank_name,
           account_name = EXCLUDED.account_name,
           account_number = EXCLUDED.account_number,
+          qr_payload = EXCLUDED.qr_payload,
           updated_at = EXCLUDED.updated_at
         `,
         [
@@ -694,6 +700,7 @@ export async function savePayoutAccount(input: {
           next.isPrimary,
           next.createdAt,
           next.updatedAt,
+          next.qrPayload,
         ],
       );
       await client.query("DELETE FROM affiliate_payout_methods WHERE user_id = $1", [input.userId]);
