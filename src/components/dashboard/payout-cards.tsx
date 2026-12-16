@@ -2,48 +2,59 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { CircleCheck, Pencil, Plus, Trash2, X } from "lucide-react";
+import { CircleCheck, Lock, Pencil, Plus, Trash2, X } from "lucide-react";
 
 import {
-  deletePayoutAccountAction,
-  makePrimaryPayoutAccountAction,
-  PartnershipFormState,
-  savePayoutAccountAction,
-} from "@/app/dashboard/partnership/actions";
+  PaymentMethodFormState,
+  removePaymentMethodAction,
+  savePaymentMethodAction,
+} from "@/app/dashboard/payment-method/actions";
 import { FloatField } from "@/components/forms/float-field";
 import { payoutMethodLabel, payoutMethodType } from "@/lib/affiliate";
-import { AffiliatePayoutAccount, PayoutMethodKind } from "@/lib/types";
+import {
+  formatSlotNumber,
+  PAYMENT_SLOTS,
+  SLOT_ORDER,
+  slotOf,
+  type PaymentSlot,
+} from "@/lib/payment-methods";
+import { AffiliatePayoutAccount } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const initial: PartnershipFormState = {};
+const initial: PaymentMethodFormState = {};
 
 function lastFour(value: string) {
-  const digits = value.replace(/\s+/g, "");
+  const digits = value.replace(/\D+/g, "");
   return digits.slice(-4).padStart(4, "•");
 }
 
-/** The card face, shared by the partner view and the admin payout run. */
+type FaceAccount = Pick<AffiliatePayoutAccount, "method" | "bankName" | "accountName" | "accountNumber" | "isPrimary">;
+
+/** The card face, shared by the Payment Method tab, the Payouts tab and the admin payout run. */
 export function PayoutCardFace({
   account,
   showPrimaryBadge = true,
   compact = false,
+  badge,
 }: {
-  account: Pick<AffiliatePayoutAccount, "method" | "bankName" | "accountName" | "accountNumber" | "isPrimary">;
+  account: FaceAccount;
   showPrimaryBadge?: boolean;
   compact?: boolean;
+  /** Overrides the top-right badge text (e.g. "Secondary"). */
+  badge?: string;
 }) {
-  const tone = account.method === "gcash" ? "is-gcash" : account.method === "maya" ? "is-maya" : "is-bank";
+  const slot = slotOf(account);
+  const tone =
+    slot === "bpi" ? "is-bpi" : account.method === "gcash" ? "is-gcash" : account.method === "maya" ? "is-maya" : "is-bank";
+  const badgeText = badge ?? (showPrimaryBadge && account.isPrimary ? "Primary" : payoutMethodType(account));
+  const isPrimaryBadge = badgeText === "Primary";
   return (
     <div className={cn("po-card", tone, compact && "is-compact")}>
       <div className="po-card-top">
         <p className="po-card-name">{payoutMethodLabel(account)}</p>
-        {showPrimaryBadge && account.isPrimary ? (
-          <span className="po-card-badge is-primary">
-            <CircleCheck size={12} aria-hidden /> Primary
-          </span>
-        ) : (
-          <span className="po-card-badge">{payoutMethodType(account)}</span>
-        )}
+        <span className={cn("po-card-badge", isPrimaryBadge && "is-primary")}>
+          {isPrimaryBadge ? <CircleCheck size={12} aria-hidden /> : null} {badgeText}
+        </span>
       </div>
       <div className="po-card-mid">
         <span className="po-chip" aria-hidden />
@@ -57,7 +68,7 @@ export function PayoutCardFace({
       <div className="po-card-foot">
         <div>
           <p className="po-card-label">Account name</p>
-          <p className="po-card-value">{account.accountName}</p>
+          <p className="po-card-value">{account.accountName || "Your name"}</p>
         </div>
         <div className="text-right">
           <p className="po-card-label">Type</p>
@@ -68,81 +79,110 @@ export function PayoutCardFace({
   );
 }
 
-function AccountForm({
+function slotAccount(slot: PaymentSlot, accountName: string, accountNumber: string): FaceAccount {
+  return {
+    method: slot === "gcash" ? "gcash" : "bank",
+    bankName: slot === "gcash" ? "" : "BPI",
+    accountName,
+    accountNumber,
+    isPrimary: slot === "gcash",
+  };
+}
+
+function MethodSheet({
+  slot,
   account,
   onClose,
 }: {
+  slot: PaymentSlot;
   account: AffiliatePayoutAccount | null;
   onClose: () => void;
 }) {
-  const [state, action, pending] = useActionState(savePayoutAccountAction, initial);
-  const [kind, setKind] = useState<PayoutMethodKind>(account?.method ?? "gcash");
+  const info = PAYMENT_SLOTS[slot];
+  const [state, action, pending] = useActionState(savePaymentMethodAction, initial);
+  const [name, setName] = useState(account?.accountName ?? "");
+  const [number, setNumber] = useState(account ? formatSlotNumber(slot, account.accountNumber) : "");
+  const digits = number.replace(/\D+/g, "");
+  const complete = digits.length === info.digits;
 
   useEffect(() => {
     if (state.success) onClose();
   }, [state.success, onClose]);
 
-  const kinds: { id: PayoutMethodKind; label: string }[] = [
-    { id: "gcash", label: "GCash" },
-    { id: "maya", label: "Maya" },
-    { id: "bank", label: "Bank" },
-    { id: "other", label: "Other" },
-  ];
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const title = `${account ? "Edit" : "Add"} ${info.label}`;
 
   // Portal to <body>: the dashboard windows use transforms, which would trap a fixed overlay.
   return createPortal(
     <div className="po-sheet-backdrop" role="presentation" onClick={onClose}>
       <form
         action={action}
-        className="po-sheet"
+        className="po-sheet pm-sheet"
         role="dialog"
         aria-modal="true"
-        aria-label={account ? "Edit payout account" : "Add payout account"}
+        aria-label={title}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="po-sheet-head">
-          <p className="po-sheet-title">{account ? "Edit payout account" : "Add payout account"}</p>
+          <div>
+            <p className="po-sheet-title">{title}</p>
+            <p className="pm-sheet-sub">
+              {info.role} · {info.blurb}
+            </p>
+          </div>
           <button type="button" className="po-icon-btn" onClick={onClose} aria-label="Close">
             <X size={16} aria-hidden />
           </button>
         </div>
-        {account ? <input type="hidden" name="id" value={account.id} /> : null}
-        <input type="hidden" name="method" value={kind} />
-        <div className="po-kinds" role="radiogroup" aria-label="Where should we send your money?">
-          {kinds.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="radio"
-              aria-checked={kind === item.id}
-              className={cn("po-kind", kind === item.id && "is-active")}
-              onClick={() => setKind(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
+
+        <div className="pm-preview" aria-hidden>
+          <PayoutCardFace account={slotAccount(slot, name, digits)} badge={info.role} />
         </div>
-        {kind === "bank" || kind === "other" ? (
-          <FloatField label={kind === "bank" ? "Bank name (e.g. BDO, BPI)" : "Which e-wallet?"}>
-            <input name="bankName" defaultValue={account?.bankName ?? ""} required placeholder=" " />
-          </FloatField>
-        ) : null}
-        <FloatField label="Account name (as shown in the app)">
-          <input name="accountName" defaultValue={account?.accountName ?? ""} required placeholder=" " />
-        </FloatField>
-        <FloatField label={kind === "gcash" || kind === "maya" ? "Mobile number" : "Account number"}>
+
+        <input type="hidden" name="slot" value={slot} />
+        <FloatField label="Account name (as shown in your app)">
           <input
-            name="accountNumber"
-            defaultValue={account?.accountNumber ?? ""}
+            name="accountName"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
             required
-            inputMode="numeric"
+            autoComplete="name"
             placeholder=" "
           />
         </FloatField>
-        <p className="text-xs text-[var(--muted)]">Only you and the JDC finance team can see the full number.</p>
-        {state.error ? <p className="text-sm text-red-400">{state.error}</p> : null}
+        <FloatField label={info.numberLabel}>
+          <input
+            name="accountNumber"
+            value={number}
+            onChange={(event) => setNumber(formatSlotNumber(slot, event.target.value))}
+            required
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder=" "
+          />
+        </FloatField>
+        <p className={cn("pm-hint", complete && "is-ok")}>
+          {complete ? <CircleCheck size={13} aria-hidden /> : null}
+          {complete ? "Looks good." : `${info.hint} Example: ${info.example}`}
+        </p>
+
+        <p className="pm-safe">
+          <Lock size={14} aria-hidden />
+          <span>
+            We only need the name and number to send your money. JDC will never ask for your PIN, OTP, password or card
+            details.
+          </span>
+        </p>
+        {state.error ? <p className="pm-error">{state.error}</p> : null}
         <button type="submit" disabled={pending} className="pp-btn is-primary w-full disabled:opacity-70">
-          {pending ? "Saving…" : account ? "Save changes" : "Add account"}
+          {pending ? "Saving…" : account ? "Save changes" : `Add ${info.label}`}
         </button>
       </form>
     </div>,
@@ -150,63 +190,114 @@ function AccountForm({
   );
 }
 
-export function PayoutAccountCards({
-  accounts,
-  max,
-}: {
-  accounts: AffiliatePayoutAccount[];
-  max: number;
-}) {
-  const [editing, setEditing] = useState<AffiliatePayoutAccount | "new" | null>(null);
+function RemoveButton({ account, label }: { account: AffiliatePayoutAccount; label: string }) {
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    if (!armed) return;
+    const timer = window.setTimeout(() => setArmed(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [armed]);
+
+  return (
+    <form
+      action={removePaymentMethodAction}
+      onSubmit={(event) => {
+        if (!armed) {
+          event.preventDefault();
+          setArmed(true);
+        }
+      }}
+    >
+      <input type="hidden" name="id" value={account.id} />
+      <button
+        type="submit"
+        className={cn("po-ghost-btn", armed ? "is-danger" : "is-icon")}
+        aria-label={armed ? `Tap again to remove ${label}` : `Remove ${label}`}
+      >
+        <Trash2 size={14} aria-hidden />
+        {armed ? "Tap again to remove" : null}
+      </button>
+    </form>
+  );
+}
+
+/** GCash (Primary) and BPI (Secondary) payout slots, plus any older accounts saved before the rule. */
+export function PaymentMethodSlots({ accounts }: { accounts: AffiliatePayoutAccount[] }) {
+  const [editing, setEditing] = useState<PaymentSlot | null>(null);
   const close = () => setEditing(null);
+  const bySlot = (slot: PaymentSlot) => accounts.find((item) => slotOf(item) === slot) ?? null;
+  const older = accounts.filter((item) => slotOf(item) === null);
+  const hasGcash = Boolean(bySlot("gcash"));
 
   return (
     <>
-      <div className="po-cards">
-        {accounts.map((account) => (
-          <div key={account.id} className="po-card-slot">
-            <PayoutCardFace account={account} />
-            <div className="po-card-actions">
-              {account.isPrimary ? (
-                <span className="po-primary-note">
-                  <CircleCheck size={14} aria-hidden /> Payouts go here
-                </span>
-              ) : (
-                <form action={makePrimaryPayoutAccountAction}>
-                  <input type="hidden" name="id" value={account.id} />
-                  <button type="submit" className="po-ghost-btn">
-                    Make primary
-                  </button>
-                </form>
-              )}
-              <button type="button" className="po-ghost-btn" onClick={() => setEditing(account)}>
-                <Pencil size={13} aria-hidden /> Edit
-              </button>
-              <form
-                action={deletePayoutAccountAction}
-                onSubmit={(event) => {
-                  if (!window.confirm(`Delete this ${payoutMethodLabel(account)} account?`)) event.preventDefault();
-                }}
-              >
-                <input type="hidden" name="id" value={account.id} />
-                <button type="submit" className="po-ghost-btn is-icon" aria-label={`Delete ${payoutMethodLabel(account)}`}>
-                  <Trash2 size={14} aria-hidden />
+      <div className="po-cards pm-cards">
+        {SLOT_ORDER.map((slot) => {
+          const info = PAYMENT_SLOTS[slot];
+          const account = bySlot(slot);
+          if (!account) {
+            return (
+              <div key={slot} className="po-card-slot">
+                <button type="button" className={cn("po-add", `pm-add-${slot}`)} onClick={() => setEditing(slot)}>
+                  <span className="pm-add-role">{info.role}</span>
+                  <span className="po-add-icon">
+                    <Plus size={20} aria-hidden />
+                  </span>
+                  <span className="po-add-title">Add {info.label}</span>
+                  <span className="po-add-copy">{info.blurb}</span>
                 </button>
-              </form>
+              </div>
+            );
+          }
+          const receives = account.isPrimary;
+          return (
+            <div key={slot} className="po-card-slot">
+              <PayoutCardFace account={account} badge={info.role} />
+              <div className="po-card-actions">
+                <span className={cn("po-primary-note", !receives && "is-muted")}>
+                  {receives ? <CircleCheck size={14} aria-hidden /> : null}
+                  {receives
+                    ? hasGcash || slot === "gcash"
+                      ? "Friday payouts go here"
+                      : "Payouts go here until you add GCash"
+                    : "Backup account"}
+                </span>
+                <button type="button" className="po-ghost-btn" onClick={() => setEditing(slot)}>
+                  <Pencil size={13} aria-hidden /> Edit
+                </button>
+                <RemoveButton account={account} label={info.label} />
+              </div>
             </div>
-          </div>
-        ))}
-        {accounts.length < max ? (
-          <button type="button" className="po-add" onClick={() => setEditing("new")}>
-            <span className="po-add-icon">
-              <Plus size={20} aria-hidden />
-            </span>
-            <span className="po-add-title">Add payout account</span>
-            <span className="po-add-copy">GCash, Maya or bank</span>
-          </button>
-        ) : null}
+          );
+        })}
       </div>
-      {editing ? <AccountForm account={editing === "new" ? null : editing} onClose={close} /> : null}
+
+      {older.length ? (
+        <div className="pm-older">
+          <p className="pm-older-title">Older saved accounts</p>
+          <p className="pm-older-copy">
+            JDC now pays to GCash or BPI only.{" "}
+            {hasGcash || bySlot("bpi")
+              ? "You can remove these."
+              : "Add your GCash above, then remove these."}
+          </p>
+          <ul className="pm-older-list">
+            {older.map((account) => (
+              <li key={account.id}>
+                <span>
+                  <strong>{payoutMethodLabel(account)}</strong> · ending {lastFour(account.accountNumber)} ·{" "}
+                  {account.accountName}
+                  {account.isPrimary ? <span className="pm-older-tag">Receiving payouts for now</span> : null}
+                </span>
+                <RemoveButton account={account} label={payoutMethodLabel(account)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {editing ? <MethodSheet slot={editing} account={bySlot(editing)} onClose={close} /> : null}
     </>
   );
 }

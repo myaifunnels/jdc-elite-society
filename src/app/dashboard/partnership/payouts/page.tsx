@@ -2,10 +2,10 @@ import Link from "next/link";
 
 import { MacosWindow } from "@/components/dashboard/macos-window";
 import { MemberCard } from "@/components/dashboard/member-card";
-import { PayoutAccountCards } from "@/components/dashboard/payout-cards";
+import { PaymentMethodSlots } from "@/components/dashboard/payout-cards";
 import { getMemberCardData } from "@/lib/member-card";
 import { getProductCampaign, maskAccountNumber, payoutMethodLabel } from "@/lib/affiliate";
-import { listPayoutAccounts, listPayouts, listSales, MAX_PAYOUT_ACCOUNTS } from "@/lib/affiliate-store";
+import { listPayoutAccounts, listPayouts, listSales } from "@/lib/affiliate-store";
 import {
   addDays,
   followingPayDate,
@@ -69,7 +69,7 @@ export default async function PartnershipPayoutsPage() {
         <p className="pp-hero-copy">
           {primary
             ? `Goes to your ${payoutMethodLabel(primary)} ending in ${primary.accountNumber.slice(-4)} (${primary.accountName}).`
-            : "Add a payout account below so Finance knows where to send your money."}
+            : "Add your GCash in Payment Method so Finance knows where to send your money."}
         </p>
         <p className="pp-hero-copy" style={{ fontSize: "0.82rem" }}>
           Covers approved sales up to Thursday, {formatManilaDate(addDays(payday, -1))} 11:59 PM.
@@ -101,11 +101,16 @@ export default async function PartnershipPayoutsPage() {
         </article>
       </div>
 
-      <MacosWindow title="My payout accounts" className="dashboard-span-2">
-        <p className="macos-lead mb-4" style={{ textAlign: "left" }}>
-          Your money goes to the card marked <strong>Primary</strong>. You can save up to {MAX_PAYOUT_ACCOUNTS}.
-        </p>
-        <PayoutAccountCards accounts={accounts} max={MAX_PAYOUT_ACCOUNTS} />
+      <MacosWindow title="Payment method" className="dashboard-span-2">
+        <div className="pm-window-head">
+          <p className="macos-lead" style={{ textAlign: "left", margin: 0 }}>
+            Friday payouts go to your <strong>GCash</strong> (Primary). <strong>BPI</strong> is your Secondary backup.
+          </p>
+          <Link href="/dashboard/payment-method" className="po-ghost-btn">
+            Open Payment Method
+          </Link>
+        </div>
+        <PaymentMethodSlots accounts={accounts} />
       </MacosWindow>
 
       <MacosWindow title="My commissions" className="dashboard-span-2">

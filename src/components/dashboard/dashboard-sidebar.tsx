@@ -6,6 +6,7 @@ import { useEffect, useId, useState } from "react";
 import {
   Clapperboard,
   ClipboardList,
+  CreditCard,
   Globe,
   GraduationCap,
   Handshake,
@@ -48,6 +49,7 @@ const navCatalog: Array<{
   { href: "/dashboard/university", label: "University", icon: GraduationCap, capability: "university" },
   { href: "/dashboard/support", label: "Support", icon: MessageCircle, capability: "support" },
   { href: "/dashboard/profile", label: "Account", icon: UserRound, capability: "profile" },
+  { href: "/dashboard/payment-method", label: "Payment Method", icon: CreditCard, capability: "profile" },
   { href: "/dashboard/inbox", label: "Inbox", icon: Inbox, capability: "inbox" },
   { href: "/dashboard/programs", label: "Programs", icon: Layers, capability: "programs" },
   { href: "/dashboard/contacts", label: "Contacts", icon: Users, capability: "contacts.view" },
