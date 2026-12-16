@@ -124,7 +124,7 @@ function MethodSheet({
     <div className="po-sheet-backdrop" role="presentation" onClick={onClose}>
       <form
         action={action}
-        className="po-sheet pm-sheet"
+        className={`po-sheet pm-sheet pm-sheet-${slot}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}

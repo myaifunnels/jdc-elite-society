@@ -8505,7 +8505,7 @@ a.pjdc-person:hover { background: color-mix(in srgb, var(--foreground) 6%, trans
 .po-card-slot { display: grid; gap: 0.75rem; }
 .po-card { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.6rem; aspect-ratio: 1.6 / 1; padding: 1.15rem 1.3rem 1.1rem; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 34px rgba(0, 0, 0, 0.35); }
 .po-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.1) 48%, transparent 62%); }
-.po-card.is-gcash { background: linear-gradient(140deg, #5aa9ff 0%, #2a74ff 45%, #0d36d9 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 16px 40px rgba(41, 98, 255, 0.38); }
+.po-card.is-gcash { background: radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.22), transparent 55%), linear-gradient(140deg, #3d9bff 0%, #007dfe 48%, #0052cc 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 16px 40px rgba(0, 125, 254, 0.4); }
 .po-card.is-maya { background: linear-gradient(140deg, #45474c 0%, #232428 55%, #313236 100%); }
 .po-card.is-bank { background: linear-gradient(140deg, #1d3d97 0%, #0c1a4a 60%, #070d26 100%); }
 .po-card.is-missing { display: grid; align-content: center; gap: 0.35rem; border-style: dashed; background: rgba(255, 255, 255, 0.03); box-shadow: none; }
@@ -8586,8 +8586,12 @@ a.pjdc-person:hover { background: color-mix(in srgb, var(--foreground) 6%, trans
 }
 
 /* ---------- Payment Method tab: GCash (Primary) + BPI (Secondary) ---------- */
-.po-card.is-bpi { background: linear-gradient(140deg, #3f4146 0%, #1f2024 52%, #2e3034 100%); border-color: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 34px rgba(0, 0, 0, 0.45); }
-.po-card.is-bpi::after { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.09) 46%, transparent 60%); }
+.po-card.is-bpi { background: radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.16), transparent 55%), linear-gradient(140deg, #d8323a 0%, #b11116 48%, #6e0a0e 100%); border-color: rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 40px rgba(177, 17, 22, 0.38); }
+.po-card.is-bpi::after { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.1) 46%, transparent 60%); }
+.pm-add-gcash { border-color: rgba(0, 125, 254, 0.55) !important; background: linear-gradient(140deg, rgba(0, 125, 254, 0.14), rgba(0, 82, 204, 0.03)) !important; }
+.pm-add-bpi { border-color: rgba(216, 50, 58, 0.5) !important; background: linear-gradient(140deg, rgba(177, 17, 22, 0.14), rgba(110, 10, 14, 0.03)) !important; }
+.pm-add-bpi .po-add-icon { background: rgba(216, 50, 58, 0.2); color: #ff7a80; }
+.pm-add-gcash .po-add-icon { background: rgba(0, 125, 254, 0.2); color: #4aa6ff; }
 .pm-cards { grid-template-columns: repeat(auto-fit, minmax(16.5rem, 22rem)); }
 .pm-panel .macos-body { padding: 1.4rem; }
 .pm-hero { padding: 1.6rem 1.75rem; }
@@ -8595,7 +8599,6 @@ a.pjdc-person:hover { background: color-mix(in srgb, var(--foreground) 6%, trans
 .pm-window-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.1rem; }
 .po-add { position: relative; width: 100%; }
 .pm-add-role { position: absolute; top: 0.9rem; right: 1rem; padding: 0.2rem 0.5rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 7px; color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-.pm-add-gcash { border-color: color-mix(in srgb, #2962ff 55%, transparent); background: linear-gradient(140deg, rgba(41, 98, 255, 0.12), rgba(13, 54, 217, 0.03)); }
 .po-primary-note.is-muted { color: var(--muted); font-weight: 600; }
 .po-ghost-btn.is-danger { border-color: rgba(255, 120, 120, 0.4); background: rgba(255, 99, 99, 0.12); color: #ff9a9a; }
 .pm-sheet { width: min(27rem, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto; }
@@ -8627,3 +8630,8 @@ a.pjdc-person:hover { background: color-mix(in srgb, var(--foreground) 6%, trans
   .pm-cards { grid-template-columns: 1fr; }
   .pm-panel .macos-body { padding: 1rem; }
 }
+.pm-steps li.pm-step-gcash.is-done .pm-step-icon { background: linear-gradient(140deg, #3d9bff, #0052cc); box-shadow: 0 6px 16px rgba(0, 125, 254, 0.35); }
+.pm-steps li.pm-step-bpi.is-done .pm-step-icon { background: linear-gradient(140deg, #d8323a, #6e0a0e); box-shadow: 0 6px 16px rgba(177, 17, 22, 0.35); }
+.pm-sheet-gcash .pp-btn.is-primary { background: #007dfe; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 18px rgba(0, 125, 254, 0.4); }
+.pm-sheet-bpi .pp-btn.is-primary { background: #b11116; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px rgba(177, 17, 22, 0.4); }
+.pm-sheet-bpi .pp-btn.is-primary:hover { background: #c8242a; }

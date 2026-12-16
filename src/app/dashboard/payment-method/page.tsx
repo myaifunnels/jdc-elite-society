@@ -26,9 +26,9 @@ export default async function PaymentMethodPage() {
       : "Add your GCash so we know where to send your money.";
 
   const steps = [
-    { icon: Smartphone, title: "Add GCash", copy: "Your Primary. Every payout goes here.", done: Boolean(gcash) },
-    { icon: Landmark, title: "Add BPI", copy: "Your Secondary, in case GCash can't receive.", done: Boolean(bpi) },
-    { icon: CalendarCheck, title: "Get paid on Friday", copy: `Next payout: Fri, ${formatManilaDate(payday)}.`, done: ready },
+    { key: "gcash", icon: Smartphone, title: "Add GCash", copy: "Your Primary. Every payout goes here.", done: Boolean(gcash) },
+    { key: "bpi", icon: Landmark, title: "Add BPI", copy: "Your Secondary, in case GCash can't receive.", done: Boolean(bpi) },
+    { key: "friday", icon: CalendarCheck, title: "Get paid on Friday", copy: `Next payout: Fri, ${formatManilaDate(payday)}.`, done: ready },
   ];
 
   return (
@@ -50,7 +50,7 @@ export default async function PaymentMethodPage() {
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
-              <li key={step.title} className={step.done ? "is-done" : undefined}>
+              <li key={step.key} className={`pm-step-${step.key}${step.done ? " is-done" : ""}`}>
                 <span className="pm-step-icon">
                   <Icon size={18} strokeWidth={1.75} aria-hidden />
                 </span>
