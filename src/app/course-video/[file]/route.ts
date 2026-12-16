@@ -5,8 +5,7 @@
 export const dynamic = "force-dynamic";
 
 const FILES: Record<string, string> = {
-  // Monday Training: Coach Jayson Dela Cruz - THE ELITE SHIFT (Dec. 5, 2026)
-  "the-elite-shift.mp4": "1ZJuzYqSswebmlFp5hpdgz1TQaOeAKlUZ",
+  // Empty on purpose. Add a Drive id only while GHL imports a new replay, then remove it.
 };
 
 const PASS_HEADERS = ["content-type", "content-length", "content-range", "accept-ranges", "last-modified", "etag"];
