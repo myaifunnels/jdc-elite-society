@@ -103,9 +103,8 @@ export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
           style={{
             marginTop: 8,
             height: gridH,
-            display: "grid",
-            gridTemplateColumns: `repeat(${grid.cols}, ${grid.tw}px)`,
-            gridAutoRows: `${grid.th}px`,
+            display: "flex", // a short last row is centred
+            flexWrap: "wrap",
             gap: 12,
             justifyContent: "center",
             alignContent: "start",
