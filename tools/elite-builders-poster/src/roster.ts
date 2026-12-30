@@ -85,6 +85,8 @@ export const ROSTER: Builder[] = [
   { id: "bing", first: "Bing", last: "Perez De Tagle", directs: ["2026-12-19"] },
   { id: "cynthia", first: "Cynthia", last: "Avila", directs: ["2026-12-25"] },
   { id: "amy", first: "Amy", last: "Cablay", directs: ["2026-12-30"] },
+  // Elvira ← Marisyl Guro's own order (Dec 30, Payment Verification, no builder attached in GHL; confirmed by Daniel, Dec 31). Judylen Ballesteros = possible 2nd, no order yet.
+  { id: "elvira", first: "Elvira", last: "Almodiel", directs: ["2026-12-30"] },
   { id: "marisyl", first: "Marisyl", last: "Guro", directs: ["2026-12-30"] },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
