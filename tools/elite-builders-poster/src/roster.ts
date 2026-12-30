@@ -54,7 +54,7 @@ export const ROSTER: Builder[] = [
   // No JDC Elite Society direct in GHL as of Nov 23 (he is Mark's direct), so he is left out of the line-up until one is recorded.
   { id: "malvin", first: "Malvin", last: "Pontecilla", directs: ["2026-11-14"], photo: "builders/malvin.png", face: { cx: 0.419, eye: 0.228, chin: 0.372 } },
   // Photo from the owner Dec 4 (selfie, cutout with rembg; face marker from YuNet).
-  { id: "eva", first: "Eva", last: "Prieto", directs: ["2026-11-21"], photo: "builders/eva.png", face: { cx: 0.582, eye: 0.31, chin: 0.567 }, hero: { height: 1, x: 0, y: 0, fade: true } },
+  { id: "eva", first: "Eva", last: "Prieto", directs: ["2026-11-21", "2026-12-21"], photo: "builders/eva.png", face: { cx: 0.582, eye: 0.31, chin: 0.567 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // First direct Gorgonio Reambillo Jr. (payment recorded Nov 23).
   // Dec 3: Maria Socorro Duya (signup Dec 3 4:48 PM Manila, paid Dec 3).
   { id: "grace", first: "Grace", last: "Guatlo", directs: ["2026-11-22", "2026-12-03"], photo: "builders/grace.png", face: { cx: 0.523, eye: 0.279, chin: 0.429 }, hero: { height: 1, x: 0, y: 0, fade: true } },
@@ -67,7 +67,7 @@ export const ROSTER: Builder[] = [
   { id: "daniel", first: "Daniel", last: "Malicdem", directs: ["2026-10-19", "2026-12-02"], photo: "builders/daniel.png", face: { cx: 0.473, eye: 0.253, chin: 0.425 } },
   { id: "michelle", first: "Michelle", last: "Escobido", directs: ["2026-11-23"], photo: "builders/michelle.png", face: { cx: 0.519, eye: 0.166, chin: 0.270 } },
   // First direct Alfred Capuyan (Nov 24). Payment still in verification; owner said to treat it as approved for the card (Nov 24).
-  { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26", "2026-12-04"], photo: "builders/randy.png", face: { cx: 0.437, eye: 0.268, chin: 0.434 } },
+  { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26", "2026-12-04", "2026-12-28"], photo: "builders/randy.png", face: { cx: 0.437, eye: 0.268, chin: 0.434 } },
   // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
   { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28", "2026-12-05", "2026-12-05"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.228, chin: 0.387 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
   // Richard Vhal Abalorio (GHL am_id richard6781). Directs Krizzia Faye Abalorio + Rey Alima (orders Nov 30, paid + approved Nov 30). Photo from the owner Dec 3.
@@ -79,6 +79,13 @@ export const ROSTER: Builder[] = [
   { id: "marilou", first: "Marilou", last: "Mendoza", directs: ["2026-12-03"], photo: "builders/marilou.png", face: { cx: 0.36, eye: 0.286, chin: 0.488 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // Maria Violeta Elises (am_id maria2867): first Elite direct Joel Elises, Dec 5 (approved Dec 15). No photo yet = initials tile.
   { id: "mariavioleta", first: "Maria Violeta", last: "Elises", directs: ["2026-12-05"] },
+  // Dec 31 final list. Paid, commission not yet approved: Raynand (raynand3062, Dec 14), Bing (bingperezdetagle5659, Dec 19), Cynthia (cynthiagalvanavila6399, Dec 25).
+  // Payment Verification leads count on the poster (owner, Dec 31): Randy Dec 28, Amy (amycablay6644) Dec 30, Marisyl (marisyl4530) Dec 30.
+  { id: "raynand", first: "Raynand", last: "Dionido", directs: ["2026-12-14"] },
+  { id: "bing", first: "Bing", last: "Perez De Tagle", directs: ["2026-12-19"] },
+  { id: "cynthia", first: "Cynthia", last: "Avila", directs: ["2026-12-25"] },
+  { id: "amy", first: "Amy", last: "Cablay", directs: ["2026-12-30"] },
+  { id: "marisyl", first: "Marisyl", last: "Guro", directs: ["2026-12-30"] },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
@@ -145,10 +152,10 @@ export const POSTERS: PosterSpec[] = [
  * Most directs first; ties go to whoever reached that count first (earliest date of their last direct),
  * then to the earlier first direct. `exclude` drops builder ids.
  */
-export const rankingFor = (months: string[], exclude: string[] = []) =>
+export const rankingFor = (months: string[], exclude: string[] = [], extra: Record<string, string[]> = {}) =>
   ROSTER.filter((b) => !exclude.includes(b.id))
     .map((b) => {
-      const d = b.directs.filter((x) => months.some((m) => x.startsWith(m)));
+      const d = [...b.directs, ...(extra[b.id] ?? [])].sort().filter((x) => months.some((m) => x.startsWith(m)));
       return { b, n: d.length, first: d[0], reached: d[d.length - 1] };
     })
     .filter((x) => x.n > 0)
@@ -159,9 +166,12 @@ export const monthRanking = (month: string) => rankingFor([month]);
  * Recap posters: every builder with a direct in `months`; stars = those months' directs.
  * `title`/`tag`/`range` override the header ("NOVEMBER" / "OF THE MONTH" / "2026").
  */
-export type RecapSpec = { id: string; months: string[]; exclude?: string[]; title?: string; tag?: string; range?: string };
+export type RecapSpec = { id: string; months: string[]; exclude?: string[]; title?: string; tag?: string; range?: string; /** Christmas look (December). */ xmas?: boolean; /** Directs shown on this poster only, not in ROSTER (awaiting the owner). */ extra?: Record<string, string[]> };
 export const MONTH_POSTERS: RecapSpec[] = [
   { id: "2026-11-month", months: ["2026-11"] },
+  { id: "2026-12-month", months: ["2026-12"], xmas: true },
+  // Same poster plus 3 unpaid December orders outside the Payment Verification stage (awaiting the owner).
+  { id: "2026-12-month-plus3", months: ["2026-12"], xmas: true, extra: { rowena: ["2026-12-19"], jedh: ["2026-12-24"], thoby: ["2026-12-04"] } },
   // All time = since the ₱2,000 Elite launch in October (owner, Nov 23). Includes the October builders (owner, Nov 23).
   { id: "all-time", months: ["2026-10", "2026-11"], title: "ALL TIME", tag: "SINCE OCTOBER", range: "2026" },
 ];

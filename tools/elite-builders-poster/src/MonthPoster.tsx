@@ -1,5 +1,6 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { RecapSpec, monthName, rankingFor } from "./roster";
+import { Drifts, LightString, Snow, Snowflake, XMAS_RED } from "./Christmas";
 import { BRAND, CROWN_EVERY, Crown, DISPLAY, GOLD, GoldText, Grain, INK, LABEL, OpenSlot, Stars, Tile, fontFaces, layoutGrid } from "./Poster";
 
 const W = 1080;
@@ -14,7 +15,7 @@ const TOP_H = 470;
  * everyone else follows below in ranking order. Counts that month's directs only.
  */
 export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
-  const builders = rankingFor(spec.months, spec.exclude);
+  const builders = rankingFor(spec.months, spec.exclude, spec.extra);
   const best = builders[0].n;
   // when everyone ties there is no leaders panel, just the line-up
   const leaders = builders.every((x) => x.n === best) ? [] : builders.filter((x) => x.n === best);
@@ -23,7 +24,7 @@ export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
   const total = builders.reduce((n, x) => n + x.n, 0);
   const mon = spec.title ?? monthName(`${spec.months[0]}-01`);
 
-  const topY = HEADER_H + 4;
+  const topY = HEADER_H + (spec.xmas ? 22 : 4);
   const restY = leaders.length ? topY + TOP_H + 22 : topY + 8;
   const headH = 40;
   const gridH = H - FOOTER_H - 14 - restY - headH - 8;
@@ -48,11 +49,15 @@ export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
         }}
       />
 
+      {spec.xmas && <Snow w={W} h={H} n={150} seed={3} opacity={0.6} />}
+      {spec.xmas && <LightString w={W} y={2} swags={4} sag={20} />}
+
       {/* header */}
-      <div style={{ position: "absolute", top: 34, left: PAD, right: PAD, height: HEADER_H - 34 }}>
+      <div style={{ position: "absolute", top: spec.xmas ? 48 : 34, left: PAD, right: PAD, height: HEADER_H - 34 }}>
         <Img src={staticFile("logo.png")} style={{ position: "absolute", right: 0, top: 0, width: 138 }} />
         <div style={{ fontFamily: DISPLAY, fontSize: 112, lineHeight: 0.95, color: "#fff", letterSpacing: 2, textShadow: `0 0 36px rgba(41,98,255,.55)` }}>
           {mon}
+          {spec.xmas && <span style={{ marginLeft: 18 }}><Snowflake size={58} /></span>}
         </div>
         <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 38, letterSpacing: 9, color: "#fff", marginTop: 6 }}>
           ELITE BUILDERS <GoldText>{spec.tag ?? "OF THE MONTH"}</GoldText>
@@ -76,7 +81,7 @@ export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
           <Grain opacity={0.2} />
           <div style={{ position: "absolute", top: 20, left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, color: "#fff" }}>
             <Stars n={best} size={40} />
-            <div style={{ padding: "5px 16px", background: BRAND, fontFamily: LABEL, fontWeight: 700, fontSize: 24, letterSpacing: 4, transform: "skewX(-10deg)", borderRadius: 4 }}>
+            <div style={{ padding: "5px 16px", background: spec.xmas ? XMAS_RED : BRAND, fontFamily: LABEL, fontWeight: 700, fontSize: 24, letterSpacing: 4, transform: "skewX(-10deg)", borderRadius: 4 }}>
               {leaders.length > 1 ? `TOP BUILDERS · ${best} DIRECTS EACH` : `TOP BUILDER · ${best} DIRECTS`}
             </div>
           </div>
@@ -115,6 +120,7 @@ export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
         </div>
       </div>
 
+      {spec.xmas && <Drifts w={W} h={90} />}
       <div
         style={{
           position: "absolute",

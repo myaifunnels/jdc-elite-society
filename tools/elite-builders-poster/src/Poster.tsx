@@ -172,7 +172,8 @@ export const Tile = ({ b, date, w, h, stars }: { b: Builder; date: string; w: nu
           {shortDate(b.since ?? b.directs[0])}
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, top: Math.min(photoH - 8 * s, h - 4 - 92 * s), textAlign: "center", color: "#fff" }}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 34 * s, lineHeight: 1, letterSpacing: 0.5 }}>{b.first.toUpperCase()}</div>
+          {/* long first names shrink to stay on one line, so the stars are never cut off */}
+          <div style={{ fontFamily: DISPLAY, fontSize: 34 * s * Math.min(1, 10 / b.first.length), lineHeight: `${34 * s}px`, letterSpacing: 0.5, whiteSpace: "nowrap" }}>{b.first.toUpperCase()}</div>
           <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 13 * s, letterSpacing: 2 * s, color: "#dfe6ff", marginTop: 3 * s }}>
             {b.last.toUpperCase()}
           </div>
