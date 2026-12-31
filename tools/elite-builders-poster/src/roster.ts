@@ -83,7 +83,7 @@ export const ROSTER: Builder[] = [
   // Payment Verification leads count on the poster (owner, Dec 31): Randy Dec 28, Amy (amycablay6644) Dec 30, Marisyl (marisyl4530) Dec 30.
   { id: "raynand", first: "Raynand", last: "Dionido", directs: ["2026-12-14"] },
   { id: "bing", first: "Bing", last: "Perez De Tagle", directs: ["2026-12-19"] },
-  { id: "cynthia", first: "Cynthia", last: "Avila", directs: ["2026-12-25"] },
+  { id: "cynthia", first: "Cynthia", last: "Avila", directs: ["2026-12-25"], photo: "builders/cynthia.png", face: { cx: 0.451, eye: 0.264, chin: 0.482 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "amy", first: "Amy", last: "Cablay", directs: ["2026-12-30"] },
   // Elvira ← Marisyl Guro's own order (Dec 30, Payment Verification, no builder attached in GHL; confirmed by Daniel, Dec 31). Judylen Ballesteros = possible 2nd, no order yet.
   { id: "elvira", first: "Elvira", last: "Almodiel", directs: ["2026-12-30"] },
