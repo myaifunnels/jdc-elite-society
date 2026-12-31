@@ -86,7 +86,7 @@ export const ROSTER: Builder[] = [
   { id: "raynand", first: "Raynand", last: "Dionido", directs: ["2026-12-14"], photo: "builders/raynand.png", face: { cx: 0.513, eye: 0.333, chin: 0.560 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "bing", first: "Bing", last: "Perez De Tagle", directs: ["2026-12-19"], photo: "builders/bing.png", face: { cx: 0.597, eye: 0.185, chin: 0.315 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "cynthia", first: "Cynthia", last: "Avila", directs: ["2026-12-25"], photo: "builders/cynthia.png", face: { cx: 0.467, eye: 0.254, chin: 0.439 }, hero: { height: 1, x: 0, y: 0, fade: true } },
-  { id: "amy", first: "Amy", last: "Cablay", directs: ["2026-12-30"] },
+  { id: "amy", first: "Amy", last: "Cablay", directs: ["2026-12-30"], photo: "builders/amy.png", face: { cx: 0.384, eye: 0.201, chin: 0.349 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // Elvira ← Marisyl Guro's own order (Dec 30, Payment Verification, no builder attached in GHL; confirmed by Daniel, Dec 31). Judylen Ballesteros = possible 2nd, no order yet.
   { id: "elvira", first: "Elvira", last: "Almodiel", directs: ["2026-12-30"], photo: "builders/elvira.png", face: { cx: 0.556, eye: 0.287, chin: 0.501 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "marisyl", first: "Marisyl", last: "Guro", directs: ["2026-12-30"], photo: "builders/marisyl.png", face: { cx: 0.495, eye: 0.215, chin: 0.383 }, hero: { height: 1, x: 0, y: 0, fade: true } },
