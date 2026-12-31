@@ -13,6 +13,11 @@ const TOP_H = 470;
 /** Length of the animated version, in frames at 30 fps. */
 export const MONTH_LIVE_FRAMES = 360;
 
+/** Frame of the cycle the video opens on: every card has landed. */
+const LOOP_START = 140;
+/** Frames the cards take to leave before they are dealt again. */
+const EXIT = 14;
+
 /** Light running round a card's gold frame. Border only, so it never crosses a face. */
 const FrameShine = ({ p, r }: { p: number; r: number }) =>
   p <= 0 || p >= 1 ? null : (
@@ -29,24 +34,45 @@ const FrameShine = ({ p, r }: { p: number; r: number }) =>
     />
   );
 
+/** Frames per turn of the leaders' looping highlight: one bar of the music (160 BPM). Divides MONTH_LIVE_FRAMES. */
+const GLOW_LOOP = 45;
+
+/** Highlight that keeps looping on a leader's card: a light circling the gold frame and a glow that breathes behind it. */
+const LeaderGlow = ({ f, r }: { f: number; r: number }) => {
+  if (f <= 0) return null;
+  const on = Math.min(1, f / 20);
+  const breathe = 0.5 - 0.5 * Math.cos((f / GLOW_LOOP) * Math.PI * 2);
+  const a = (f / GLOW_LOOP) * 360;
+  const ring = `conic-gradient(from ${a}deg, transparent 0deg, transparent 60deg, #f6c845 120deg, #fff 172deg, transparent 182deg, transparent 240deg, #f6c845 300deg, #fff 352deg, transparent 360deg)`;
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: on }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: r, boxShadow: `0 0 ${18 + 30 * breathe}px ${2 + 7 * breathe}px rgba(246,200,69,${0.35 + 0.5 * breathe})` }} />
+      <div style={{ position: "absolute", inset: -3, borderRadius: r + 3, padding: 6, background: ring, mask: "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)" }} />
+    </div>
+  );
+};
+
 /**
  * Month recap: the builders with the most directs that month share a highlighted panel at the top,
  * everyone else follows below in ranking order. Counts that month's directs only.
  */
 export const MonthPoster = ({ spec, live = false }: { spec: RecapSpec; /** Animated version (MP4). */ live?: boolean }) => {
-  const f = useCurrentFrame();
+  // The video opens on the finished poster (good thumbnail) and re-deals the cards near the end, so its last
+  // frame runs straight into its first: `f` is the frame of that cycle, starting LOOP_START in.
+  const f = (useCurrentFrame() + LOOP_START) % MONTH_LIVE_FRAMES;
   const { fps } = useVideoConfig();
   const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   /** Card entrance: rises, grows and fades in at frame `at`. */
   const enter = (at: number, rise = 46): React.CSSProperties => {
     if (!live) return {};
     const k = spring({ frame: f - at, fps, config: { damping: 15, stiffness: 120, mass: 0.8 } });
-    return { opacity: interpolate(f - at, [0, 8], [0, 1], clamp), transform: `translateY(${(1 - k) * rise}px) scale(${0.86 + 0.14 * k})` };
+    const out = interpolate(f, [MONTH_LIVE_FRAMES - EXIT, MONTH_LIVE_FRAMES - 1], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
+    return { opacity: interpolate(f - at, [0, 8], [0, 1], clamp) * (1 - out), transform: `translateY(${(1 - k) * rise}px) scale(${(0.86 + 0.14 * k) * (1 - 0.06 * out)})` };
   };
   const shine = (at: number) => (live ? (f - at) / 34 : 0);
   const count = (n: number) => (live ? Math.round(interpolate(f, [6, 106], [0, n], { ...clamp, easing: Easing.out(Easing.quad) })) : n);
   const pulse = live ? 1 + 0.07 * Math.max(0, Math.sin((f / 45) * Math.PI)) : 1;
-  const wipe = live ? interpolate(f, [28, 54], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 1;
+  const wipe = live ? interpolate(f, [28, 54], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) * interpolate(f, [MONTH_LIVE_FRAMES - EXIT, MONTH_LIVE_FRAMES - 1], [1, 0], clamp) : 1;
   const builders = rankingFor(spec.months, spec.exclude, spec.extra);
   const best = builders[0].n;
   // when everyone ties there is no leaders panel, just the line-up
@@ -81,7 +107,7 @@ export const MonthPoster = ({ spec, live = false }: { spec: RecapSpec; /** Anima
         }}
       />
 
-      {spec.xmas && <Snow w={W} h={H} n={150} seed={3} opacity={0.6} frame={live ? f + 1 : 0} />}
+      {spec.xmas && <Snow w={W} h={H} n={150} seed={3} opacity={0.6} frame={live ? f + 1 : 0} loop={live ? MONTH_LIVE_FRAMES : 0} />}
       {spec.xmas && <LightString w={W} y={2} swags={4} sag={20} frame={live ? f : undefined} />}
 
       {/* header */}
@@ -89,7 +115,7 @@ export const MonthPoster = ({ spec, live = false }: { spec: RecapSpec; /** Anima
         <Img src={staticFile("logo.png")} style={{ position: "absolute", right: 0, top: 0, width: 138 }} />
         <div style={{ fontFamily: DISPLAY, fontSize: 112, lineHeight: 0.95, color: "#fff", letterSpacing: 2, textShadow: `0 0 36px rgba(41,98,255,.55)` }}>
           {mon}
-          {spec.xmas && <span style={{ marginLeft: 18 }}><Snowflake size={58} spin={live ? f * 0.8 : 0} /></span>}
+          {spec.xmas && <span style={{ marginLeft: 18 }}><Snowflake size={58} spin={live ? f * (300 / MONTH_LIVE_FRAMES) : 0} /></span>}
         </div>
         <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 38, letterSpacing: 9, color: "#fff", marginTop: 6 }}>
           ELITE BUILDERS <GoldText>{spec.tag ?? "OF THE MONTH"}</GoldText>
@@ -120,8 +146,7 @@ export const MonthPoster = ({ spec, live = false }: { spec: RecapSpec; /** Anima
           {leaders.map((x, i) => (
             <div key={x.b.id} style={{ position: "absolute", left: left0 + i * (ltw + lg), top: 96, width: ltw, height: lth, ...enter(6 + i * 12, 70) }}>
               <Tile b={{ ...x.b, since: x.first }} date={x.reached} w={ltw} h={lth} stars={x.n} />
-              <FrameShine p={shine(150 + i * 14)} r={10} />
-              <FrameShine p={shine(270 + i * 14)} r={10} />
+              {live && <LeaderGlow f={f - 50 - i * (GLOW_LOOP / 2)} r={10} />}
             </div>
           ))}
         </div>

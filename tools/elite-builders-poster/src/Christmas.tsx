@@ -12,7 +12,7 @@ const rand = (seed: number) => {
 };
 
 /** Soft falling snow. `n` flakes spread over a w x h box. */
-export const Snow = ({ w, h, n, seed = 1, opacity = 1, frame = 0 }: { w: number; h: number; n: number; seed?: number; opacity?: number; /** Video only: falls and sways. */ frame?: number }) => (
+export const Snow = ({ w, h, n, seed = 1, opacity = 1, frame = 0, loop = 0 }: { w: number; h: number; n: number; seed?: number; opacity?: number; /** Video only: falls and sways. */ frame?: number; /** Video only: frames after which the snowfall repeats exactly. */ loop?: number }) => (
   <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0, opacity, pointerEvents: "none" }}>
     <defs>
       <radialGradient id={`flake${seed}`}>
@@ -23,11 +23,14 @@ export const Snow = ({ w, h, n, seed = 1, opacity = 1, frame = 0 }: { w: number;
     </defs>
     {Array.from({ length: n }).map((_, i) => {
       const r = 1.2 + rand(seed * 1000 + i * 3) ** 3 * 5.5;
+      // looping: every flake falls a whole number of screens and sways a whole number of times per loop
+      const fall = loop ? (Math.max(1, Math.round(((0.5 + r * 0.42) * loop) / (h + 20))) * (h + 20)) / loop : 0.5 + r * 0.42;
+      const sway = loop ? (Math.PI * 2 * Math.max(1, Math.round(loop / (Math.PI * 56)))) / loop : 1 / 28;
       return (
         <circle
           key={i}
-          cx={rand(seed * 1000 + i * 3 + 1) * w + (frame ? Math.sin(frame / 28 + i) * (3 + r * 1.6) : 0)}
-          cy={frame ? ((rand(seed * 1000 + i * 3 + 2) * h + frame * (0.5 + r * 0.42) + 10) % (h + 20)) - 10 : rand(seed * 1000 + i * 3 + 2) * h}
+          cx={rand(seed * 1000 + i * 3 + 1) * w + (frame ? Math.sin(frame * sway + i) * (3 + r * 1.6) : 0)}
+          cy={frame ? ((rand(seed * 1000 + i * 3 + 2) * h + frame * fall + 10) % (h + 20)) - 10 : rand(seed * 1000 + i * 3 + 2) * h}
           r={r}
           fill={`url(#flake${seed})`}
           opacity={0.35 + rand(seed * 77 + i) * 0.6}
