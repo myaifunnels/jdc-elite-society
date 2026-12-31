@@ -13,8 +13,8 @@ const TOP_H = 470;
 /** Length of the animated version, in frames at 30 fps. */
 export const MONTH_LIVE_FRAMES = 360;
 
-/** Frame of the cycle the video opens on: every card has landed. */
-const LOOP_START = 140;
+/** Frame of the cycle the video opens on: every card has landed, and the leaders land at 6.0 s, on the big hit of the music. */
+const LOOP_START = 186;
 /** Frames the cards take to leave before they are dealt again. */
 const EXIT = 14;
 
@@ -34,7 +34,7 @@ const FrameShine = ({ p, r }: { p: number; r: number }) =>
     />
   );
 
-/** Frames per turn of the leaders' looping highlight: one bar of the music (160 BPM). Divides MONTH_LIVE_FRAMES. */
+/** Frames per turn of the leaders' looping highlight: two beats of the music (80 BPM). Divides MONTH_LIVE_FRAMES. */
 const GLOW_LOOP = 45;
 
 /** Highlight that keeps looping on a leader's card: a light circling the gold frame and a glow that breathes behind it. */
@@ -144,9 +144,9 @@ export const MonthPoster = ({ spec, live = false }: { spec: RecapSpec; /** Anima
             </div>
           </div>
           {leaders.map((x, i) => (
-            <div key={x.b.id} style={{ position: "absolute", left: left0 + i * (ltw + lg), top: 96, width: ltw, height: lth, ...enter(6 + i * 12, 70) }}>
+            <div key={x.b.id} style={{ position: "absolute", left: left0 + i * (ltw + lg), top: 96, width: ltw, height: lth, ...enter(4 + i * 11.25, 70) }}>
               <Tile b={{ ...x.b, since: x.first }} date={x.reached} w={ltw} h={lth} stars={x.n} />
-              {live && <LeaderGlow f={f - 50 - i * (GLOW_LOOP / 2)} r={10} />}
+              {live && <LeaderGlow f={f - 51 - i * (GLOW_LOOP / 2)} r={10} />}
             </div>
           ))}
         </div>
@@ -170,13 +170,13 @@ export const MonthPoster = ({ spec, live = false }: { spec: RecapSpec; /** Anima
           }}
         >
           {rest.map((x, i) => (
-            <div key={x.b.id} style={{ position: "relative", width: grid.tw, height: grid.th, ...enter(36 + i * 6) }}>
+            <div key={x.b.id} style={{ position: "relative", width: grid.tw, height: grid.th, ...enter(26 + i * 5.625) }}>
             <Tile b={{ ...x.b, since: x.first }} date={x.reached} w={grid.tw} h={grid.th} stars={x.n} head={0.225} eyeY={0.41} />
             <FrameShine p={shine(176 + i * 7)} r={10} />
             </div>
           ))}
           {Array.from({ length: openSlots }).map((_, i) => (
-            <div key={`open-${i}`} style={enter(36 + rest.length * 6 + 6)}>
+            <div key={`open-${i}`} style={enter(26 + rest.length * 5.625)}>
               <div style={live && f > 170 ? { transform: `scale(${1 + (pulse - 1) * 0.5})` } : {}}><OpenSlot w={grid.tw} h={grid.th} /></div>
             </div>
           ))}
