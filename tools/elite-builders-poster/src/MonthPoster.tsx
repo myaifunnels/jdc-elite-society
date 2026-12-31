@@ -111,7 +111,7 @@ export const MonthPoster = ({ spec }: { spec: RecapSpec }) => {
           }}
         >
           {rest.map((x) => (
-            <Tile key={x.b.id} b={{ ...x.b, since: x.first }} date={x.reached} w={grid.tw} h={grid.th} stars={x.n} head={0.245} eyeY={0.43} />
+            <Tile key={x.b.id} b={{ ...x.b, since: x.first }} date={x.reached} w={grid.tw} h={grid.th} stars={x.n} head={0.225} eyeY={0.41} />
           ))}
           {Array.from({ length: openSlots }).map((_, i) => (
             <OpenSlot key={`open-${i}`} w={grid.tw} h={grid.th} />
