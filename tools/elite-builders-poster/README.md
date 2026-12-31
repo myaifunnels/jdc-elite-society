@@ -17,6 +17,7 @@ One star = 1 direct (a partner the builder referred).
 The line-up shows everyone who had joined by the poster's day, newest first, and never anyone from a later day.
 Line-up faces are drawn at one shared scale and height (HEAD, EYE_Y in `Poster.tsx`), centred, from each cutout's `face` marker in `roster.ts`
 (face centre x, eye line y, chin y — fractions of the cutout width). If one face looks off, fix its marker, not the scale.
+Cutouts keep the full body (no baked-in bottom fade); `Tile` runs the body behind the name with a soft eased fade (owner, Dec 31).
 Builders without a `photo` show their initials until a cutout is added.
 
 ## Design rules

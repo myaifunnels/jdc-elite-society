@@ -118,15 +118,24 @@ const Initials = ({ b, size }: { b: Builder; size: number }) => (
   </div>
 );
 
-export const Tile = ({ b, date, w, h, stars }: { b: Builder; date: string; w: number; h: number; stars?: number }) => {
+// Owner, Dec 31: bodies must not look cut in half, and the fade into the name is soft. Eased stops, no visible line.
+const EASED = (from: string, to: string) =>
+  `linear-gradient(180deg, ${[1, 0.96, 0.84, 0.65, 0.42, 0.2, 0.06, 0]
+    .map((a, i) => `rgba(0,0,0,${a}) calc((${from}) + ((${to}) - (${from})) * ${(i / 7).toFixed(3)})`)
+    .join(", ")})`;
+
+/** `head`/`eyeY` override the shared framing for a whole grid (never for one builder). */
+export const Tile = ({ b, date, w, h, stars, head = HEAD, eyeY = EYE_Y }: { b: Builder; date: string; w: number; h: number; stars?: number; head?: number; eyeY?: number }) => {
   const photoH = h * 0.66;
   const s = w / 180; // type scale relative to a 180px tile
   // Same scale and height for everyone: eye-to-chin spans HEAD of the tile width, the face is
   // centred horizontally, and the eye line sits at EYE_Y of the photo area.
   const face = b.face ?? { cx: 0.5, eye: 0.25, chin: 0.4 };
-  const imgW = (HEAD * w) / (face.chin - face.eye);
+  const nameTop = Math.min(photoH - 8 * s, h - 4 - 92 * s);
+  const bodyH = nameTop + 44 * s; // the body runs on behind the name
+  const imgW = (head * w) / (face.chin - face.eye);
   const imgLeft = (w - 4) / 2 - face.cx * imgW;
-  const imgTop = EYE_Y * photoH - face.eye * imgW;
+  const imgTop = eyeY * photoH - face.eye * imgW;
   return (
     <div
       style={{
@@ -142,16 +151,15 @@ export const Tile = ({ b, date, w, h, stars }: { b: Builder; date: string; w: nu
       <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 8, overflow: "hidden", background: "#000" }}>
         {/* black studio backdrop */}
         <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 55% at 50% 28%, #1b1f2b 0%, #07080c 60%, #000 100%)" }} />
-        <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: photoH, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: bodyH, overflow: "hidden", maskImage: EASED(`${nameTop - 22 * s}px`, `${bodyH}px`) }}>
           {b.photo ? (
             <Img
               src={staticFile(b.photo)}
-              style={{ position: "absolute", width: imgW, left: imgLeft, top: imgTop }}
+              style={{ position: "absolute", width: imgW, left: imgLeft, top: imgTop, maskImage: EASED(`100% - ${34 * s}px`, "100%") }}
             />
           ) : (
             <Initials b={b} size={52 * s} />
           )}
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: photoH * 0.35, background: "linear-gradient(180deg, transparent, #000)" }} />
         </div>
         <div
           style={{
@@ -171,7 +179,7 @@ export const Tile = ({ b, date, w, h, stars }: { b: Builder; date: string; w: nu
         >
           {shortDate(b.since ?? b.directs[0])}
         </div>
-        <div style={{ position: "absolute", left: 0, right: 0, top: Math.min(photoH - 8 * s, h - 4 - 92 * s), textAlign: "center", color: "#fff" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: nameTop, textAlign: "center", color: "#fff", textShadow: `0 ${2 * s}px ${10 * s}px rgba(0,0,0,.85)` }}>
           {/* long first names shrink to stay on one line, so the stars are never cut off */}
           <div style={{ fontFamily: DISPLAY, fontSize: 34 * s * Math.min(1, 10 / b.first.length), lineHeight: `${34 * s}px`, letterSpacing: 0.5, whiteSpace: "nowrap" }}>{b.first.toUpperCase()}</div>
           <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 13 * s, letterSpacing: 2 * s, color: "#dfe6ff", marginTop: 3 * s }}>
