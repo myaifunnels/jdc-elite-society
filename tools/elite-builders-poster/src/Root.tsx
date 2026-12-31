@@ -13,10 +13,10 @@ export const Root = () => (
       <Still key={p.id} id={p.id} component={Poster} width={1080} height={1350} defaultProps={{ date: p.date, builder: p.builder, chip: p.chip, spotlight: p.spotlight, xmas: p.xmas, monthStars: p.monthStars, fullMonth: p.fullMonth, final: p.final }} />
     ))}
     {MONTH_POSTERS.map((m) => (
-      <Still key={m.id} id={m.id} component={MonthPoster} width={1080} height={1350} defaultProps={{ spec: m }} />
+      <Still key={m.id} id={m.id} component={MonthPoster} width={m.size?.[0] ?? 1080} height={m.size?.[1] ?? 1350} defaultProps={{ spec: m }} />
     ))}
     {MONTH_POSTERS.filter((m) => m.xmas).map((m) => (
-      <Composition key={`${m.id}-live`} id={`${m.id}-live`} component={MonthPoster} width={1080} height={1350} fps={30} durationInFrames={MONTH_LIVE_FRAMES} defaultProps={{ spec: m, live: true }} />
+      <Composition key={`${m.id}-live`} id={`${m.id}-live`} component={MonthPoster} width={m.size?.[0] ?? 1080} height={m.size?.[1] ?? 1350} fps={30} durationInFrames={MONTH_LIVE_FRAMES} defaultProps={{ spec: m, live: true }} />
     ))}
     {TOP_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={TopPoster} width={1080} height={1350} defaultProps={{ month: m.month, count: m.count }} />

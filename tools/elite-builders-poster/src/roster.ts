@@ -12,7 +12,7 @@
  * `face` marks where the face is in the cutout so every line-up tile shows the same head-and-shoulders
  * scale and height: cx = face centre x, eye = eye line y, chin = chin y — all as fractions of the cutout's WIDTH.
  * Measure them on the cutout (eye-to-chin is the scale, so all heads come out the same size).
- * Dec 31 (owner: everyone at the same scale): the December builders' chin values are also balanced for full head height
+ * Dec 31 (owner: everyone at the same scale): all chin values are also balanced for full head height
  * (hair to chin), so heads as well as faces match. Never hand-measure a chin; it comes out ~25% too small on the card.
  * Since Nov 30 every marker comes from one face detector (YuNet): eye line + centre from the eyes, chin = eye + 0.46 x face box height.
  * Leave `photo` out and the tile shows the builder's initials until a photo is added.
@@ -32,9 +32,9 @@ export type Builder = {
 };
 
 export const ROSTER: Builder[] = [
-  { id: "mark", first: "Mark", last: "Pigar", directs: ["2026-11-07"], photo: "builders/mark.png", face: { cx: 0.529, eye: 0.229, chin: 0.397 } },
-  { id: "lucky", first: "Lucky", last: "Caigoy", directs: ["2026-10-30", "2026-11-09"], photo: "builders/lucky.png", face: { cx: 0.500, eye: 0.152, chin: 0.264 } },
-  { id: "roy", first: "Roy", last: "Remulta", directs: ["2026-11-09", "2026-11-13", "2026-11-14"], photo: "builders/roy.png", face: { cx: 0.435, eye: 0.236, chin: 0.435 }, hero: { height: 0.82, x: 0, y: 60, fade: true } },
+  { id: "mark", first: "Mark", last: "Pigar", directs: ["2026-11-07"], photo: "builders/mark.png", face: { cx: 0.440, eye: 0.234, chin: 0.403 } },
+  { id: "lucky", first: "Lucky", last: "Caigoy", directs: ["2026-10-30", "2026-11-09"], photo: "builders/lucky.png", face: { cx: 0.503, eye: 0.145, chin: 0.254 } },
+  { id: "roy", first: "Roy", last: "Remulta", directs: ["2026-11-09", "2026-11-13", "2026-11-14"], photo: "builders/roy.png", face: { cx: 0.433, eye: 0.242, chin: 0.434 }, hero: { height: 0.82, x: 0, y: 60, fade: true } },
   {
     id: "amira",
     first: "Amira",
@@ -42,19 +42,19 @@ export const ROSTER: Builder[] = [
     directs: ["2026-11-10", "2026-11-14", "2026-11-17", "2026-11-27", "2026-11-30"],
     // Owner's new photo (Nov 30).
     photo: "builders/amira.png",
-    face: { cx: 0.443, eye: 0.216, chin: 0.349 },
+    face: { cx: 0.446, eye: 0.212, chin: 0.358 },
     hero: { height: 0.92, x: 0, y: 60, fade: true },
   },
   // Rad has 2 GHL partner accounts on one email (limluna214@): main radmichael1883 + radreyes9349 (GHL shows it as "Christian Ruiz", his lead's name).
   // Nov 20 "Try Rad this is shyn" = test (owner, Dec 3), not counted. Rhandy Reyes (Nov 23, rz28r@, relative) counted per owner Dec 3.
   // Nov 10: Kien Maverick Viray, Dilshad Omar (paid Nov 11). Nov 30: Vince Sangalang, Charisse Lim. Kien/Dilshad Nov 30 orders are repeats (owner, Dec 3: 4 stars).
   // Dec 3 (owner): Christian Ruiz counted as Rad's 6th direct (Nov 10 GCash ref 0047 107 891258; orders sit on Rad's own contact). radreyes9349 deactivated; all Elite commissions now on radmichael1883.
-  { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-10", "2026-11-23", "2026-11-30", "2026-11-30"], photo: "builders/rad.png", face: { cx: 0.51, eye: 0.325, chin: 0.58 } /* detector misreads his tilted face; hand-measured */ },
-  { id: "lenie", first: "Lenie", last: "Del Rosario", directs: ["2026-11-11"], photo: "builders/lenie.png", face: { cx: 0.473, eye: 0.548, chin: 0.807 } },
-  { id: "thoby", first: "Thoby", last: "Magtibay", directs: ["2026-11-13"], photo: "builders/thoby.png", face: { cx: 0.554, eye: 0.194, chin: 0.344 } },
-  { id: "bernadette", first: "Bernadette", last: "Haguring", directs: ["2026-11-16"], photo: "builders/bernadette.png", face: { cx: 0.461, eye: 0.226, chin: 0.390 } },
+  { id: "rad", first: "Rad", last: "Reyes", directs: ["2026-11-10", "2026-11-10", "2026-11-10", "2026-11-23", "2026-11-30", "2026-11-30"], photo: "builders/rad.png", face: { cx: 0.510, eye: 0.298, chin: 0.490 } /* side view: cx is the head centre */ },
+  { id: "lenie", first: "Lenie", last: "Del Rosario", directs: ["2026-11-11"], photo: "builders/lenie.png", face: { cx: 0.474, eye: 0.536, chin: 0.808 } },
+  { id: "thoby", first: "Thoby", last: "Magtibay", directs: ["2026-11-13"], photo: "builders/thoby.png", face: { cx: 0.550, eye: 0.192, chin: 0.347 } },
+  { id: "bernadette", first: "Bernadette", last: "Haguring", directs: ["2026-11-16"], photo: "builders/bernadette.png", face: { cx: 0.462, eye: 0.220, chin: 0.389 } },
   // No JDC Elite Society direct in GHL as of Nov 23 (he is Mark's direct), so he is left out of the line-up until one is recorded.
-  { id: "malvin", first: "Malvin", last: "Pontecilla", directs: ["2026-11-14"], photo: "builders/malvin.png", face: { cx: 0.419, eye: 0.228, chin: 0.372 } },
+  { id: "malvin", first: "Malvin", last: "Pontecilla", directs: ["2026-11-14"], photo: "builders/malvin.png", face: { cx: 0.420, eye: 0.229, chin: 0.389 } },
   // Photo from the owner Dec 4 (selfie, cutout with rembg; face marker from YuNet).
   { id: "eva", first: "Eva", last: "Prieto", directs: ["2026-11-21", "2026-12-21"], photo: "builders/eva.png", face: { cx: 0.593, eye: 0.312, chin: 0.571 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // First direct Gorgonio Reambillo Jr. (payment recorded Nov 23).
@@ -63,18 +63,18 @@ export const ROSTER: Builder[] = [
   // First direct Rodulfo Escobido (Nov 23; owner said to treat it as approved).
   // October-only builders (order dates; payments were logged Nov 3). Photos from the owner, Nov 23.
   // Rodel Almeda (Oct 16) left off at the owner's request (Nov 23).
-  { id: "jedh", first: "Jedh", last: "Marcus Mamangon", directs: ["2026-10-10"], photo: "builders/jedh.png", face: { cx: 0.55, eye: 0.12, chin: 0.27 } },
-  { id: "francis", first: "Francis", last: "Joel Ishikawa Agor", directs: ["2026-10-16"], photo: "builders/francis.png", face: { cx: 0.409, eye: 0.259, chin: 0.432 } },
+  { id: "jedh", first: "Jedh", last: "Marcus Mamangon", directs: ["2026-10-10"], photo: "builders/jedh.png", face: { cx: 0.570, eye: 0.115, chin: 0.217 } },
+  { id: "francis", first: "Francis", last: "Joel Ishikawa Agor", directs: ["2026-10-16"], photo: "builders/francis.png", face: { cx: 0.413, eye: 0.267, chin: 0.445 } },
   // Dec 2: Jayson Carlos (signup Dec 2 6:21 PM Manila). Order carries Francis's am_id but he first came via daniel9286; owner moved it to Daniel (Dec 3).
   { id: "daniel", first: "Daniel", last: "Malicdem", directs: ["2026-10-19", "2026-12-02"], photo: "builders/daniel.png", face: { cx: 0.475, eye: 0.230, chin: 0.418 } },
-  { id: "michelle", first: "Michelle", last: "Escobido", directs: ["2026-11-23"], photo: "builders/michelle.png", face: { cx: 0.519, eye: 0.166, chin: 0.270 } },
+  { id: "michelle", first: "Michelle", last: "Escobido", directs: ["2026-11-23"], photo: "builders/michelle.png", face: { cx: 0.518, eye: 0.166, chin: 0.275 } },
   // First direct Alfred Capuyan (Nov 24). Payment still in verification; owner said to treat it as approved for the card (Nov 24).
   { id: "randy", first: "Randy", last: "Dolorito", directs: ["2026-11-24", "2026-11-26", "2026-12-04", "2026-12-28"], photo: "builders/randy.png", face: { cx: 0.431, eye: 0.268, chin: 0.442 } },
   // First direct Michael Villalobos (order Nov 28, paid + approved Nov 28). No photo yet: initials only, no solo card.
   { id: "rowena", first: "Rowena", last: "Villalobos", directs: ["2026-11-28", "2026-12-05", "2026-12-05"], photo: "builders/rowena.png", face: { cx: 0.415, eye: 0.224, chin: 0.385 }, hero: { height: 0.72, x: 0, y: 150, fade: true } },
   // Richard Vhal Abalorio (GHL am_id richard6781). Directs Krizzia Faye Abalorio + Rey Alima (orders Nov 30, paid + approved Nov 30). Photo from the owner Dec 3.
   // Lucy Jaymie Gonzales (am_id lucyjaymie5087). First direct Liza Juaymah Valencia (signup Nov 30 10:47 PM, verified in 2K Buyers). Photo from the owner Dec 3 (2nd photo, close selfie).
-  { id: "lucy", first: "Jaymie", last: "Gonzales", directs: ["2026-11-30"], photo: "builders/lucy.png", face: { cx: 0.475, eye: 0.37, chin: 0.577 }, hero: { height: 1, x: 0, y: 0, fade: true } },
+  { id: "lucy", first: "Jaymie", last: "Gonzales", directs: ["2026-11-30"], photo: "builders/lucy.png", face: { cx: 0.468, eye: 0.355, chin: 0.616 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // Reynante Flores (floresreynante764@, am_id reynante3625): leads came via his Duplication Season link by mistake; owner Dec 3 moved them to Elite.
   { id: "reynante", first: "Reynante", last: "Flores", directs: ["2026-11-21", "2026-11-22", "2026-12-05"], photo: "builders/reynante.png", face: { cx: 0.478, eye: 0.252, chin: 0.335 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   // Marilou Mendoza (am_id marilou2902). First Elite direct Antonio Mendoza (signup Dec 3 8:37 PM Manila, paid Dec 3). Photo from the owner Dec 4 (AI Connect portrait, cropped to her).
@@ -90,7 +90,7 @@ export const ROSTER: Builder[] = [
   // Elvira ← Marisyl Guro's own order (Dec 30, Payment Verification, no builder attached in GHL; confirmed by Daniel, Dec 31). Judylen Ballesteros = possible 2nd, no order yet.
   { id: "elvira", first: "Elvira", last: "Almodiel", directs: ["2026-12-30"], photo: "builders/elvira.png", face: { cx: 0.556, eye: 0.287, chin: 0.501 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "marisyl", first: "Marisyl", last: "Guro", directs: ["2026-12-30"], photo: "builders/marisyl.png", face: { cx: 0.495, eye: 0.215, chin: 0.383 }, hero: { height: 1, x: 0, y: 0, fade: true } },
-  { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
+  { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.515, eye: 0.195, chin: 0.375 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
 export const starsOn = (b: Builder, date: string) => b.directs.filter((d) => d <= date).length;
@@ -175,12 +175,14 @@ export const monthRanking = (month: string) => rankingFor([month]);
  * Recap posters: every builder with a direct in `months`; stars = those months' directs.
  * `title`/`tag`/`range` override the header ("NOVEMBER" / "OF THE MONTH" / "2026").
  */
-export type RecapSpec = { id: string; months: string[]; exclude?: string[]; title?: string; tag?: string; range?: string; /** Christmas look (December). */ xmas?: boolean; /** Directs shown on this poster only, not in ROSTER (awaiting the owner). */ extra?: Record<string, string[]> };
+export type RecapSpec = { id: string; months: string[]; exclude?: string[]; title?: string; tag?: string; range?: string; /** Christmas look (December). */ xmas?: boolean; /** Directs shown on this poster only, not in ROSTER (awaiting the owner). */ extra?: Record<string, string[]>; /** Canvas, default 1080x1350. */ size?: [number, number]; /** Highlight exactly the first N of the ranking, numbered, instead of everyone tied for first. */ top?: number };
 export const MONTH_POSTERS: RecapSpec[] = [
   { id: "2026-11-month", months: ["2026-11"] },
   { id: "2026-12-month", months: ["2026-12"], xmas: true },
   // Same poster plus 3 unpaid December orders outside the Payment Verification stage (awaiting the owner).
   { id: "2026-12-month-plus3", months: ["2026-12"], xmas: true, extra: { rowena: ["2026-12-19"], jedh: ["2026-12-24"], thoby: ["2026-12-04"] } },
+  // Overall 2026 (owner, Dec 31): October + November + December in the look of the final December poster. 2:3, so 28 cards stay readable.
+  { id: "2026-overall", months: ["2026-10", "2026-11", "2026-12"], title: "2026", tag: "OF THE YEAR", range: "OCT TO DEC", xmas: true, size: [1280, 1920], top: 3 },
   // All time = since the ₱2,000 Elite launch in October (owner, Nov 23). Includes the October builders (owner, Nov 23).
   { id: "all-time", months: ["2026-10", "2026-11"], title: "ALL TIME", tag: "SINCE OCTOBER", range: "2026" },
 ];
