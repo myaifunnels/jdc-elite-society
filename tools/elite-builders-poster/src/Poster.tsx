@@ -102,7 +102,7 @@ export function layoutGrid(count: number, w: number, h: number, gap: number) {
   return best;
 }
 
-const Initials = ({ b, size }: { b: Builder; size: number }) => (
+export const Initials = ({ b, size }: { b: Builder; size: number }) => (
   <div
     style={{
       position: "absolute",
@@ -122,7 +122,7 @@ const Initials = ({ b, size }: { b: Builder; size: number }) => (
 );
 
 // Owner, Dec 31: bodies must not look cut in half, and the fade into the name is soft. Eased stops, no visible line.
-const EASED = (from: string, to: string) =>
+export const EASED = (from: string, to: string) =>
   `linear-gradient(180deg, ${[1, 0.96, 0.84, 0.65, 0.42, 0.2, 0.06, 0]
     .map((a, i) => `rgba(0,0,0,${a}) calc((${from}) + ((${to}) - (${from})) * ${(i / 7).toFixed(3)})`)
     .join(", ")})`;

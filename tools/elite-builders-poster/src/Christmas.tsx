@@ -67,7 +67,7 @@ export const Bokeh = ({ w, h, n = 22, seed = 7 }: { w: number; h: number; n?: nu
 );
 
 /** A string of lights sagging across the top of the poster. */
-export const LightString = ({ w, y = 6, swags = 4, sag = 34, frame }: { w: number; y?: number; swags?: number; sag?: number; /** Video only: bulbs twinkle. */ frame?: number }) => {
+export const LightString = ({ w, y = 6, swags = 4, sag = 34, frame, colors = BULBS }: { /** Bulb colours, default multicolour. */ colors?: string[]; w: number; y?: number; swags?: number; sag?: number; /** Video only: bulbs twinkle. */ frame?: number }) => {
   const seg = w / swags;
   const d = Array.from({ length: swags })
     .map((_, i) => `${i === 0 ? `M0 ${y}` : ""} Q${seg * i + seg / 2} ${y + sag * 2} ${seg * (i + 1)} ${y}`)
@@ -82,7 +82,7 @@ export const LightString = ({ w, y = 6, swags = 4, sag = 34, frame }: { w: numbe
       const y0 = y, y1 = y + sag * 2, y2 = y;
       const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * x1 + t ** 2 * x2;
       const yy = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * y1 + t ** 2 * y2;
-      bulbs.push({ x, y: yy, c: BULBS[(i * per + k) % BULBS.length] });
+      bulbs.push({ x, y: yy, c: colors[(i * per + k) % colors.length] });
     }
   }
   // steady on stills; on video each bulb breathes between lo and hi, neighbours out of step

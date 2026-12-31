@@ -186,6 +186,15 @@ export const MONTH_POSTERS: RecapSpec[] = [
   // All time = since the ₱2,000 Elite launch in October (owner, Nov 23). Includes the October builders (owner, Nov 23).
   { id: "all-time", months: ["2026-10", "2026-11"], title: "ALL TIME", tag: "SINCE OCTOBER", range: "2026" },
 ];
+/**
+ * Elite Builders of the Year (owner, Dec 31): magazine cover with reward levels: Top 1 (gold, centre), Top 2, Top 3,
+ * then everyone by star level. `metals` = frames of #1, #2, #3 (owner picked gold, silver, bronze).
+ */
+export type Metal = "gold" | "silver" | "bronze";
+export type YearSpec = { id: string; year: string; months: string[]; metals: [Metal, Metal, Metal] };
+export const YEAR_POSTERS: YearSpec[] = [
+  { id: "2026-year", year: "2026", months: ["2026-10", "2026-11", "2026-12"], metals: ["gold", "silver", "bronze"] },
+];
 /** Top-5-of-the-month posters (same ranking, first five). */
 export const TOP_POSTERS: { id: string; month: string; count?: number }[] = [
   { id: "2026-11-top5", month: "2026-11" },
