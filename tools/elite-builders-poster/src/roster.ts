@@ -83,7 +83,7 @@ export const ROSTER: Builder[] = [
   { id: "mariavioleta", first: "Maria Violeta", last: "Elises", directs: ["2026-12-05"] },
   // Dec 31 final list. Paid, commission not yet approved: Raynand (raynand3062, Dec 14), Bing (bingperezdetagle5659, Dec 19), Cynthia (cynthiagalvanavila6399, Dec 25).
   // Payment Verification leads count on the poster (owner, Dec 31): Randy Dec 28, Amy (amycablay6644) Dec 30, Marisyl (marisyl4530) Dec 30.
-  { id: "raynand", first: "Raynand", last: "Dionido", directs: ["2026-12-14"] },
+  { id: "raynand", first: "Raynand", last: "Dionido", directs: ["2026-12-14"], photo: "builders/raynand.png", face: { cx: 0.513, eye: 0.333, chin: 0.560 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "bing", first: "Bing", last: "Perez De Tagle", directs: ["2026-12-19"], photo: "builders/bing.png", face: { cx: 0.597, eye: 0.185, chin: 0.315 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "cynthia", first: "Cynthia", last: "Avila", directs: ["2026-12-25"], photo: "builders/cynthia.png", face: { cx: 0.467, eye: 0.254, chin: 0.439 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "amy", first: "Amy", last: "Cablay", directs: ["2026-12-30"] },
