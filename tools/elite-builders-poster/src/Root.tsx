@@ -1,7 +1,7 @@
 import { Composition, Still } from "remotion";
 import { LOOP, LeaderboardTall } from "./LeaderboardTall";
 import { Poster } from "./Poster";
-import { MonthPoster } from "./MonthPoster";
+import { MONTH_LIVE_FRAMES, MonthPoster } from "./MonthPoster";
 import { ALL_TIME_LEADERBOARDS, LEADERBOARD_POSTERS, MONTH_POSTERS, PANEL_POSTERS, POSTERS, TOP_POSTERS } from "./roster";
 import { PanelPoster } from "./PanelPoster";
 import { TopPoster } from "./TopPoster";
@@ -14,6 +14,9 @@ export const Root = () => (
     ))}
     {MONTH_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={MonthPoster} width={1080} height={1350} defaultProps={{ spec: m }} />
+    ))}
+    {MONTH_POSTERS.filter((m) => m.xmas).map((m) => (
+      <Composition key={`${m.id}-live`} id={`${m.id}-live`} component={MonthPoster} width={1080} height={1350} fps={30} durationInFrames={MONTH_LIVE_FRAMES} defaultProps={{ spec: m, live: true }} />
     ))}
     {TOP_POSTERS.map((m) => (
       <Still key={m.id} id={m.id} component={TopPoster} width={1080} height={1350} defaultProps={{ month: m.month, count: m.count }} />
