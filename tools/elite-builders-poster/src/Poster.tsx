@@ -32,6 +32,9 @@ const EYE_Y = 0.3;
 // Eye-to-chin = HERO_HEAD px, eye line at HERO_EYE px from the panel top, face centred, from the `face` marker.
 const HERO_HEAD = 80;
 const HERO_EYE = 265;
+// Final-set cards (owner, Dec 31): closer framing for everyone, so chest-up photos also reach the name (no body cut in half).
+const FINAL_HEAD = 116;
+const FINAL_EYE = 330;
 
 // Owner, Dec 3: every 5 directs show as one gold crown instead of 5 stars (6 = crown + 1 star).
 export const CROWN_EVERY = 5;
@@ -195,13 +198,16 @@ export const Tile = ({ b, date, w, h, stars, head = HEAD, eyeY = EYE_Y }: { b: B
 
 /** Line-up tile in the same look as the featured builder (owner, Nov 30): blue spotlight panel, no gold frame,
  *  date chip above the name, big name, stars. Faces use the same one-scale framing as Tile. */
-export const PanelTile = ({ b, date, w, h, stars, chipDate }: { b: Builder; date: string; w: number; h: number; stars?: number; chipDate?: string }) => {
+const FINAL_TILE_HEAD = 0.22;
+const FINAL_TILE_EYE = 0.44; // of the tile width
+export const PanelTile = ({ b, date, w, h, stars, chipDate, soft }: { b: Builder; date: string; w: number; h: number; stars?: number; chipDate?: string; /** Full body behind the name with a soft fade. */ soft?: boolean }) => {
   const s = w / 180;
-  const photoH = h * 0.72;
+  const textTop = h - 104 * s; // chip above the name
+  const photoH = soft ? textTop + 50 * s : h * 0.72;
   const face = b.face ?? { cx: 0.5, eye: 0.25, chin: 0.4 };
-  const imgW = (HEAD * 1.05 * w) / (face.chin - face.eye);
+  const imgW = ((soft ? FINAL_TILE_HEAD : HEAD * 1.05) * w) / (face.chin - face.eye);
   const imgLeft = w / 2 - face.cx * imgW;
-  const imgTop = 0.3 * photoH - face.eye * imgW;
+  const imgTop = (soft ? FINAL_TILE_EYE * w : 0.3 * photoH) - face.eye * imgW;
   return (
     <div style={{ width: w, height: h, position: "relative", borderRadius: 10 * s, overflow: "hidden", boxShadow: "0 10px 24px rgba(0,0,0,.6)", background: "#000" }}>
       <div
@@ -214,16 +220,16 @@ export const PanelTile = ({ b, date, w, h, stars, chipDate }: { b: Builder; date
         }}
       />
       <div style={{ position: "absolute", left: "50%", top: -w * 0.1, width: w * 1.1, height: w * 1.1, transform: "translateX(-50%)", borderRadius: "50%", background: "radial-gradient(circle, rgba(64,120,255,.45) 0%, rgba(41,98,255,.2) 35%, transparent 68%)" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: photoH, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: photoH, overflow: "hidden", ...(soft ? { maskImage: EASED(`${textTop - 18 * s}px`, `${photoH}px`) } : {}) }}>
         {b.photo ? (
           <div style={{ position: "absolute", inset: 0, filter: "drop-shadow(-2px 0 4px rgba(150,190,255,.3)) drop-shadow(3px 0 6px rgba(255,214,170,.15))" }}>
-            <Img src={staticFile(b.photo)} style={{ position: "absolute", width: imgW, left: imgLeft, top: imgTop }} />
+            <Img src={staticFile(b.photo)} style={{ position: "absolute", width: imgW, left: imgLeft, top: imgTop, ...(soft ? { maskImage: EASED(`100% - ${34 * s}px`, "100%") } : {}) }} />
           </div>
         ) : (
           <Initials b={b} size={52 * s} />
         )}
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.55, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 45%, #000 100%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.55, background: soft ? "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.18) 35%, rgba(0,0,0,.6) 65%, #000 100%)" : "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 45%, #000 100%)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 10 * s, textAlign: "center", color: "#fff" }}>
         <div
           style={{
@@ -240,7 +246,7 @@ export const PanelTile = ({ b, date, w, h, stars, chipDate }: { b: Builder; date
         >
           {shortDate(chipDate ?? b.since ?? b.directs[0])}
         </div>
-        <div style={{ fontFamily: DISPLAY, fontSize: 36 * s, lineHeight: 1, letterSpacing: 0.5, marginTop: 5 * s }}>{b.first.toUpperCase()}</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 36 * s * (soft ? Math.min(1, 9.5 / b.first.length) : 1), lineHeight: soft ? `${36 * s}px` : 1, whiteSpace: soft ? "nowrap" : undefined, textShadow: soft ? `0 ${2 * s}px ${10 * s}px rgba(0,0,0,.85)` : undefined, letterSpacing: 0.5, marginTop: 5 * s }}>{b.first.toUpperCase()}</div>
         <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 13 * s, letterSpacing: 2.5 * s, color: "#dfe6ff", margin: `${3 * s}px 0 ${6 * s}px` }}>
           {b.last.toUpperCase()}
         </div>
@@ -286,6 +292,7 @@ export const Poster = ({
   xmas,
   monthStars,
   fullMonth,
+  final,
 }: {
   date: string;
   builder: string;
@@ -297,6 +304,8 @@ export const Poster = ({
   monthStars?: boolean;
   /** Line-up shows every builder of the card's month, not only those joined by the card's date (owner, Dec 15 2026). */
   fullMonth?: boolean;
+  /** Matches the final month poster: closer framing, soft fade, ranking order (owner, Dec 31 2026). */
+  final?: boolean;
 }) => {
   const star = ROSTER.find((b) => b.id === builder);
   if (!star) throw new Error(`Unknown builder ${builder}`);
@@ -314,6 +323,10 @@ export const Poster = ({
     return ROSTER.indexOf(b) - ROSTER.indexOf(a);
   });
   const st = (b: Builder) => (monthStars ? b.directs.filter((d) => d.startsWith(month) && d <= asOf).length : starsOn(b, asOf));
+  if (final) {
+    const first = (b: Builder) => b.directs.find((d) => d.startsWith(month))!;
+    lineup.sort((a, b) => st(b) - st(a) || first(b).localeCompare(first(a)) || ROSTER.indexOf(a) - ROSTER.indexOf(b));
+  }
   const totalDirects = everyone.reduce((n, b) => n + st(b), 0);
   const heroStars = st(star);
 
@@ -359,7 +372,8 @@ export const Poster = ({
         </div>
         <div style={{ fontFamily: LABEL, fontWeight: 700, fontSize: 36, letterSpacing: 9, color: "#fff", marginTop: 6, display: "flex", alignItems: "center", gap: 14 }}>
           ELITE BUILDERS
-          {xmas && (
+          {final && <GoldText>OF THE MONTH</GoldText>}
+          {xmas && !final && (
             <span style={{ fontSize: 18, letterSpacing: 4, padding: "4px 12px", borderRadius: 4, background: XMAS_RED, border: "1.5px solid #f6c845", transform: "skewX(-10deg)", display: "inline-block" }}>
               CHRISTMAS EDITION
             </span>
@@ -443,11 +457,11 @@ export const Poster = ({
                 position: "absolute",
                 ...(star.face
                   ? (() => {
-                      const w = HERO_HEAD / (star.face.chin - star.face.eye);
-                      return { width: w, left: LEFT_W / 2 - star.face.cx * w + hero.x, top: HERO_EYE - star.face.eye * w };
+                      const w = (final ? FINAL_HEAD : HERO_HEAD) / (star.face.chin - star.face.eye);
+                      return { width: w, left: LEFT_W / 2 - star.face.cx * w + hero.x, top: (final ? FINAL_EYE : HERO_EYE) - star.face.eye * w };
                     })()
                   : { height: bodyH * 0.74 * hero.height, left: "50%", top: 40 + hero.y, transform: `translateX(calc(-50% + ${hero.x}px))` }),
-                ...(hero.fade ? { maskImage: "linear-gradient(180deg, #000 78%, transparent 100%)", WebkitMaskImage: "linear-gradient(180deg, #000 78%, transparent 100%)" } : {}),
+                ...(final ? { maskImage: EASED("100% - 110px", "100%") } : hero.fade ? { maskImage: "linear-gradient(180deg, #000 78%, transparent 100%)", WebkitMaskImage: "linear-gradient(180deg, #000 78%, transparent 100%)" } : {}),
               }}
             />
           </div>
@@ -455,7 +469,7 @@ export const Poster = ({
           <Initials b={star} size={140} />
         )}
         {/* lower fade so the name sits on near-black */}
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: bodyH * 0.42, background: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 45%, #000 100%)" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: bodyH * 0.42, background: final ? "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.12) 18%, rgba(0,0,0,.4) 38%, rgba(0,0,0,.78) 58%, #000 82%)" : "linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 45%, #000 100%)" }} />
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 34, textAlign: "center", color: "#fff" }}>
           <div
             style={{
@@ -494,16 +508,15 @@ export const Poster = ({
           style={{
             marginTop: 8,
             height: gridH,
-            display: "grid",
-            gridTemplateColumns: `repeat(${grid.cols}, ${grid.tw}px)`,
-            gridAutoRows: `${grid.th}px`,
+            // a short last row is centred on the final set, like the month poster
+            ...(final ? { display: "flex", flexWrap: "wrap" } : { display: "grid", gridTemplateColumns: `repeat(${grid.cols}, ${grid.tw}px)`, gridAutoRows: `${grid.th}px` }),
             gap: 12,
             justifyContent: "center",
             alignContent: "start",
           }}
         >
           {lineup.map((b) => (
-            <PanelTile key={b.id} b={b} date={date} w={grid.tw} h={grid.th} stars={st(b)} chipDate={monthStars ? b.directs.find((d) => d.startsWith(month)) : undefined} />
+            <PanelTile key={b.id} b={b} date={date} w={grid.tw} h={grid.th} stars={st(b)} chipDate={monthStars ? b.directs.find((d) => d.startsWith(month)) : undefined} soft={final} />
           ))}
           {Array.from({ length: openSlots }).map((_, i) => (
             <OpenSlot key={`open-${i}`} w={grid.tw} h={grid.th} />
@@ -567,7 +580,7 @@ export const Poster = ({
           color: "#fff",
         }}
       >
-        {xmas ? "MERRY CHRISTMAS · JDC ELITE SOCIETY" : "JDC ELITE SOCIETY"}
+        {xmas && !final ? "MERRY CHRISTMAS · JDC ELITE SOCIETY" : "JDC ELITE SOCIETY"}
       </div>
       <Grain opacity={0.06} />
     </AbsoluteFill>

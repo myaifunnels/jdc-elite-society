@@ -105,7 +105,7 @@ export const monthName = (iso: string) => MONTHS_LONG[Number(iso.slice(5, 7)) - 
 /** `chip` replaces the default "TODAY · NOV xx" label above the name (e.g. for a builder with no new direct that day). */
 /** `spotlight` adds a soft light backdrop behind the builder of the day (owner, Nov 25). */
 /** `xmas` = Christmas look (December cards); `monthStars` = stars count only the card month's directs. */
-export type PosterSpec = { id: string; date: string; builder: string; chip?: string; spotlight?: boolean; xmas?: boolean; monthStars?: boolean; fullMonth?: boolean };
+export type PosterSpec = { id: string; date: string; builder: string; chip?: string; spotlight?: boolean; xmas?: boolean; monthStars?: boolean; fullMonth?: boolean; final?: boolean };
 
 const since = (id: string, date: string) => {
   const b = ROSTER.find((x) => x.id === id)!;
@@ -149,6 +149,11 @@ export const POSTERS: PosterSpec[] = [
     ] as const
     // Owner (Dec 15): the chip shows the December lead date, not the builder's first-ever direct.
   ).map(([id, date]) => ({ ...since(id, date), chip: `ELITE SINCE · ${shortDate(date)}`, spotlight: true, xmas: true, monthStars: true, fullMonth: true })),
+  // Final December set (owner, Dec 31): one card per December builder with a photo, matching the final month poster.
+  ...ROSTER.filter((b) => b.photo && b.directs.some((d) => d.startsWith("2026-12"))).map((b) => {
+    const date = b.directs.find((d) => d.startsWith("2026-12"))!;
+    return { id: `2026-12-final-${b.id}`, date, builder: b.id, chip: `ELITE SINCE · ${shortDate(date)}`, spotlight: true, xmas: true, monthStars: true, fullMonth: true, final: true };
+  }),
 ];
 
 /**

@@ -1,6 +1,7 @@
 // Renders every poster in src/roster.ts POSTERS to out/<id>.png.
 // Usage: npm run render            (all posters)
 //        npm run render -- <id>    (one poster)
+//        npm run render -- "2026-12-final-*"    (all ids with that start; commas separate several)
 import { bundle } from "@remotion/bundler";
 import { getCompositions, renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
@@ -13,7 +14,7 @@ const browserExecutable = process.env.REMOTION_CHROME || null;
 const comps = await getCompositions(serveUrl, { browserExecutable });
 fs.mkdirSync("out", { recursive: true });
 for (const c of comps) {
-  if (only && c.id !== only) continue;
+  if (only && !only.split(",").some((o) => (o.endsWith("*") ? c.id.startsWith(o.slice(0, -1)) : c.id === o))) continue;
   if (c.durationInFrames > 1) continue; // videos: node render-video.mjs <id>
   const composition = await selectComposition({ serveUrl, id: c.id, browserExecutable });
   const output = `out/${c.id}.png`;
