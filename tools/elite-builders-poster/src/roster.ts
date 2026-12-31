@@ -82,12 +82,12 @@ export const ROSTER: Builder[] = [
   // Dec 31 final list. Paid, commission not yet approved: Raynand (raynand3062, Dec 14), Bing (bingperezdetagle5659, Dec 19), Cynthia (cynthiagalvanavila6399, Dec 25).
   // Payment Verification leads count on the poster (owner, Dec 31): Randy Dec 28, Amy (amycablay6644) Dec 30, Marisyl (marisyl4530) Dec 30.
   { id: "raynand", first: "Raynand", last: "Dionido", directs: ["2026-12-14"] },
-  { id: "bing", first: "Bing", last: "Perez De Tagle", directs: ["2026-12-19"] },
+  { id: "bing", first: "Bing", last: "Perez De Tagle", directs: ["2026-12-19"], photo: "builders/bing.png", face: { cx: 0.597, eye: 0.188, chin: 0.357 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "cynthia", first: "Cynthia", last: "Avila", directs: ["2026-12-25"], photo: "builders/cynthia.png", face: { cx: 0.451, eye: 0.264, chin: 0.482 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "amy", first: "Amy", last: "Cablay", directs: ["2026-12-30"] },
   // Elvira ← Marisyl Guro's own order (Dec 30, Payment Verification, no builder attached in GHL; confirmed by Daniel, Dec 31). Judylen Ballesteros = possible 2nd, no order yet.
   { id: "elvira", first: "Elvira", last: "Almodiel", directs: ["2026-12-30"] },
-  { id: "marisyl", first: "Marisyl", last: "Guro", directs: ["2026-12-30"] },
+  { id: "marisyl", first: "Marisyl", last: "Guro", directs: ["2026-12-30"], photo: "builders/marisyl.png", face: { cx: 0.501, eye: 0.214, chin: 0.443 }, hero: { height: 1, x: 0, y: 0, fade: true } },
   { id: "richard", first: "Richard", last: "Abalorio", directs: ["2026-11-30", "2026-11-30"], photo: "builders/richard.png", face: { cx: 0.512, eye: 0.196, chin: 0.392 }, hero: { height: 0.92, x: 0, y: 60, fade: true } },
 ];
 
