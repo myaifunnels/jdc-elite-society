@@ -1,13 +1,12 @@
+import { eliteLifeHref } from "@/lib/site";
 import { NavItem, SiteStat } from "@/lib/types";
 
 export const navItems: NavItem[] = [
-  { href: "/", label: "Home" },
   {
     href: "/programs",
     label: "Programs",
     children: [
       { href: "https://society.coachjdc.org", label: "JDC Elite Society" },
-      { href: "/programs/jdc-partnership", label: "JDC Partnership Program" },
       {
         href: "/programs#jdc-mastermind",
         label: "JDC Mastermind",
@@ -36,9 +35,11 @@ export const navItems: NavItem[] = [
       },
     ],
   },
+  { href: "/stories", label: "Stories" },
   { href: "/webinars", label: "Webinars" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: eliteLifeHref, label: "Elite Life" },
 ];
 
 export const heroStats: SiteStat[] = [
@@ -57,8 +58,8 @@ export const siteContent = {
   heroTags: ["OFWs", "Employees", "Entrepreneurs", "Aspiring Leaders"],
   primaryCta: { href: "https://society.coachjdc.org", label: "Start Your Transformation" },
   secondaryCta: { href: "/programs", label: "Explore JDC Programs" },
-  headerCta: "Start Your Transformation",
-  headerCtaHref: "https://society.coachjdc.org",
+  headerCta: "Check my life",
+  headerCtaHref: "/life-check",
   footerTagline: "Transform the person. Transform the life.",
   programsEyebrow: "Where we start",
   programsHeading: "Five programs. One standard: you do the work.",

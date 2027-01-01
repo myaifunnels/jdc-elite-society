@@ -1,61 +1,66 @@
 import type { Metadata } from "next";
 
-import { InquiryForm } from "@/components/forms/inquiry-form";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { AddressMap } from "@/components/maps/address-map";
-import { programs } from "@/data/programs";
-import { siteContent } from "@/data/site-content";
-import { getGoogleMapsConfig } from "@/lib/maps";
+import { CoachPage } from "@/components/coach/coach-sections";
+import { ContactForm } from "@/components/shared/contact-form";
+import { aspects, contactTopics } from "@/data/coach-site";
 
 export const metadata: Metadata = {
   title: "Talk to me",
-  description:
-    "Send Coach Jayson Dela Cruz a message about where you are. He'll review it and talk with you about the next honest step.",
+  description: "Send Coach JDC a message. Tell him where you are now and what you want to change.",
+  alternates: { canonical: "/contact" },
 };
 
 type ContactPageProps = {
-  searchParams: Promise<{ program?: string }>;
+  searchParams: Promise<{ program?: string; focus?: string; topic?: string }>;
 };
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const { program } = await searchParams;
-  const selectedProgram = programs.find((item) => item.title === program)?.title;
-  const mapsConfig = await getGoogleMapsConfig();
+  const { program, focus, topic } = await searchParams;
+  const aspect = aspects.find((item) => item.id === focus);
+  const defaultTopic =
+    topic === "coaching"
+      ? "Group or 1-on-1 coaching"
+      : aspect
+        ? "Coaching for myself"
+        : contactTopics.find((item) => item === program);
 
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
-      <main className="section-space">
-        <div className="container-shell">
-          <div className="mb-8 max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--brand-dark)]">
-              {siteContent.inquiry.eyebrow}
-            </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">{siteContent.inquiry.heading}</h1>
-            <p className="mt-4 text-lg text-[var(--muted)]">{siteContent.inquiry.body}</p>
-          </div>
-
-          <InquiryForm defaultProgram={selectedProgram} showIntro={false} />
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-            <div className="card-surface rounded-[2rem] p-8">
-              <p className="text-sm font-semibold">{siteContent.inquiry.nextHeading}</p>
-              <ul className="mt-5 grid gap-3 text-sm text-[var(--muted)]">
-                {siteContent.inquiry.nextSteps.map((item) => (
-                  <li key={item}>• {item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <AddressMap
-              address={selectedProgram ? `${selectedProgram}, Philippines` : "Makati City, Metro Manila"}
-              embedKey={mapsConfig.embedKey}
-            />
-          </div>
+    <CoachPage>
+      <div className="container-shell cj-contact">
+        <div className="cj-contact-copy">
+          <h1 className="cj-h1">Tell me where you are.</h1>
+          <p className="cj-lead">
+            You don&apos;t need to impress me. Write it like you would say it to a friend.
+          </p>
+          <h2>What happens next</h2>
+          <ol>
+            <li>My team and I read your message.</li>
+            <li>We reply by email or mobile with an honest next step.</li>
+            <li>If a program fits you, we help you start. If it doesn&apos;t, we tell you.</li>
+          </ol>
+          <h2>Prefer to call or email?</h2>
+          <p>
+            <a href="tel:+639569448114">+63 956 944 8114</a>
+            <br />
+            <a href="mailto:team@mail.coachjdc.org">team@mail.coachjdc.org</a>
+          </p>
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+        <ContactForm
+          site="coach"
+          prefix="cj"
+          topics={contactTopics}
+          defaultTopic={defaultTopic}
+          defaultMessage={aspect ? `I took the Five Aspects Check. I want to start with my ${aspect.name.toLowerCase()} life. ` : ""}
+          copy={{
+            topicLabel: "What do you want to talk about?",
+            messageLabel: "Where are you now, and what do you want to change?",
+            messageHint: "Two or three sentences is enough.",
+            submit: "Send my message",
+            doneTitle: "I got your message.",
+            doneBody: "Thank you for being honest. My team and I will read it and reply by email or mobile.",
+          }}
+        />
+      </div>
+    </CoachPage>
   );
 }

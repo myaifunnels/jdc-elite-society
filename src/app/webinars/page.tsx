@@ -17,7 +17,7 @@ import { getFeaturedWebinar, listWebinars } from "@/lib/webinars-store";
 import { findRegistrantByUserAndWebinar, getFreeSeatsLeft, listRegistrants } from "@/lib/webinar-registrants-store";
 
 export const metadata: Metadata = {
-  title: "Webinars | Coach JDC",
+  title: "Webinars",
   description:
     "Join Coach JDC's live webinars on network marketing, business systems, leadership, and building income with discipline.",
   alternates: { canonical: "/webinars" },

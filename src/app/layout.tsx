@@ -8,6 +8,7 @@ import "./globals.css";
 import "./jdc-site.css";
 import "./jdc-showcase.css";
 import "./jdc-onboarding.css";
+import "./coach-site.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

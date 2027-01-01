@@ -24,6 +24,28 @@ export const leadSchema = z.object({
   lng: z.number().optional(),
 });
 
+const optionalText = (max: number) => z.string().trim().max(max, `Keep this under ${max} characters.`).optional().default("");
+
+/** Short contact form used by coachjdc.org and by the Elite Life International site. */
+export const contactSchema = z.object({
+  site: z.enum(["coach", "elite-life"]),
+  name: z.string().trim().min(2, "Enter your name.").max(120, "That name is too long."),
+  email: z.email("Enter an email like name@example.com.").max(200, "That email is too long."),
+  phone: z
+    .string()
+    .trim()
+    .max(40, "That number is too long.")
+    .refine((value) => value.replace(/\D/g, "").length >= 7, "Enter your mobile number with the country code."),
+  topic: z.string().trim().min(2, "Choose one.").max(80),
+  company: optionalText(160),
+  website: optionalText(300),
+  message: z.string().trim().min(10, "Write at least one full sentence.").max(2000, "Keep this under 2,000 characters."),
+  /** Honeypot: people never see this field, bots fill it in. */
+  fax: z.string().optional().default(""),
+});
+
+export type ContactInput = z.input<typeof contactSchema>;
+
 export type LeadInput = z.infer<typeof leadSchema>;
 
 export const registerSchema = z

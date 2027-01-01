@@ -1528,18 +1528,22 @@ export async function createLead(
 ) {
   await unhideContactEmail(payload.email);
   const existing = await findContactByEmailOrPhone(payload.email, payload.phone);
+  // Short forms leave some fields blank: never let a blank wipe what we already know about a contact.
+  const known = Object.fromEntries(
+    Object.entries(payload).filter(([, value]) => value !== "" && value !== undefined),
+  ) as Partial<typeof payload>;
   const lead: ContactRecord = existing
     ? {
         ...existing,
-        ...payload,
+        ...known,
         id: existing.id,
         kind: existing.kind,
         createdAt: existing.createdAt,
         status: existing.status,
         source: existing.source,
         tags: uniqueTags([...(existing.tags ?? []), ...(payload.tags ?? [])]),
-        lat: payload.lat,
-        lng: payload.lng,
+        lat: payload.lat ?? (payload.address ? undefined : existing.lat),
+        lng: payload.lng ?? (payload.address ? undefined : existing.lng),
       }
     : {
         id: `contact-${Date.now()}`,
