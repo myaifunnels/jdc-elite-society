@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import type { Ranked } from "@/data/elite-builders";
 
@@ -20,54 +21,56 @@ export function Marks({ count }: { count: number }) {
   );
 }
 
-const places = ["First place", "Second place", "Third place"];
-
-export function BuilderCard({ builder, place }: { builder: Ranked; place?: number }) {
+/** Builders grouped by how many people joined, as readable text beside the poster. */
+export function BuilderNames({ builders }: { builders: Ranked[] }) {
+  const counts = [...new Set(builders.map((builder) => builder.count))];
   return (
-    <li className="el-builder" data-place={place}>
-      <div>
-        {builder.photo === false ? (
-          <span className="el-builder-initials" aria-hidden="true">
-            {builder.first[0]}
-            {builder.last[0]}
-          </span>
-        ) : (
-          <Image
-            src={`/elite-life/builders/${builder.id}.webp`}
-            alt=""
-            width={480}
-            height={560}
-            sizes={place ? "(min-width: 760px) 360px, 45vw" : "(min-width: 1000px) 200px, (min-width: 600px) 24vw, 46vw"}
-          />
-        )}
-        <p>
-          {place ? <span className="sr-only">{places[place - 1]}: </span> : null}
-          <strong>{builder.first}</strong> <span>{builder.last}</span>
-          <Marks count={builder.count} />
-        </p>
-      </div>
-    </li>
+    <dl className="el-names">
+      {counts.map((count) => (
+        <div key={count}>
+          <dt>
+            <Marks count={count} />
+          </dt>
+          <dd>
+            {builders
+              .filter((builder) => builder.count === count)
+              .map((builder) => `${builder.first} ${builder.last}`)
+              .join(", ")}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
-/** First place stands in the centre in gold, second on the left in silver, third on the right in bronze. */
-export function Podium({ builders }: { builders: Ranked[] }) {
+/** Each builder's own poster, as posted in the group. Opens full size. `openHref` adds the one empty slot. */
+export function PosterGrid({ builders, month, name, openHref }: { builders: Ranked[]; month: string; name: string; openHref?: string }) {
   return (
-    <ol className="el-podium" data-loop>
-      {builders.slice(0, 3).map((builder, index) => (
-        <BuilderCard key={builder.id} builder={builder} place={index + 1} />
-      ))}
-    </ol>
-  );
-}
-
-export function BuilderGrid({ builders, columns, children }: { builders: Ranked[]; columns: number; children?: React.ReactNode }) {
-  return (
-    <ul className="el-builders" style={{ ["--cols" as string]: columns }}>
-      {builders.map((builder) => (
-        <BuilderCard key={builder.id} builder={builder} />
-      ))}
-      {children}
+    <ul className="el-poster-grid">
+      {builders.map((builder) => {
+        const src = `/media/elite-builders/${month}/${builder.id}.webp`;
+        return (
+          <li key={builder.id}>
+            <a href={src} target="_blank" rel="noreferrer">
+              <Image
+                src={src}
+                alt={`${name} poster of ${builder.first} ${builder.last} (opens full size)`}
+                width={1080}
+                height={1350}
+                sizes="(min-width: 1000px) 220px, (min-width: 600px) 30vw, 46vw"
+              />
+            </a>
+          </li>
+        );
+      })}
+      {openHref ? (
+        <li>
+          <Link href={openHref} className="el-open-slot">
+            <strong>Your name could be here</strong>
+            <span>See how to start</span>
+          </Link>
+        </li>
+      ) : null}
     </ul>
   );
 }

@@ -1,3 +1,4 @@
+import { FrameShine, MONTH_LIVE_FRAMES, useLive } from "./live";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { monthName, rankingFor } from "./roster";
 import { BRAND, CROWN_EVERY, Crown, DISPLAY, GoldText, Grain, INK, LABEL, OpenSlot, Stars, fontFaces } from "./Poster";
@@ -140,7 +141,7 @@ const Corners = ({ rank, w, h, frame }: { rank: Rank; w: number; h: number; fram
 };
 
 /** Falling gold / silver / bronze confetti behind the podium (moves in the video). */
-const Confetti = ({ W, top, bottom, frame }: { W: number; top: number; bottom: number; frame: number }) => {
+export const Confetti = ({ W, top, bottom, frame, cycle = LOOP * 2 }: { W: number; top: number; bottom: number; frame: number; /** Frames until the video repeats. */ cycle?: number }) => {
   const rnd = (i: number, k: number) => {
     const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
     return x - Math.floor(x);
@@ -152,9 +153,9 @@ const Confetti = ({ W, top, bottom, frame }: { W: number; top: number; bottom: n
         const rank = ((i % 3) + 1) as Rank;
         const x = rnd(i, 1) * W;
         const speed = 1 + (i % 2); // whole numbers so the 8s video loops without a jump
-        const y = top + ((rnd(i, 3) * span + (frame * speed * span) / (LOOP * 2)) % span);
+        const y = top + ((rnd(i, 3) * span + (frame * speed * span) / cycle) % span);
         const sz = 7 + rnd(i, 4) * 10;
-        const spin = rnd(i, 5) * 360 + frame * (rnd(i, 6) * 6 - 3);
+        const spin = rnd(i, 5) * 360 + frame * (cycle === 360 ? Math.round(rnd(i, 6) * 6 - 3) : rnd(i, 6) * 6 - 3); // whole degrees close the 12 s loop
         const diamond = i % 4 === 0;
         return (
           <div
@@ -179,7 +180,7 @@ const Confetti = ({ W, top, bottom, frame }: { W: number; top: number; bottom: n
 };
 
 /** Light rays fanning out behind #1. */
-const Rays = ({ cx, cy, frame }: { cx: number; cy: number; frame: number }) => (
+export const Rays = ({ cx, cy, frame, step = 12 }: { cx: number; cy: number; frame: number; /** Degrees per LOOP; 10 closes the 12 s loop. */ step?: number }) => (
   <div
     style={{
       position: "absolute",
@@ -187,7 +188,7 @@ const Rays = ({ cx, cy, frame }: { cx: number; cy: number; frame: number }) => (
       top: cy - 900,
       width: 1800,
       height: 1800,
-      transform: `rotate(${(frame / LOOP) * 12}deg)`,
+      transform: `rotate(${(frame / LOOP) * step}deg)`,
       background: `repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,226,140,.10) 0deg 5deg, transparent 5deg 15deg)`,
       WebkitMaskImage: "radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 22%, transparent 48%)",
       maskImage: "radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.6) 22%, transparent 48%)",
@@ -268,13 +269,17 @@ export const LeaderboardTall = ({
   months,
   title,
   footer,
+  epic = false,
 }: {
   month: string;
   still?: boolean;
   months?: string[];
   title?: string;
   footer?: string;
+  /** 12 s version cut to the epic theme, like the December and Year posters: cards are dealt again and #1 lands on the big hit. */
+  epic?: boolean;
 }) => {
+  const { enter, shine, count } = useLive(epic);
   const f = useCurrentFrame();
   const frame = still ? Math.round(LOOP * 0.33) : f;
   const { width: W, height: H } = useVideoConfig();
@@ -340,25 +345,25 @@ export const LeaderboardTall = ({
           <GoldText>{mon}</GoldText> LEADERBOARD
         </div>
         <div style={{ fontFamily: LABEL, fontWeight: 600, fontSize: 22, letterSpacing: 4, color: "#9db4ff", marginTop: 12, display: "flex", alignItems: "center", gap: 10 }}>
-          <Stars n={1} size={20} />= 1 DIRECT ·<Crown size={25} k={7} />= {CROWN_EVERY} DIRECTS · {all.length} BUILDERS · {totalDirects} DIRECTS
+          <Stars n={1} size={20} />= 1 DIRECT ·<Crown size={25} k={7} />= {CROWN_EVERY} DIRECTS · {count(all.length)} BUILDERS · {count(totalDirects)} DIRECTS
         </div>
       </div>
 
-      <Rays cx={x1 + w1 / 2} cy={podBottom - h1 + 40} frame={frame} />
-      <Confetti W={W} top={230} bottom={podBottom + 20} frame={frame} />
+      <Rays cx={x1 + w1 / 2} cy={podBottom - h1 + 40} frame={frame} step={epic ? 10 : 12} />
+      <Confetti W={W} top={230} bottom={podBottom + 20} frame={frame} cycle={epic ? MONTH_LIVE_FRAMES : undefined} />
       {/* podium */}
       {top3[1] && (
-        <div style={{ position: "absolute", left: P, top: podBottom - h2 }}>
+        <div style={{ position: "absolute", left: P, top: podBottom - h2, ...enter(15, 90) }}>
           <MedalCard e={top3[1]} rank={2} w={w2} h={h2} frame={frame} />
         </div>
       )}
       {top3[2] && (
-        <div style={{ position: "absolute", left: x1 + w1 + gap, top: podBottom - h3 }}>
+        <div style={{ position: "absolute", left: x1 + w1 + gap, top: podBottom - h3, ...enter(26, 90) }}>
           <MedalCard e={top3[2]} rank={3} w={w2} h={h3} frame={frame} />
         </div>
       )}
       {top3[0] && (
-        <div style={{ position: "absolute", left: x1, top: podBottom - h1 }}>
+        <div style={{ position: "absolute", left: x1, top: podBottom - h1, ...enter(4, 0, 1.22) }}>
           <MedalCard e={top3[0]} rank={1} w={w1} h={h1} frame={frame} />
         </div>
       )}
@@ -376,8 +381,9 @@ export const LeaderboardTall = ({
         </Label>
       )}
       {next3.map((e, i) => (
-        <div key={e.b.id} style={{ position: "absolute", left: P + i * (cardW + cardGap), top: risingTop }}>
+        <div key={e.b.id} style={{ position: "absolute", left: P + i * (cardW + cardGap), top: risingTop, ...enter(40 + i * 8) }}>
           <RisingCard e={e} w={cardW} h={cardH} />
+          {epic && <FrameShine p={shine(170 + i * 7)} r={12} />}
         </div>
       ))}
 
@@ -386,7 +392,8 @@ export const LeaderboardTall = ({
         {title ? <>ALSO ELITE · <GoldText>{mon}</GoldText></> : <>ALSO ELITE IN <GoldText>{mon}</GoldText></>}
       </Label>
       {Array.from({ length: others.length + 1 }).map((_, i) => (
-        <div key={i} style={{ position: "absolute", left: P + (i % cols) * (chipW + chipGap), top: listTop + Math.floor(i / cols) * rowStep }}>
+        <div key={i} style={{ position: "absolute", left: P + (i % cols) * (chipW + chipGap), top: listTop + Math.floor(i / cols) * rowStep, ...enter(64 + i * 5.625) }}>
+          {epic && i < others.length && <div style={{ position: "absolute", inset: 0, zIndex: 1 }}><FrameShine p={shine(196 + i * 6)} r={10} /></div>}
           {i < others.length ? <RisingCard e={others[i]} w={chipW} h={chipH} /> : <OpenSlot w={chipW} h={chipH} />}
         </div>
       ))}

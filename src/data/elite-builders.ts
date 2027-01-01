@@ -1,9 +1,9 @@
 /**
  * Elite Builders shown on the Elite Life site. Same list as the approved "Elite Builders of the Year 2026" poster
  * (tools/elite-builders-poster): `joined` = the signup date of each person who joined through them, and sign-ups still
- * in payment verification count (owner, Dec 31). Photos: public/elite-life/builders/<id>.webp, all at one head scale.
+ * in payment verification count (owner, Dec 31). Posters and videos: public/media/elite-builders/ (files under /elite-life/ get redirected), made in tools/elite-builders-poster.
  */
-export type EliteBuilder = { id: string; first: string; last: string; joined: string[]; photo?: false };
+export type EliteBuilder = { id: string; first: string; last: string; joined: string[] };
 
 export const buildersUpdated = "December 31, 2026";
 
@@ -32,7 +32,7 @@ const builders: EliteBuilder[] = [
   { id: "raynand", first: "Raynand", last: "Dionido", joined: ["2026-12-14"] },
   { id: "bing", first: "Bing", last: "Perez De Tagle", joined: ["2026-12-19"] },
   { id: "cynthia", first: "Cynthia", last: "Avila", joined: ["2026-12-25"] },
-  { id: "amy", first: "Amy", last: "Cablay", joined: ["2026-12-30"], photo: false },
+  { id: "amy", first: "Amy", last: "Cablay", joined: ["2026-12-30"] },
   { id: "elvira", first: "Elvira", last: "Almodiel", joined: ["2026-12-30"] },
   { id: "marisyl", first: "Marisyl", last: "Guro", joined: ["2026-12-30"] },
   { id: "richard", first: "Richard", last: "Abalorio", joined: ["2026-11-30", "2026-11-30"] },

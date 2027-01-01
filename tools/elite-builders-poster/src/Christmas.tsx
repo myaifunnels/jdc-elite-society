@@ -12,7 +12,7 @@ const rand = (seed: number) => {
 };
 
 /** Soft falling snow. `n` flakes spread over a w x h box. */
-export const Snow = ({ w, h, n, seed = 1, opacity = 1 }: { w: number; h: number; n: number; seed?: number; opacity?: number }) => (
+export const Snow = ({ w, h, n, seed = 1, opacity = 1, frame = 0, loop = 0 }: { w: number; h: number; n: number; seed?: number; opacity?: number; /** Video only: falls and sways. */ frame?: number; /** Video only: frames after which the snowfall repeats exactly. */ loop?: number }) => (
   <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0, opacity, pointerEvents: "none" }}>
     <defs>
       <radialGradient id={`flake${seed}`}>
@@ -23,11 +23,14 @@ export const Snow = ({ w, h, n, seed = 1, opacity = 1 }: { w: number; h: number;
     </defs>
     {Array.from({ length: n }).map((_, i) => {
       const r = 1.2 + rand(seed * 1000 + i * 3) ** 3 * 5.5;
+      // looping: every flake falls a whole number of screens and sways a whole number of times per loop
+      const fall = loop ? (Math.max(1, Math.round(((0.5 + r * 0.42) * loop) / (h + 20))) * (h + 20)) / loop : 0.5 + r * 0.42;
+      const sway = loop ? (Math.PI * 2 * Math.max(1, Math.round(loop / (Math.PI * 56)))) / loop : 1 / 28;
       return (
         <circle
           key={i}
-          cx={rand(seed * 1000 + i * 3 + 1) * w}
-          cy={rand(seed * 1000 + i * 3 + 2) * h}
+          cx={rand(seed * 1000 + i * 3 + 1) * w + (frame ? Math.sin(frame * sway + i) * (3 + r * 1.6) : 0)}
+          cy={frame ? ((rand(seed * 1000 + i * 3 + 2) * h + frame * fall + 10) % (h + 20)) - 10 : rand(seed * 1000 + i * 3 + 2) * h}
           r={r}
           fill={`url(#flake${seed})`}
           opacity={0.35 + rand(seed * 77 + i) * 0.6}
@@ -64,7 +67,7 @@ export const Bokeh = ({ w, h, n = 22, seed = 7 }: { w: number; h: number; n?: nu
 );
 
 /** A string of lights sagging across the top of the poster. */
-export const LightString = ({ w, y = 6, swags = 4, sag = 34 }: { w: number; y?: number; swags?: number; sag?: number }) => {
+export const LightString = ({ w, y = 6, swags = 4, sag = 34, frame, colors = BULBS }: { /** Bulb colours, default multicolour. */ colors?: string[]; w: number; y?: number; swags?: number; sag?: number; /** Video only: bulbs twinkle. */ frame?: number }) => {
   const seg = w / swags;
   const d = Array.from({ length: swags })
     .map((_, i) => `${i === 0 ? `M0 ${y}` : ""} Q${seg * i + seg / 2} ${y + sag * 2} ${seg * (i + 1)} ${y}`)
@@ -79,17 +82,20 @@ export const LightString = ({ w, y = 6, swags = 4, sag = 34 }: { w: number; y?: 
       const y0 = y, y1 = y + sag * 2, y2 = y;
       const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * x1 + t ** 2 * x2;
       const yy = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * y1 + t ** 2 * y2;
-      bulbs.push({ x, y: yy, c: BULBS[(i * per + k) % BULBS.length] });
+      bulbs.push({ x, y: yy, c: colors[(i * per + k) % colors.length] });
     }
   }
+  // steady on stills; on video each bulb breathes between lo and hi, neighbours out of step
+  const glow = (i: number, still: number, lo: number, hi: number) =>
+    frame === undefined ? still : lo + (hi - lo) * (0.5 + 0.5 * Math.sin((frame / 45 + (i % 4) / 4) * Math.PI * 2));
   return (
     <svg width={w} height={y + sag + 40} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
       <path d={d} stroke="#0b1a12" strokeWidth={2.2} fill="none" opacity={0.9} />
       {bulbs.map((b, i) => (
         <g key={i} transform={`translate(${b.x} ${b.y})`}>
-          <circle cx={0} cy={11} r={17} fill={b.c} opacity={0.22} style={{ filter: "blur(5px)" }} />
+          <circle cx={0} cy={11} r={17} fill={b.c} opacity={glow(i, 0.22, 0.08, 0.5)} style={{ filter: "blur(5px)" }} />
           <rect x={-3} y={0} width={6} height={5} rx={1} fill="#2a3a30" />
-          <ellipse cx={0} cy={11} rx={5} ry={7.5} fill={b.c} />
+          <ellipse cx={0} cy={11} rx={5} ry={7.5} fill={b.c} opacity={glow(i, 1, 0.45, 1)} />
           <ellipse cx={-1.6} cy={8.5} rx={1.5} ry={2.6} fill="#fff" opacity={0.7} />
         </g>
       ))}
@@ -121,10 +127,10 @@ export const Bauble = ({ x, len, r, color, k }: { x: number; len: number; r: num
 );
 
 /** Gold snowflake icon. */
-export const Snowflake = ({ size, color = "#f6c845" }: { size: number; color?: string }) => (
+export const Snowflake = ({ size, color = "#f6c845", spin = 0 }: { size: number; color?: string; /** Degrees, for video. */ spin?: number }) => (
   <svg width={size} height={size} viewBox="-12 -12 24 24" style={{ filter: "drop-shadow(0 0 6px rgba(246,200,69,.6))" }}>
     {[0, 60, 120].map((a) => (
-      <g key={a} transform={`rotate(${a})`} stroke={color} strokeWidth={1.6} strokeLinecap="round" fill="none">
+      <g key={a} transform={`rotate(${a + spin})`} stroke={color} strokeWidth={1.6} strokeLinecap="round" fill="none">
         <line x1={0} y1={-11} x2={0} y2={11} />
         <path d="M-3 -8 L0 -5.5 L3 -8 M-3 8 L0 5.5 L3 8" />
       </g>

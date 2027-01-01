@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { BuilderGrid, Marks, Podium } from "@/components/elite-life/builders";
+import { BuilderNames, Marks, PosterGrid } from "@/components/elite-life/builders";
 import { Closing, Intro } from "@/components/elite-life/parts";
+import { PosterVideo } from "@/components/elite-life/poster-video";
 import { SectionNav } from "@/components/shared/section-nav";
 import { buildersUpdated, rankBuilders, totalJoined } from "@/data/elite-builders";
 import { pageSections } from "@/data/elite-life";
@@ -16,13 +17,12 @@ export const metadata: Metadata = {
 };
 
 const allTime = rankBuilders();
-const level = (stars: number) => allTime.slice(3).filter((builder) => builder.count === stars);
 
-/** `leaders` = how many cards sit beside the month's name. The rest line up below. */
+/** `posters` = folder with each builder's own poster, when that month has them. */
 const months = [
-  { id: "december", name: "December", list: rankBuilders("2026-12"), leaders: 2, columns: 6, note: "The year closed with new names on the board." },
-  { id: "november", name: "November", list: rankBuilders("2026-11"), leaders: 3, columns: 7, note: "The biggest month of the year." },
-  { id: "october", name: "October", list: rankBuilders("2026-10"), leaders: 4, columns: 4, note: "The first four. They started before anyone else did." },
+  { id: "december", name: "December", list: rankBuilders("2026-12"), size: [1080, 1350], posters: true, note: "The year closed with new names on the board." },
+  { id: "november", name: "November", list: rankBuilders("2026-11"), size: [1280, 1920], posters: true, note: "The biggest month of the year." },
+  { id: "october", name: "October", list: rankBuilders("2026-10"), size: [1080, 1350], posters: false, note: "The first four. They started before anyone else did." },
 ];
 
 export default async function BuildersPage() {
@@ -46,46 +46,48 @@ export default async function BuildersPage() {
       <SectionNav items={pageSections("/builders")} shell="el-shell" />
 
       <section id="all-time" className="el-section el-stage">
-        <div className="el-shell">
-          <h2 className="el-h2">All-time Elite Builders</h2>
-          <p className="el-lead">
-            {allTime.length} builders welcomed {totalJoined(allTime)} people from October to December 2026.
-          </p>
-          <Podium builders={allTime} />
-
-          <h3 className="el-level">Three stars</h3>
-          <BuilderGrid builders={level(3)} columns={3} />
-          <h3 className="el-level">Two stars</h3>
-          <BuilderGrid builders={level(2)} columns={5} />
-          <h3 className="el-level">Rising Elites</h3>
-          <BuilderGrid builders={level(1)} columns={6}>
-            <li className="el-builder is-open">
-              <Link href={`${base}/partners`}>
-                <strong>Your name could be here</strong>
-                <span>See how to start</span>
-              </Link>
-            </li>
-          </BuilderGrid>
+        <div className="el-shell el-feature">
+          <PosterVideo
+            src="/media/elite-builders/year-2026.mp4"
+            poster="/media/elite-builders/year-2026.webp"
+            width={1280}
+            height={1920}
+            label="Elite Builders of the Year 2026"
+          />
+          <div>
+            <h2 className="el-h2">All-time Elite Builders</h2>
+            <p className="el-lead">
+              {allTime.length} builders welcomed {totalJoined(allTime)} people from October to December 2026.
+            </p>
+            <BuilderNames builders={allTime} />
+          </div>
         </div>
       </section>
 
       {months.map((month, index) => (
         <section key={month.id} id={month.id} className={`el-section${index % 2 ? "" : " el-tint"}`}>
-          <div className="el-shell">
-            <div className="el-month" data-leaders={month.leaders}>
-              <div>
-                <h2 className="el-h2">{month.name} 2026</h2>
-                <p className="el-lead">{month.note}</p>
-                <p className="el-month-total">
-                  {month.list.length} builders, {totalJoined(month.list)} people joined
-                </p>
-              </div>
-              <BuilderGrid builders={month.list.slice(0, month.leaders)} columns={month.leaders} />
+          <div className={`el-shell el-feature${index % 2 ? "" : " is-flipped"}`}>
+            <PosterVideo
+              src={`/media/elite-builders/${month.id}-2026.mp4`}
+              poster={`/media/elite-builders/${month.id}-2026.webp`}
+              width={month.size[0]}
+              height={month.size[1]}
+              label={`${month.name} 2026 Elite Builders`}
+            />
+            <div>
+              <h2 className="el-h2">{month.name} 2026</h2>
+              <p className="el-lead">{month.note}</p>
+              <p className="el-month-total">
+                {month.list.length} builders, {totalJoined(month.list)} people joined
+              </p>
+              <BuilderNames builders={month.list} />
             </div>
-            {month.list.length > month.leaders ? (
-              <BuilderGrid builders={month.list.slice(month.leaders)} columns={month.columns} />
-            ) : null}
           </div>
+          {month.posters ? (
+            <div className="el-shell">
+              <PosterGrid builders={month.list} month={month.id} name={`${month.name} 2026`} openHref={index === 0 ? `${base}/partners` : undefined} />
+            </div>
+          ) : null}
         </section>
       ))}
 

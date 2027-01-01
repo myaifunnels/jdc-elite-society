@@ -3,12 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Closing, Orbit, Reach } from "@/components/elite-life/parts";
-import { Podium } from "@/components/elite-life/builders";
-import { rankBuilders } from "@/data/elite-builders";
+import { PosterVideo } from "@/components/elite-life/poster-video";
+import { rankBuilders, totalJoined } from "@/data/elite-builders";
 import { inclusions, industries, memberSignInUrl, pillars } from "@/data/elite-life";
 import { getEliteLifeBase } from "@/lib/elite-life-base";
 
 export const metadata: Metadata = { title: { absolute: "Elite Life International | Home of JDC Elite Society" } };
+
+const builders = rankBuilders();
 
 export default async function EliteLifeHome() {
   const base = await getEliteLifeBase();
@@ -77,13 +79,20 @@ export default async function EliteLifeHome() {
       </section>
 
       <section className="el-section el-stage">
-        <div className="el-shell">
-          <div className="el-center">
+        <div className="el-shell el-feature">
+          <PosterVideo
+            src="/media/elite-builders/year-2026.mp4"
+            poster="/media/elite-builders/year-2026.webp"
+            width={1280}
+            height={1920}
+            label="Elite Builders of the Year 2026"
+          />
+          <div>
             <h2 className="el-h2">Meet our Elite Builders</h2>
-            <p className="el-lead">Our top three of 2026. They invited people they care about, and those people said yes.</p>
-          </div>
-          <Podium builders={rankBuilders()} />
-          <div className="el-center">
+            <p className="el-lead">
+              {builders.length} members invited people they care about, and {totalJoined(builders)} said yes. These are our
+              Elite Builders of the Year 2026.
+            </p>
             <Link href={`${base}/builders`} className="el-btn el-btn-line">
               See all the Elite Builders
             </Link>
