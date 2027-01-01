@@ -1,0 +1,65 @@
+/* Public header: main menu, Programs panel, and phone menu (Jan 2027). */
+
+.site-nav-desktop :is(a, button) { border-radius: 999px; }
+.site-nav-desktop > a,
+.site-nav-trigger { position: relative; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; padding: 0.5rem 0.9rem; color: #dbe3fa; font-size: 0.98rem; font-weight: 550; cursor: pointer; transition: color 160ms ease, background-color 160ms ease; }
+.site-header-overlay .site-nav-desktop > a { color: #dbe3fa; }
+.site-nav-trigger svg { transition: transform 180ms var(--ease-out); }
+.site-nav-trigger[aria-expanded="true"] { background: rgba(143, 176, 255, 0.16); color: #fff; }
+.site-nav-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.site-nav-desktop > a[aria-current],
+.site-nav-trigger[aria-current] { color: #fff !important; font-weight: 700; }
+.site-nav-desktop > a[aria-current]::after,
+.site-nav-trigger[aria-current]::after { content: ""; position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.3rem; height: 2px; border-radius: 1px; background: #6f97ff; }
+.site-header-signin { display: none; align-items: center; min-height: 2.75rem; padding-inline: 0.9rem; border-radius: 999px; color: #dbe3fa; font-size: 0.98rem; font-weight: 550; }
+@media (min-width: 1100px) { .site-header-signin { display: inline-flex; } }
+@media (hover: hover) and (pointer: fine) {
+  .site-nav-desktop > a:hover,
+  .site-nav-trigger:hover,
+  .site-header-signin:hover { background: rgba(143, 176, 255, 0.14); color: #fff; }
+}
+
+/* Programs panel: the three steps side by side, so people can compare before they click */
+.pm-panel { position: absolute; z-index: 40; top: 100%; right: max(var(--page-pad), var(--safe-right)); width: min(66rem, calc(100% - 2 * var(--page-pad))); padding: 1.25rem; border: 1px solid rgba(143, 176, 255, 0.28); border-radius: 20px; background: #071029; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); color: #c9d5f3; font-family: var(--font-inter), sans-serif; transform-origin: 30% 0; animation: pm-in 200ms var(--ease-out); }
+/* Bridges the gap above the panel so the pointer never falls between the button and the panel. */
+.pm-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1rem; }
+@keyframes pm-in { from { opacity: 0; transform: translateY(-6px) scale(0.985); } }
+.pm-panel ul { margin: 0; padding: 0; list-style: none; }
+.pm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.pm-grid > li { display: flex; flex-direction: column; }
+.pm-card { display: grid; gap: 0.2rem; padding: 0.75rem; border-radius: 14px !important; text-decoration: none; transition: background-color 160ms ease; }
+.pm-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: #0d1c4a; }
+.pm-thumb img { object-fit: cover; }
+.pm-stage { margin-top: 0.7rem; color: #9dbaff; font-size: 0.9rem; font-weight: 600; }
+.pm-card strong { color: #fff; font-size: 1.1rem; font-weight: 700; }
+.pm-card > span:last-child { color: #c9d5f3; font-size: 0.95rem; line-height: 1.5; }
+.pm-tracks { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.15rem 0.75rem 0.6rem !important; }
+.pm-tracks a { display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: 0.7rem; border: 1px solid rgba(143, 176, 255, 0.4); color: #fff; font-size: 0.9rem; font-weight: 600; }
+.pm-tracks a[aria-current] { border-color: #2459f5; background: #2459f5; }
+.pm-foot { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-top: 0.75rem; padding: 0.75rem 0.75rem 0; border-top: 1px solid rgba(143, 176, 255, 0.2); }
+.pm-foot a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; color: #dbe3fa; font-size: 0.98rem; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3em; }
+.pm-foot a:first-child { margin-right: auto; color: #fff; text-decoration-color: #6f97ff; }
+.pm-foot svg { transition: transform 180ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .pm-card:hover { background: rgba(143, 176, 255, 0.12); }
+  .pm-tracks a:hover { border-color: #fff; }
+  .pm-foot a:hover { color: #fff; text-decoration-color: currentColor; }
+  .pm-foot a:hover svg { transform: translateX(3px); }
+}
+
+/* Phone menu */
+.site-nav-drawer { animation: pm-in 220ms var(--ease-out); font-family: var(--font-inter), sans-serif; }
+.pm-drawer ul { margin: 0; padding: 0; list-style: none; }
+.site-nav-drawer .pm-drawer a { display: flex; align-items: center; gap: 0.9rem; min-height: 4.25rem; padding: 0.4rem 0.5rem; color: #fff; }
+.site-nav-drawer .pm-drawer-head { justify-content: space-between; min-height: 2.75rem !important; font-weight: 700; }
+.pm-drawer-head span { color: #9dbaff; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.25em; }
+.pm-drawer .pm-thumb { flex: none; width: 6rem; }
+.pm-drawer li a > span:last-child { display: grid; line-height: 1.35; }
+.pm-drawer small { color: #9dbaff; font-size: 0.9rem; font-weight: 500; }
+.site-nav-drawer-links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(143, 176, 255, 0.22); }
+.site-nav-drawer .site-nav-drawer-links a { display: flex; align-items: center; min-height: 3.1rem; padding: 0.4rem 0.5rem; color: #fff; }
+.site-nav-drawer .site-nav-drawer-links a[aria-current] { color: #9dbaff; }
+
+.cj-page .site-nav-drawer .site-header-cta { min-height: 3.25rem; margin-top: 0.9rem; border: 0; border-radius: 10px; background: #2459f5; box-shadow: none; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .pm-panel, .site-nav-drawer { animation: none; } }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { LifeWheel } from "@/components/coach/motion-graphics";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { VideoCard } from "@/components/shared/video-card";
@@ -64,27 +65,30 @@ export function FiveAspects() {
   return (
     <section className="cj-section cj-aspects" id="five-aspects">
       <div className="container-shell">
-        <div className="cj-head">
-          <h2 className="cj-h2">Success is five things. Money is one of them.</h2>
-          <p className="cj-lead">
-            I&apos;ve met people who earn well and still feel lost. That&apos;s why I coach all Five Aspects of Life. When one
-            is weak, it pulls the others down.
-          </p>
+        <div className="cj-aspects-top">
+          <div>
+            <h2 className="cj-h2">Success is five things. Money is one of them.</h2>
+            <p className="cj-lead">
+              I&apos;ve met people who earn well and still feel lost. That&apos;s why I coach all Five Aspects of Life. When
+              one is weak, it pulls the others down.
+            </p>
+            <div className="cj-actions">
+              <Link href="/life-check" className="cj-btn cj-btn-primary">
+                Check my five aspects
+              </Link>
+            </div>
+          </div>
+          <LifeWheel />
         </div>
         <ul className="cj-aspect-list">
           {aspects.map((aspect) => (
-            <li key={aspect.id}>
+            <li key={aspect.id} id={`aspect-${aspect.id}`}>
               <h3>{aspect.name}</h3>
               <p className="cj-aspect-q">{aspect.question}</p>
               <p>{aspect.body}</p>
             </li>
           ))}
         </ul>
-        <div className="cj-actions">
-          <Link href="/life-check" className="cj-btn cj-btn-primary">
-            Check my five aspects
-          </Link>
-        </div>
       </div>
     </section>
   );
@@ -101,9 +105,9 @@ export function HowIWork() {
     <section className="cj-section cj-how">
       <div className="container-shell">
         <h2 className="cj-h2">Simple on purpose. Heavy on follow-through.</h2>
-        <ol className="cj-steps">
-          {steps.map(([title, body]) => (
-            <li key={title}>
+        <ol className="cj-steps" data-loop>
+          {steps.map(([title, body], index) => (
+            <li key={title} style={{ ["--i" as string]: index }}>
               <h3>{title}</h3>
               <p>{body}</p>
             </li>

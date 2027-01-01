@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Closing, Intro, Questions, Steps } from "@/components/elite-life/parts";
-import { inclusions } from "@/data/elite-life";
+import { inclusions, pageSections } from "@/data/elite-life";
+import { SectionNav } from "@/components/shared/section-nav";
 import { getEliteLifeBase } from "@/lib/elite-life-base";
 import { eliteLifeUrl } from "@/lib/site";
 
@@ -48,8 +49,9 @@ export default async function BrandsPage() {
           Apply as a brand
         </Link>
       </Intro>
+      <SectionNav items={pageSections("/brands")} shell="el-shell" />
 
-      <section className="el-section">
+      <section id="included" className="el-section">
         <div className="el-shell">
           <h2 className="el-h2">Included in a one‑year partnership</h2>
           <ul className="el-included">
@@ -63,14 +65,14 @@ export default async function BrandsPage() {
         </div>
       </section>
 
-      <section className="el-section el-tint">
+      <section id="steps" className="el-section el-tint">
         <div className="el-shell">
           <h2 className="el-h2">From application to launch</h2>
           <Steps items={steps} />
         </div>
       </section>
 
-      <section className="el-section">
+      <section id="requirements" className="el-section">
         <div className="el-shell el-split">
           <h2 className="el-h2">What we ask from you</h2>
           <ul className="el-ticks">
@@ -83,7 +85,7 @@ export default async function BrandsPage() {
         </div>
       </section>
 
-      <section className="el-section el-tint">
+      <section id="marketplace" className="el-section el-tint">
         <div className="el-shell">
           <p className="el-status">In development</p>
           <h2 className="el-h2">Next: a marketplace for checked brands</h2>

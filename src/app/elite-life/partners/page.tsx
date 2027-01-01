@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 import { Intro, Questions, Steps } from "@/components/elite-life/parts";
-import { disclaimer, partnershipUrl } from "@/data/elite-life";
+import { disclaimer, pageSections, partnershipUrl } from "@/data/elite-life";
+import { SectionNav } from "@/components/shared/section-nav";
 import { eliteLifeUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -45,8 +46,9 @@ export default function PartnersPage() {
           Join the Partnership Program
         </a>
       </Intro>
+      <SectionNav items={pageSections("/partners")} shell="el-shell" />
 
-      <section className="el-section">
+      <section id="skills" className="el-section">
         <div className="el-shell el-split">
           <h2 className="el-h2">Skills first. They stay with you.</h2>
           <dl className="el-skills">
@@ -60,15 +62,17 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section className="el-section el-tint">
+      <section id="program" className="el-section el-tint">
         <div className="el-shell">
           <p className="el-status is-live">Running now</p>
           <h2 className="el-h2">The JDC Partnership Program</h2>
           <p className="el-lead">Our first partner program. You share the community you are part of.</p>
           <Steps items={steps} />
-          <div className="el-week" role="img" aria-label="Sales from Friday to Thursday are paid on the next Friday">
-            {["Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu"].map((day) => (
-              <span key={day}>{day}</span>
+          <div className="el-week" data-loop role="img" aria-label="Sales from Friday to Thursday are paid on the next Friday">
+            {["Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu"].map((day, index) => (
+              <span key={day} style={{ ["--i" as string]: index }}>
+                {day}
+              </span>
             ))}
             <strong>Friday payout</strong>
           </div>
@@ -76,7 +80,7 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section className="el-section">
+      <section id="recognition" className="el-section">
         <div className="el-shell el-split">
           <div>
             <h2 className="el-h2">Your work is recognized</h2>

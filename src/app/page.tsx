@@ -11,6 +11,9 @@ import {
   HowIWork,
   StoryGrid,
 } from "@/components/coach/coach-sections";
+import { SameMonth } from "@/components/coach/motion-graphics";
+import { ProgramFinder } from "@/components/coach/program-finder";
+import { aspects } from "@/data/coach-site";
 import { siteContent } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -20,37 +23,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const startingPoints = [
-  {
-    title: "JDC Elite Society",
-    label: "Start here",
-    body: "A private community for building better habits and a stronger mindset, with people doing the same work.",
-    href: "https://society.coachjdc.org",
-    cta: "See the community",
-    image: "/showcase/thumbs/elite-society.webp",
-  },
-  {
-    title: "JDC Mastermind",
-    label: "Build on it",
-    body: "Practical business and leadership lessons in two seasons: Building first, then Duplication.",
-    href: "/programs#jdc-mastermind",
-    cta: "See the Mastermind",
-    image: "/showcase/thumbs/foundation.webp",
-  },
-  {
-    title: "Group and 1-on-1 coaching",
-    label: "Coming soon",
-    body: "Guided coaching with me, online or face to face. Tell me you are interested and I will message you.",
-    href: "/contact?topic=coaching",
-    cta: "Tell me you're interested",
-    image: "/showcase/thumbs/coaching.webp",
-  },
-];
-
 export default function HomePage() {
   return (
     <CoachPage>
-      <section className="cj-hero">
+      <section className="cj-hero" data-loop>
         <div className="container-shell cj-hero-grid">
           <div className="cj-hero-copy">
             <h1 className="cj-hero-title">
@@ -79,22 +55,15 @@ export default function HomePage() {
             <Image src="/coach/hero.webp" alt="Coach JDC smiling at the camera" width={744} height={883} preload sizes="(min-width: 960px) 44vw, 82vw" />
           </div>
         </div>
-        <div className="container-shell">
-          <ul className="cj-facts">
-            <li>
-              <strong>Almost 18 years</strong>
-              <span>in sales, leadership, and building people</span>
-            </li>
-            <li>
-              <strong>About 7 years</strong>
-              <span>as the number one leader in my past organization</span>
-            </li>
-            <li>
-              <strong>Five aspects</strong>
-              <span>of life in everything I teach, not only money</span>
-            </li>
+        <nav className="container-shell" aria-label="Five Aspects of Life">
+          <ul className="cj-five">
+            {aspects.map((aspect, index) => (
+              <li key={aspect.id} style={{ ["--i" as string]: index }}>
+                <a href={`#aspect-${aspect.id}`}>{aspect.name}</a>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
       </section>
 
       <section className="cj-section cj-problem">
@@ -105,6 +74,7 @@ export default function HomePage() {
               You&apos;re not lazy. You&apos;ve been carrying everyone while waiting for a better season, and that season never
               comes.
             </p>
+            <SameMonth />
           </div>
           <ul>
             {siteContent.problemPoints.map((point) => (
@@ -124,27 +94,18 @@ export default function HomePage() {
         <div className="container-shell">
           <div className="cj-head">
             <h2 className="cj-h2">Where do you start?</h2>
-            <p className="cj-lead">Start with the person, then the skills, then closer coaching. You can stop at any step.</p>
+            <p className="cj-lead">Pick the sentence that sounds like you. I&apos;ll show you where it leads.</p>
           </div>
-          <ul className="cj-start-grid">
-            {startingPoints.map((item) => (
-              <li key={item.title}>
-                <span className="cj-start-img">
-                  <Image src={item.image} alt="" fill sizes="(min-width: 960px) 33vw, 100vw" />
-                </span>
-                <p className="cj-tag">{item.label}</p>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-                <Link href={item.href} className="cj-link">
-                  {item.cta}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ProgramFinder />
+          <p className="cj-note">
+            <Link href="/programs" className="cj-link">
+              See all programs
+            </Link>
+          </p>
         </div>
       </section>
 
-      <section className="cj-section cj-story-band">
+      <section className="cj-section cj-story-band" data-loop>
         <div className="container-shell">
           <div className="cj-head">
             <h2 className="cj-h2">Hear it from them, not from me.</h2>
@@ -175,6 +136,16 @@ export default function HomePage() {
               My job is not to make you feel unstoppable for one night. I look at where you really are, give you a plan, and
               stay with you while you do it.
             </p>
+            <ul className="cj-facts">
+              <li>
+                <strong>Almost 18 years</strong>
+                <span>in sales, leadership, and building people</span>
+              </li>
+              <li>
+                <strong>About 7 years</strong>
+                <span>as the number one leader in my past organization</span>
+              </li>
+            </ul>
             <div className="cj-actions">
               <Link href="/about" className="cj-btn cj-btn-ghost">
                 Read my story

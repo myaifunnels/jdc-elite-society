@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { mode } = await params;
   if (!isCoachingMode(mode)) return {};
-  return { title: `Group ${coachingModes[mode]} — Coming Soon` };
+  return { title: `Group ${coachingModes[mode]} (coming soon)` };
 }
 
 export default async function GroupCoachingModePage({ params }: Props) {
@@ -26,10 +26,10 @@ export default async function GroupCoachingModePage({ params }: Props) {
       mode={mode}
       headline={
         mode === "online"
-          ? "Group coaching with Coach JDC, from wherever you are."
-          : "Group coaching with Coach JDC, in the room."
+          ? "Group coaching with me, from wherever you are."
+          : "Group coaching with me, in the same room."
       }
-      body="This format isn't open yet. Join the JDC Mastermind now, and we'll let you know the moment it launches."
+      body="This format isn't open yet. Tell me you're interested and I will message you when it opens. You can start with the Mastermind today."
     />
   );
 }

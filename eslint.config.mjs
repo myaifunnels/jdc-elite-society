@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Standalone Remotion poster project with its own dependencies.
     "tools/**",
+    // Third-party design skills.
+    ".claude/**",
   ]),
 ]);
 

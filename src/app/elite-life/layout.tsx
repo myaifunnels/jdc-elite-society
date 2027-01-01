@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { EliteHeader } from "@/components/elite-life/header";
 import { EliteLogo } from "@/components/elite-life/logo";
+import { MotionControl } from "@/components/motion/motion-control";
 import { disclaimer, eliteNav } from "@/data/elite-life";
 import { getEliteLifeBase } from "@/lib/elite-life-base";
 import { eliteLifeUrl } from "@/lib/site";
@@ -70,6 +71,7 @@ export default async function EliteLifeLayout({ children }: { children: React.Re
             </ul>
           </div>
           <div className="el-footer-base">
+            <MotionControl />
             <p>{disclaimer}</p>
             <p>
               © {new Date().getFullYear()} Elite Life International ·{" "}

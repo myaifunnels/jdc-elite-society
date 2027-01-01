@@ -1,0 +1,105 @@
+/* Coach JDC: program finder, section graphics, and their loops. Loops stop offscreen and on "Pause animations" (motion.css). */
+
+/* ---------- program finder ---------- */
+
+.cj-finder { display: grid; gap: 1.75rem; margin-top: 3rem; }
+.cj-finder-tabs { display: grid; align-content: start; }
+.cj-finder-tabs button { position: relative; padding: 1.15rem 0 1.15rem 1.4rem; border-top: 1px solid var(--cj-line); color: #aebde0; font-size: clamp(1.1rem, 1.9vw, 1.5rem); font-weight: 650; line-height: 1.35; letter-spacing: -0.01em; text-align: left; text-wrap: balance; cursor: pointer; transition: color 180ms ease; }
+.cj-finder-tabs button:last-child { border-bottom: 1px solid var(--cj-line); }
+.cj-finder-tabs button::before { content: ""; position: absolute; left: 0; top: 1.1rem; bottom: 1.1rem; width: 4px; border-radius: 2px; background: #6f97ff; transform: scaleY(0); transition: transform 220ms var(--ease-out); }
+.cj-finder-tabs button[aria-selected="true"] { color: #fff; }
+.cj-finder-tabs button[aria-selected="true"]::before { transform: none; }
+@media (hover: hover) { .cj-finder-tabs button:hover { color: #fff; } }
+.cj-finder-panel { animation: cj-swap 320ms var(--ease-out); }
+.cj-finder-img { position: relative; aspect-ratio: 16 / 9; margin-bottom: 1.25rem; border-radius: 14px; overflow: hidden; }
+.cj-page .cj-finder-panel h3 { margin-block: 0.2rem 0.5rem; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.cj-finder-panel > p { max-width: 42rem; }
+.cj-finder-panel .cj-btn { margin-top: 1.5rem; }
+@media (min-width: 960px) { .cj-finder { grid-template-columns: 0.85fr 1.15fr; gap: 4rem; } }
+@keyframes cj-swap { from { opacity: 0; transform: translateX(14px); } }
+
+.cj-page main .cj-says { margin-top: 1rem; }
+.cj-says q { color: #fff; font-weight: 600; }
+.cj-modes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.cj-modes a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border: 1px solid rgba(143, 176, 255, 0.45); border-radius: 8px; color: #fff; font-size: 0.98rem; font-weight: 600; text-decoration: none; }
+.cj-modes a[aria-current] { border-color: #2459f5; background: #2459f5; }
+
+/* ---------- the same month, again ---------- */
+
+.cj-month { position: relative; width: min(94%, 25rem); aspect-ratio: 1; margin: 2.5rem auto 0; }
+.cj-month svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cj-month svg > circle { fill: none; stroke: rgba(143, 176, 255, 0.35); stroke-width: 2; }
+.cj-month-run { transform-origin: 200px 200px; }
+.cj-month-run path { fill: none; stroke: #6f97ff; stroke-width: 4; stroke-linecap: round; }
+.cj-month-run circle { fill: #fff; }
+.cj-page main .cj-month > p { position: absolute; inset: 0; display: grid; place-content: center; color: #fff; font: 400 clamp(1.5rem, 6vw, 1.9rem)/1.1 var(--jx-display); text-align: center; text-transform: uppercase; }
+.cj-page .cj-problem .cj-month li { position: absolute; padding: 0.5rem 0.95rem; border: 1px solid rgba(143, 176, 255, 0.45); border-radius: 8px; background: #0a1740; color: #fff; font-size: clamp(0.9rem, 3.6vw, 1rem); font-weight: 600; line-height: 1.3; text-align: center; white-space: nowrap; transform: translate(-50%, -50%); }
+.cj-page .cj-problem .cj-month li:nth-child(even) { width: min-content; white-space: normal; }
+.cj-month li::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; box-shadow: 0 0 0 2px #fff; opacity: 0; }
+.cj-month li:nth-child(1) { left: 50%; top: 10%; }
+.cj-month li:nth-child(2) { left: 88%; top: 50%; }
+.cj-month li:nth-child(3) { left: 50%; top: 90%; }
+.cj-month li:nth-child(4) { left: 12%; top: 50%; }
+@media (min-width: 960px) { .cj-month { margin-left: 0; } }
+
+/* ---------- the wheel of five aspects ---------- */
+
+.cj-aspects-top { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 960px) { .cj-aspects-top { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
+.cj-ride { width: min(100%, 23rem); margin: 0 auto; }
+.cj-ride svg { display: block; width: 100%; overflow: hidden; }
+.cj-ride-turn { transform-origin: 200px 200px; }
+.cj-ride-turn path { fill: #fff; transform-origin: 200px 200px; }
+.cj-ride-turn .is-weak { fill: #a9c1ff; transform: scale(0.55); }
+.cj-ride-road { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 4; stroke-dasharray: 110 47; }
+.cj-ride figcaption { display: grid; gap: 0.15rem; margin-top: 1rem; color: #fff; font-weight: 600; line-height: 1.5; text-align: center; }
+
+/* ---------- motion ---------- */
+
+.cj-hero-ring circle { stroke: #fff; opacity: 0.38; }
+.cj-btn:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: one piece of the ring and its word at a time, 2.4s each */
+  .cj-hero-ring circle { animation: cj-draw 900ms var(--ease-out) backwards, cj-ring 12s linear infinite; animation-delay: calc(var(--i) * 130ms + 150ms), calc(var(--i) * 2.4s + 1.2s); }
+  .cj-five a::before { animation: cj-fill 12s linear calc(var(--i) * 2.4s + 1.2s) infinite; }
+  .cj-hero-title span { animation: cj-headline 700ms var(--ease-out) backwards; }
+  .cj-hero-title span + span { animation-delay: 110ms; }
+
+  .cj-month-run { animation: cj-spin 12s linear infinite; }
+  .cj-month li::before { animation: cj-lit 12s linear calc(var(--i) * 3s - 0.35s) infinite; }
+
+  .cj-ride-turn { animation: cj-spin 4s linear infinite; }
+  .cj-ride-bump { animation: cj-bump 20s linear infinite; }
+  .cj-ride-turn .is-weak { animation: cj-heal 20s var(--ease-in-out) infinite; }
+  .cj-ride-road { animation: cj-road 667ms linear infinite; }
+
+  /* Weekly rhythm: the steps light in order, then start again */
+  .cj-steps li::before { animation: cj-step 8s linear calc(var(--i) * 2s) infinite; }
+  .cj-steps li:not(:last-child)::after { background: linear-gradient(var(--cj-line), var(--cj-line)); }
+
+  .cj-story-band .vc-icon::before { content: ""; position: absolute; inset: 0; border: 2px solid #fff; border-radius: 50%; animation: cj-ping 3.6s var(--ease-out) infinite; }
+  .cj-story-band .vc:nth-child(2) .vc-icon::before { animation-delay: 1.2s; }
+  .cj-story-band .vc:nth-child(3) .vc-icon::before { animation-delay: 2.4s; }
+
+  @supports (animation-timeline: view()) {
+    .cj-me-photo img, .cj-program-img img { animation: cj-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+
+@keyframes cj-draw { from { stroke-dasharray: 0 360; } }
+@keyframes cj-ring { 0% { opacity: 0.38; } 3%, 17% { opacity: 1; } 22%, 100% { opacity: 0.38; } }
+@keyframes cj-fill { 0% { transform: scaleX(0); opacity: 1; } 20% { transform: scaleX(1); opacity: 1; } 24% { transform: scaleX(1); opacity: 0; } 24.1%, 100% { transform: scaleX(0); opacity: 0; } }
+@keyframes cj-headline { from { transform: translateY(0.35em); opacity: 0.2; } }
+@keyframes cj-spin { to { transform: rotate(360deg); } }
+@keyframes cj-lit { 0% { opacity: 0; } 3%, 12% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes cj-heal { 0%, 34% { transform: scale(0.55); } 42%, 94% { transform: scale(1); } 99%, 100% { transform: scale(0.55); } }
+@keyframes cj-road { to { transform: translateX(-157px); } }
+@keyframes cj-bump { 0.00% { transform: translateY(0.0px); } 8.00% { transform: translateY(0.0px); } 8.66% { transform: translateY(3.2px); } 9.34% { transform: translateY(13.1px); } 10.00% { transform: translateY(28.6px); } 10.66% { transform: translateY(13.1px); } 11.34% { transform: translateY(3.2px); } 12.00% { transform: translateY(0.0px); } 28.00% { transform: translateY(0.0px); } 28.66% { transform: translateY(3.2px); } 29.34% { transform: translateY(13.1px); } 30.00% { transform: translateY(28.6px); } 30.66% { transform: translateY(13.1px); } 31.34% { transform: translateY(3.2px); } 32.00% { transform: translateY(0.0px); } 100.00% { transform: translateY(0.0px); } }
+@keyframes cj-step { 0% { box-shadow: 0 0 0 0 rgba(157, 186, 255, 0); } 4%, 16% { box-shadow: 0 0 0 7px rgba(157, 186, 255, 0.4); } 26%, 100% { box-shadow: 0 0 0 0 rgba(157, 186, 255, 0); } }
+@keyframes cj-ping { 0% { transform: none; opacity: 0.8; } 45%, 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes cj-settle { from { transform: scale(1.12); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cj-page *, .cj-page *::before, .cj-page *::after { animation: none !important; transition: none !important; }
+}

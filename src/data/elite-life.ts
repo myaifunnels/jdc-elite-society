@@ -68,11 +68,45 @@ export const applyTopics = [
   "Something else",
 ];
 
+/** Each page, and the sections people look for on it. The header menus and the sticky page menus both read this. */
 export const eliteNav = [
-  { path: "/brands", label: "For brands" },
-  { path: "/partners", label: "For partners" },
-  { path: "/company", label: "Company" },
-];
+  {
+    path: "/brands",
+    label: "For brands",
+    intro: "Put trained people behind your product.",
+    sections: [
+      ["included", "What is included"],
+      ["steps", "From application to launch"],
+      ["requirements", "What we ask from you"],
+      ["marketplace", "The marketplace plan"],
+      ["questions", "Questions"],
+    ],
+  },
+  {
+    path: "/partners",
+    label: "For partners",
+    intro: "Learn to sell and represent brands well.",
+    sections: [
+      ["skills", "Skills you learn"],
+      ["program", "JDC Partnership Program"],
+      ["recognition", "Stars and crowns"],
+      ["questions", "Questions"],
+    ],
+  },
+  {
+    path: "/company",
+    label: "Company",
+    intro: "Who we are and what we are building.",
+    sections: [
+      ["founder", "The founder"],
+      ["pillars", "The five pillars"],
+      ["center", "Transformation Center"],
+    ],
+  },
+] as const;
+
+export const pageSections = (path: (typeof eliteNav)[number]["path"]) =>
+  eliteNav.find((item) => item.path === path)!.sections;
 
 export const partnershipUrl = "https://coachjdc.org/programs/jdc-partnership";
 export const disclaimer =

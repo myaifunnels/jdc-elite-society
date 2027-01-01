@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ClosingCta, CoachPage, EliteLifeLink, PageIntro } from "@/components/coach/coach-sections";
+import { SectionNav } from "@/components/shared/section-nav";
+import { programList } from "@/data/program-nav";
 
 export const metadata: Metadata = {
   title: "Programs",
@@ -11,74 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/programs" },
 };
 
-type ProgramEntry = {
-  id: string;
-  title: string;
-  stage: string;
-  summary: string;
-  href: string;
-  cta: string;
-  image: string;
-  comingSoon?: boolean;
-  tracks?: { href: string; label: string }[];
-};
-
-const programList: ProgramEntry[] = [
-  {
-    id: "jdc-elite-society",
-    title: "JDC Elite Society",
-    stage: "Start here",
-    summary:
-      "A private growth community for OFWs, employees, and aspiring entrepreneurs ready to build better habits, develop their potential, and move forward with purpose.",
-    href: "https://society.coachjdc.org",
-    cta: "Explore JDC Elite Society",
-    image: "/showcase/thumbs/elite-society.webp",
-  },
-  {
-    id: "jdc-mastermind",
-    title: "JDC Mastermind",
-    stage: "Build on it",
-    summary:
-      "Learn practical business principles, develop your mindset, and grow through real-world lessons from my own career.",
-    href: "/building",
-    cta: "Explore JDC Mastermind",
-    image: "/showcase/thumbs/foundation.webp",
-    tracks: [
-      { href: "/building", label: "Building Season" },
-      { href: "/duplication", label: "Duplication Season" },
-    ],
-  },
-  {
-    id: "group-coaching",
-    title: "Group Coaching",
-    stage: "Coming soon",
-    summary:
-      "Grow alongside like-minded individuals through guided coaching, shared learning, and accountability.",
-    href: "/contact?topic=coaching",
-    cta: "Tell me you're interested",
-    image: "/showcase/thumbs/coaching.webp",
-    comingSoon: true,
-    tracks: [
-      { href: "/programs/group-coaching/online", label: "Online Coaching" },
-      { href: "/programs/group-coaching/face-to-face", label: "Face-to-Face Coaching" },
-    ],
-  },
-  {
-    id: "1-on-1-coaching",
-    title: "1-on-1 Coaching",
-    stage: "Coming soon",
-    summary:
-      "Work directly with me to strengthen your mindset, clarify your direction, and develop your leadership.",
-    href: "/contact?topic=coaching",
-    cta: "Tell me you're interested",
-    image: "/showcase/thumbs/coaching.webp",
-    comingSoon: true,
-    tracks: [
-      { href: "/programs/1-on-1-coaching/online", label: "Online Coaching" },
-      { href: "/programs/1-on-1-coaching/face-to-face", label: "Face-to-Face Coaching" },
-    ],
-  },
-];
+const sections = programList.map((program) => [program.id, program.title] as const);
 
 export default function ProgramsPage() {
   return (
@@ -90,7 +25,8 @@ export default function ProgramsPage() {
         </p>
       </PageIntro>
 
-      <section className="container-shell cj-programs">
+      <SectionNav items={sections} shell="container-shell" label="Programs on this page" />
+      <section className="container-shell cj-programs" data-loop>
         {programList.map((program) => (
           <article key={program.id} id={program.id} className="cj-program">
             <div className="cj-program-img">
@@ -100,6 +36,9 @@ export default function ProgramsPage() {
               <p className="cj-tag">{program.stage}</p>
               <h2 className="cj-h3">{program.title}</h2>
               <p>{program.summary}</p>
+              <p className="cj-says">
+                Right for you if you say: <q>{program.says}</q>
+              </p>
               {program.tracks ? (
                 <ul className="cj-tracks">
                   {program.tracks.map((track) => (

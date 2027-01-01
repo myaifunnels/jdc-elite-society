@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { mode } = await params;
   if (!isCoachingMode(mode)) return {};
-  return { title: `1-on-1 ${coachingModes[mode]} — Coming Soon` };
+  return { title: `1-on-1 ${coachingModes[mode]} (coming soon)` };
 }
 
 export default async function OneOnOneCoachingModePage({ params }: Props) {
@@ -25,9 +25,9 @@ export default async function OneOnOneCoachingModePage({ params }: Props) {
       program="1-on-1 Coaching"
       mode={mode}
       headline={
-        mode === "online" ? "Private time with Coach JDC, online." : "Private time with Coach JDC, face to face."
+        mode === "online" ? "Private time with me, online." : "Private time with me, face to face."
       }
-      body="Private 1-on-1 coaching isn't open yet. Join the JDC Mastermind now, and we'll let you know the moment it launches."
+      body="Private 1-on-1 coaching isn't open yet. Tell me you're interested and I will message you when it opens. You can start with the Mastermind today."
     />
   );
 }

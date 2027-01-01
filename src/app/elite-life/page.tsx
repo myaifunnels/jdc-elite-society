@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Closing, Orbit } from "@/components/elite-life/parts";
+import { Closing, Orbit, Reach } from "@/components/elite-life/parts";
 import { industries, inclusions, pillars } from "@/data/elite-life";
 import { getEliteLifeBase } from "@/lib/elite-life-base";
 
@@ -43,7 +43,7 @@ export default async function EliteLifeHome() {
       <section className="el-section">
         <div className="el-shell">
           <h2 className="el-h2">How a connection works</h2>
-          <div className="el-flow">
+          <div className="el-flow" data-loop>
             <div>
               <h3>The brand</h3>
               <p>Brings a real product, the papers behind it, and the team to deliver it.</p>
@@ -68,8 +68,9 @@ export default async function EliteLifeHome() {
             <Link href={`${base}/brands`} className="el-btn el-btn-line">
               See how it works for brands
             </Link>
+            <Reach />
           </div>
-          <ul className="el-ticks">
+          <ul className="el-ticks is-drawn">
             {inclusions.map(([title]) => (
               <li key={title}>{title}</li>
             ))}
@@ -81,7 +82,7 @@ export default async function EliteLifeHome() {
         <div className="el-shell">
           <h2 className="el-h2">One company. Five pillars.</h2>
           <p className="el-lead">We tell you what is running today and what we are still building.</p>
-          <ul className="el-pillars">
+          <ul className="el-pillars" data-loop>
             {pillars.map((pillar) => (
               <li key={pillar.name}>
                 <p className={`el-status${pillar.live ? " is-live" : ""}`}>{pillar.status}</p>
@@ -96,7 +97,7 @@ export default async function EliteLifeHome() {
       <section className="el-section el-formula">
         <div className="el-shell">
           <h2 className="el-h2">What we believe makes success last</h2>
-          <p className="el-sum">
+          <p className="el-sum" data-loop>
             <span>Skillset and attitude</span>
             <span>
               <i>+</i> Right opportunity
@@ -111,14 +112,18 @@ export default async function EliteLifeHome() {
         </div>
       </section>
 
-      <section className="el-section">
-        <div className="el-shell el-split">
+      <section className="el-section el-industries">
+        <div className="el-shell">
           <h2 className="el-h2">Industries we want to connect</h2>
-          <ul className="el-industries">
-            {industries.map((industry) => (
-              <li key={industry}>{industry}</li>
-            ))}
-          </ul>
+        </div>
+        <div className="el-marquee" data-loop>
+          {[false, true].map((copy) => (
+            <ul key={String(copy)} aria-hidden={copy || undefined}>
+              {industries.map((industry) => (
+                <li key={industry}>{industry}</li>
+              ))}
+            </ul>
+          ))}
         </div>
       </section>
 

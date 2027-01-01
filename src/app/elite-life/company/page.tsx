@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 import { Closing, Intro } from "@/components/elite-life/parts";
-import { pillars } from "@/data/elite-life";
+import { pageSections, pillars } from "@/data/elite-life";
+import { SectionNav } from "@/components/shared/section-nav";
 import { getEliteLifeBase } from "@/lib/elite-life-base";
 import { eliteLifeUrl } from "@/lib/site";
 
@@ -30,8 +31,9 @@ export default async function CompanyPage() {
           to real opportunities.
         </p>
       </Intro>
+      <SectionNav items={pageSections("/company")} shell="el-shell" />
 
-      <section className="el-section el-founder">
+      <section id="founder" className="el-section el-founder">
         <div className="el-shell el-split">
           <div className="el-founder-photo">
             <Image src="/coach/stage.webp" alt="Jayson Dela Cruz in a suit at an event" fill sizes="(min-width: 960px) 45vw, 100vw" />
@@ -54,7 +56,7 @@ export default async function CompanyPage() {
         </div>
       </section>
 
-      <section className="el-section el-tint">
+      <section id="pillars" className="el-section el-tint">
         <div className="el-shell">
           <h2 className="el-h2">The five pillars</h2>
           <ul className="el-pillar-rows">
@@ -69,7 +71,7 @@ export default async function CompanyPage() {
         </div>
       </section>
 
-      <section className="el-section">
+      <section id="center" className="el-section">
         <div className="el-shell">
           <p className="el-status">Concept stage</p>
           <h2 className="el-h2">The Transformation Center</h2>

@@ -1,45 +1,12 @@
-import { eliteLifeHref } from "@/lib/site";
 import { NavItem, SiteStat } from "@/lib/types";
 
+/** Programs opens a panel built from program-nav.ts. Elite Life and Sign In sit in the panel and beside the button. */
 export const navItems: NavItem[] = [
-  {
-    href: "/programs",
-    label: "Programs",
-    children: [
-      { href: "https://society.coachjdc.org", label: "JDC Elite Society" },
-      {
-        href: "/programs#jdc-mastermind",
-        label: "JDC Mastermind",
-        children: [
-          { href: "/building", label: "Building Season" },
-          { href: "/duplication", label: "Duplication Season" },
-        ],
-      },
-      {
-        href: "/programs/group-coaching",
-        label: "Group Coaching",
-        comingSoon: true,
-        children: [
-          { href: "/programs/group-coaching/online", label: "Online Coaching" },
-          { href: "/programs/group-coaching/face-to-face", label: "Face-to-Face Coaching" },
-        ],
-      },
-      {
-        href: "/programs/1-on-1-coaching",
-        label: "1-on-1 Coaching",
-        comingSoon: true,
-        children: [
-          { href: "/programs/1-on-1-coaching/online", label: "Online Coaching" },
-          { href: "/programs/1-on-1-coaching/face-to-face", label: "Face-to-Face Coaching" },
-        ],
-      },
-    ],
-  },
+  { href: "/programs", label: "Programs" },
   { href: "/stories", label: "Stories" },
   { href: "/webinars", label: "Webinars" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: eliteLifeHref, label: "Elite Life" },
 ];
 
 export const heroStats: SiteStat[] = [

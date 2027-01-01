@@ -1,0 +1,43 @@
+/* Shared rules for looping graphics on both public sites. Every loop sits inside a [data-loop] element. */
+
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen]::before,
+[data-offscreen]::after,
+[data-offscreen] *::before,
+[data-offscreen] *::after,
+[data-motion="off"] [data-loop],
+[data-motion="off"] [data-loop] *,
+[data-motion="off"] [data-loop]::before,
+[data-motion="off"] [data-loop]::after,
+[data-motion="off"] [data-loop] *::before,
+[data-motion="off"] [data-loop] *::after { animation-play-state: paused !important; }
+
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(184, 196, 230, 0.4);
+  border-radius: 999px;
+  color: #dbe3fa;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+@media (hover: hover) { .motion-toggle:hover { border-color: #fff; color: #fff; } }
+@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+
+/* In-page menu that follows the reader. Colours come from the site that uses it. */
+.sn { position: sticky; top: var(--sn-top, 4.5rem); z-index: 20; border-block: 1px solid var(--sn-line); background: var(--sn-bg); }
+.sn ul { display: flex; gap: 0.25rem; margin: 0; padding-block: 0.35rem !important; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.sn ul::-webkit-scrollbar { display: none; }
+.sn ul > li { flex: none; }
+.sn ul { margin-inline: -1rem; }
+.sn a { display: flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border-radius: var(--sn-radius); color: #dbe3fa; font-size: 0.98rem; font-weight: 600; text-decoration: none; transition: background-color 180ms ease, color 180ms ease; }
+.sn a[aria-current] { background: var(--sn-on); color: var(--sn-on-text); }
+@media (hover: hover) { .sn a:not([aria-current]):hover { background: rgba(143, 176, 255, 0.14); } }
+body:not(:has([data-loop])) .motion-toggle { display: none; }
+
+/* `overflow-x: hidden` on body makes it a scroll box, which stops sticky menus from sticking. `clip` does not. */
+body:not(.nav-open):has(:is(.cj-page, .el-page)) { overflow: visible; overflow-x: clip; }

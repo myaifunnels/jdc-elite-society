@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { SiteLogo } from "@/components/branding/site-logo";
 import { ScrollTopButton } from "@/components/layout/scroll-top-button";
+import { MotionControl } from "@/components/motion/motion-control";
 import { siteContent } from "@/data/site-content";
 import { getResolvedBrandingSettings } from "@/lib/branding-store";
 import { eliteLifeHref } from "@/lib/site";
@@ -11,7 +12,7 @@ type FooterLink = { href: string; label: string; comingSoon?: boolean };
 const quickLinks: FooterLink[] = [
   { href: "https://society.coachjdc.org", label: "JDC Elite Society" },
   {
-    href: "/programs?program=jdc-mastermind",
+    href: "/programs#jdc-mastermind",
     label: "JDC Mastermind",
   },
   {
@@ -158,6 +159,7 @@ export async function SiteFooter() {
 
       <div className="container-shell site-footer-bottom">
         <ScrollTopButton />
+        <MotionControl />
         <p>
           This website is not part of Facebook or Meta Platforms Inc. Additionally, this site is not
           endorsed by Facebook in any way. Facebook is a trademark of Facebook, Inc. While we may

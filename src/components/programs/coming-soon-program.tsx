@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { ClosingCta, CoachPage, PageIntro } from "@/components/coach/coach-sections";
+import { ProgramFinder } from "@/components/coach/program-finder";
 
 export type CoachingMode = "online" | "face-to-face";
 
@@ -29,52 +29,39 @@ export function ComingSoonProgram({
   headline: string;
   body: string;
 }) {
-  const allModes = Object.keys(coachingModes) as CoachingMode[];
-  const links = mode ? allModes.filter((item) => item !== mode) : allModes;
-
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
-      <main>
-        <div className="section-space">
-          <div className="container-shell text-center">
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--brand-dark)]">
-              {program}
-              {mode ? ` · ${coachingModes[mode]}` : ""}
-            </p>
-            <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[color:var(--surface-elevated)]/70 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--brand-dark)]">
-              Coming Soon
-            </span>
-            <h1 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              {headline}
-            </h1>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-[var(--muted)]">{body}</p>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Link href="/duplication" className="button-primary pressable rounded-full px-6 py-3 font-semibold">
-                Join JDC Mastermind
-              </Link>
-              <Link href="/programs" className="button-secondary pressable rounded-full px-6 py-3 font-semibold">
-                See the other tracks
-              </Link>
-            </div>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm">
-              {mode ? (
-                <Link href={basePath} className="pressable underline underline-offset-4">
-                  {program} overview
-                </Link>
-              ) : null}
-              {links.map((item) => (
-                <Link key={item} href={`${basePath}/${item}`} className="pressable underline underline-offset-4">
-                  {coachingModes[item]}
-                </Link>
-              ))}
-            </div>
-          </div>
+    <CoachPage>
+      <PageIntro title={headline} image="/coach/desk.webp" imageAlt="Coach JDC at his desk, with a video call full of members on the screen behind him">
+        <p className="cj-lead">{body}</p>
+        <div className="cj-actions">
+          <Link href="/contact?topic=coaching" className="cj-btn cj-btn-primary">
+            Tell me you&apos;re interested
+          </Link>
+          <Link href="/building" className="cj-btn cj-btn-ghost">
+            See the Mastermind
+          </Link>
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+        <nav className="cj-modes" aria-label={`${program} formats`}>
+          <Link href={basePath} aria-current={mode ? undefined : "page"}>
+            {program}
+          </Link>
+          {(Object.keys(coachingModes) as CoachingMode[]).map((item) => (
+            <Link key={item} href={`${basePath}/${item}`} aria-current={item === mode ? "page" : undefined}>
+              {coachingModes[item]}
+            </Link>
+          ))}
+        </nav>
+      </PageIntro>
+      <section className="cj-section cj-start">
+        <div className="container-shell">
+          <div className="cj-head">
+            <h2 className="cj-h2">What you can join today</h2>
+            <p className="cj-lead">Pick the sentence that sounds like you. I&apos;ll show you where it leads.</p>
+          </div>
+          <ProgramFinder />
+        </div>
+      </section>
+      <ClosingCta />
+    </CoachPage>
   );
 }
