@@ -98,6 +98,9 @@ export default async function SocietyPage() {
               <span>Learn to sell well through the JDC Partnership Program</span>
             </Link>
           </div>
+          <p className="el-row-link">
+            <Link href={`${base}/builders`}>Meet the Elite Builders of JDC Elite Society</Link>
+          </p>
         </div>
       </section>
 

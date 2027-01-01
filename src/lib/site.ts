@@ -36,7 +36,7 @@ export const eliteLifeUrl = eliteLifeDomainLive ? `https://${eliteLifeDomain}` :
 /** Link target for the Coach JDC pages. */
 export const eliteLifeHref = eliteLifeDomainLive ? `https://${eliteLifeDomain}` : eliteLifePath;
 
-export const eliteLifePages = ["/", "/society", "/partners", "/brands", "/company", "/apply"] as const;
+export const eliteLifePages = ["/", "/society", "/builders", "/partners", "/brands", "/company", "/apply"] as const;
 
 function hostnameOf(host?: string | null) {
   return (host ?? "").split(":")[0]?.toLowerCase() ?? "";

@@ -82,6 +82,17 @@ export const eliteNav = [
     ],
   },
   {
+    path: "/builders",
+    label: "Elite Builders",
+    intro: "The members who brought others in.",
+    sections: [
+      ["all-time", "All time"],
+      ["december", "December"],
+      ["november", "November"],
+      ["october", "October"],
+    ],
+  },
+  {
     path: "/partners",
     label: "For partners",
     intro: "Learn to sell and represent brands well.",

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Intro, Questions, Steps } from "@/components/elite-life/parts";
 import { disclaimer, pageSections, partnershipUrl } from "@/data/elite-life";
 import { SectionNav } from "@/components/shared/section-nav";
+import { getEliteLifeBase } from "@/lib/elite-life-base";
 import { eliteLifeUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -35,7 +37,8 @@ const questions = [
   ["Can I promote other brands?", "Not yet. Brand listings open with the marketplace, which is still in development."],
 ] as const;
 
-export default function PartnersPage() {
+export default async function PartnersPage() {
+  const base = await getEliteLifeBase();
   return (
     <>
       <Intro title="Become someone brands can trust.">
@@ -86,6 +89,9 @@ export default function PartnersPage() {
           <div>
             <h2 className="el-h2">Your work is recognized</h2>
             <p className="el-lead">Each person who joins through you adds a star. Five stars become a crown.</p>
+            <Link href={`${base}/builders`} className="el-btn el-btn-line">
+              Meet the Elite Builders
+            </Link>
           </div>
           <ul className="el-ranks">
             {[

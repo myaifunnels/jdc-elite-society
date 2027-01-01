@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Closing, Orbit, Reach } from "@/components/elite-life/parts";
+import { Podium } from "@/components/elite-life/builders";
+import { rankBuilders } from "@/data/elite-builders";
 import { inclusions, industries, memberSignInUrl, pillars } from "@/data/elite-life";
 import { getEliteLifeBase } from "@/lib/elite-life-base";
 
@@ -71,6 +73,21 @@ export default async function EliteLifeHome() {
               sizes="(min-width: 960px) 45vw, 100vw"
             />
           </figure>
+        </div>
+      </section>
+
+      <section className="el-section el-stage">
+        <div className="el-shell">
+          <div className="el-center">
+            <h2 className="el-h2">Meet our Elite Builders</h2>
+            <p className="el-lead">Our top three of 2026. They invited people they care about, and those people said yes.</p>
+          </div>
+          <Podium builders={rankBuilders()} />
+          <div className="el-center">
+            <Link href={`${base}/builders`} className="el-btn el-btn-line">
+              See all the Elite Builders
+            </Link>
+          </div>
         </div>
       </section>
 
