@@ -21,9 +21,8 @@ export function isEliteHost(host?: string | null) {
 export const eliteLifeDomain = "elitelife.coachjdc.org";
 export const eliteLifePath = "/elite-life";
 
-/** Flip to true once the DNS record and certificate for the subdomain work. Links on coachjdc.org then go
- * straight to the subdomain and `/elite-life/*` redirects there. */
-export const eliteLifeDomainLive = false;
+/** On since Jan 2 2027: links go straight to the subdomain and coachjdc.org/elite-life redirects there. */
+export const eliteLifeDomainLive = true;
 
 export const eliteLifeUrl = eliteLifeDomainLive ? `https://${eliteLifeDomain}` : `${siteUrl}${eliteLifePath}`;
 /** Link target for the Coach JDC pages. */
