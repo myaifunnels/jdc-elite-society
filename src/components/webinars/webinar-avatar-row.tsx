@@ -36,23 +36,22 @@ export function WebinarAvatarRow({
         {visible.map((registrant, index) => {
           const src = mediaSrc(registrant.photoUrl);
           const hue = hueFor(registrant.name || String(index));
-          return src ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={`${registrant.name}-${index}`}
-              src={src}
-              alt={registrant.name}
-              className={`${RING} object-cover`}
-            />
-          ) : (
+          // Photos need sign-in to load, so the initials sit underneath and show for everyone else.
+          return (
             <span
               key={`${registrant.name}-${index}`}
-              className={`${RING} flex items-center justify-center text-[0.65rem] font-extrabold text-white`}
+              className={`${RING} relative flex items-center justify-center overflow-hidden text-[0.65rem] font-extrabold text-white`}
               style={{ background: `hsl(${hue} 55% 38%)` }}
               aria-hidden="true"
               title={registrant.name}
             >
               {initialsFor(registrant.name)}
+              {src ? (
+                <span
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: `url(${JSON.stringify(src)})` }}
+                />
+              ) : null}
             </span>
           );
         })}
