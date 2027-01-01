@@ -7,7 +7,7 @@ import { eliteLifeUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "For partners",
-  description: "Learn to sell, represent brands well, and join the JDC Partnership Program inside Elite Life International.",
+  description: "Learn to sell, represent brands well, and join the JDC Partnership Program of Elite Life International.",
   alternates: { canonical: `${eliteLifeUrl}/partners` },
 };
 
@@ -30,6 +30,7 @@ const questions = [
   ["Do I need experience in selling?", "No. Training is part of the community. You need the attitude to learn and practice every week."],
   ["Do I need to join first?", "Yes. You apply to become a JDC Elite Society member, so you know the program before you share it."],
   ["How do commissions work today?", "In the JDC Partnership Program, you earn ₱1,000 for each verified ₱2,000 JDC Elite Society sale through your link."],
+  ["I am already an Elite Builder. Does anything change?", "No. Your link, QR code, stars, crowns, commissions, and Friday payouts all stay the same."],
   ["When are they paid?", "Sales from Friday 12:00 AM to Thursday 11:59 PM, Manila time, are released together on Friday."],
   ["Can I promote other brands?", "Not yet. Brand listings open with the marketplace, which is still in development."],
 ] as const;
@@ -66,7 +67,7 @@ export default function PartnersPage() {
         <div className="el-shell">
           <p className="el-status is-live">Running now</p>
           <h2 className="el-h2">The JDC Partnership Program</h2>
-          <p className="el-lead">Our first partner program. You share the community you are part of.</p>
+          <p className="el-lead">The first partner program of Elite Life. You share JDC Elite Society, the community you are part of.</p>
           <Steps items={steps} />
           <div className="el-week" data-loop role="img" aria-label="Sales from Friday to Thursday are paid on the next Friday">
             {["Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu"].map((day, index) => (

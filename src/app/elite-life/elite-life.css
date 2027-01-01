@@ -89,7 +89,8 @@
 .el-menu a { display: grid; align-content: center; min-height: 4rem; padding-block: 0.5rem; line-height: 1.4; border-bottom: 1px solid var(--el-line); color: var(--el-snow); font-size: 1.15rem; text-decoration: none; }
 .el-menu a span { color: var(--el-mist); font-size: 0.95rem; }
 @media (hover: hover) { .el-nav > ul > li > a:hover { background: rgba(143, 176, 255, 0.14); } }
-@media (min-width: 920px) { .el-nav { display: block; } .el-toggle, .el-menu { display: none !important; } }
+.el-nav > ul > li > a, .el-logo { white-space: nowrap; }
+@media (min-width: 1040px) { .el-nav { display: block; } .el-toggle, .el-menu { display: none !important; } }
 
 /* ---------- hero ---------- */
 
@@ -343,3 +344,13 @@
   .el-marquee ul { flex-wrap: wrap; padding-inline: clamp(1.15rem, 4vw, 2.25rem); }
   .el-marquee ul + ul { display: none; }
 }
+
+/* ---------- JDC Elite Society inside Elite Life ---------- */
+
+.el-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+.el-actions .el-btn { margin-top: 0; }
+.el-society-photo { overflow: hidden; border: 1px solid var(--el-line); border-radius: 22px; }
+.el-society-photo img { display: block; width: 100%; height: auto; }
+.el-split h2 + .el-society-photo { margin-top: 2rem; }
+.el-row-link a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--el-snow); font-weight: 600; text-underline-offset: 0.25em; }
+@media (min-width: 560px) { .el-hero .el-doors > :first-child { grid-column: 1 / -1; } }

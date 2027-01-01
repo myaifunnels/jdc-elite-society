@@ -1,6 +1,7 @@
 import { Pool } from "pg";
 
 import { EMAIL_TEMPLATE_DEFINITIONS, type EmailTemplate, type EmailTemplateKey } from "@/lib/email-templates";
+import { eliteLifeUrl } from "@/lib/site";
 import { renderTemplate } from "@/lib/sms-templates";
 
 type StoredOverride = {
@@ -119,10 +120,14 @@ export async function getEmailTemplate(key: EmailTemplateKey): Promise<{ subject
   };
 }
 
+/** Added under every member-facing email, so saved custom wording carries it too. Team alerts skip it. */
+const parentFooter = `<p style="color:#667085;font-size:13px">JDC Elite Society is part of <a href="${eliteLifeUrl}">Elite Life International</a>.</p>`;
+
 /** Fetches a built-in template's current subject/body and renders {{vars}} into both. */
 export async function renderEmailTemplate(key: EmailTemplateKey, vars: Record<string, string>) {
   const { subject, html } = await getEmailTemplate(key);
-  return { subject: renderTemplate(subject, vars), html: renderTemplate(html, vars) };
+  const footer = key.endsWith("_team") ? "" : parentFooter;
+  return { subject: renderTemplate(subject, vars), html: `${renderTemplate(html, vars)}${footer}` };
 }
 
 async function upsert(row: StoredOverride) {

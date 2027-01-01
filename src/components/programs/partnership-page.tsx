@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { PartnershipApply } from "@/components/programs/partnership-apply";
 import { PartnershipVideo } from "@/components/programs/partnership-video";
 import { BuildersWall, PartnershipShowcase } from "@/components/sections/elite-showcase";
+import { eliteLifeHref } from "@/lib/site";
 import { ShowcaseMotion } from "@/components/sections/showcase-motion";
 
 export const partnershipVsl =
@@ -76,7 +77,7 @@ export function PartnershipPage() {
           <div className="partner-hero-scrim" />
           <div className="elite-shell partner-hero-grid">
             <div className="partner-area-head">
-              <p className="jx-kicker">The JDC Partnership Program</p>
+              <p className="jx-kicker">The JDC Partnership Program by Elite Life</p>
               <h1 className="jx-display jx-partner-title">
                 <span className="jx-line">Join the Elite. Share the Elite.</span>
                 <span className="jx-line jx-accent">Earn ₱1,000 per Elite sale.</span>
@@ -89,7 +90,8 @@ export function PartnershipPage() {
             </div>
             <div className="partner-area-body">
               <p className="partner-sub jx-partner-sub">
-                <strong>The JDC Partnership Program is for JDC Elite Society members.</strong> Apply to become a member
+                <strong>The JDC Partnership Program is for JDC Elite Society members.</strong> It is now part of{" "}
+                <a href={`${eliteLifeHref}/partners`}>Elite Life International</a>. Apply to become a member
                 and official JDC Partner, share JDC with your own link and QR code, and get paid every Friday for each
                 verified sale.
               </p>

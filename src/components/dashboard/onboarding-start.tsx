@@ -260,7 +260,9 @@ export function OnboardingIntro({ firstName }: { firstName: string }) {
       <h2 id="ob-intro-title">
         Hi {firstName}, this is your home in <span>JDC Elite Society.</span>
       </h2>
-      <p className="ob-intro-lead">Here is what you can do here, in three words.</p>
+      <p className="ob-intro-lead">
+        JDC Elite Society is part of Elite Life International. Here is what you can do here, in three words.
+      </p>
       <div className="ob-intro-grid">
         {INTRO_SLIDES.map((slide, index) => {
           const Icon = slide.icon;

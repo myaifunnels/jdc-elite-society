@@ -916,7 +916,9 @@ body:has(.elite-offer) {
 
 /* Brand mark pinned over the top of every Elite / Duplication landing page */
 .elite-brand-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 30; padding: 1.1rem 0; pointer-events: none; }
-.elite-brand-bar .elite-shell { display: flex; align-items: center; }
+.elite-brand-bar .elite-shell { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.elite-brand-bar .elite-brand-parent { align-items: center; min-height: 2.75rem; color: #dbe3fa; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+.elite-brand-bar .elite-brand-parent:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .elite-brand-bar a { display: inline-flex; pointer-events: auto; }
 .elite-brand-bar .brand-logo img { height: 1.8rem; }
 .elite-offer { position: relative; }

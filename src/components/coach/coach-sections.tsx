@@ -197,8 +197,8 @@ export function EliteLifeLink() {
     <aside className="cj-sister">
       <div className="container-shell cj-sister-row">
         <div>
-          <h2>Have a brand, or want to partner with us?</h2>
-          <p>Brand partnerships and the JDC Partnership Program now live at Elite Life International.</p>
+          <h2>Looking for the community, or have a brand?</h2>
+          <p>JDC Elite Society, the JDC Partnership Program, and brand partnerships now live under one home: Elite Life International.</p>
         </div>
         <a href={eliteLifeHref} className="cj-btn cj-btn-ghost">
           Visit Elite Life

@@ -9,9 +9,15 @@ import { eliteLifeUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Company",
-  description: "Meet the founder of Elite Life International, its five pillars, and the concept for the Transformation Center.",
+  description: "How Elite Life International, JDC Elite Society, and Coach JDC fit together, plus our five pillars and the Transformation Center concept.",
   alternates: { canonical: `${eliteLifeUrl}/company` },
 };
+
+const family = [
+  ["Elite Life International", "The company. It connects members, partners, and brands, and it sets the standard for all of them.", "/apply", "Work with us"],
+  ["JDC Elite Society", "The community and training home. This is where people learn, grow, and support each other.", "/society", "See the community"],
+  ["Coach JDC", "The founder and coach. His personal coaching and the Five Aspects of Life have their own home.", "https://coachjdc.org", "Visit coachjdc.org"],
+] as const;
 
 const rooms = [
   ["reception", "Arrival and reception"],
@@ -27,11 +33,28 @@ export default async function CompanyPage() {
     <>
       <Intro title="Built by a coach. Made for connection.">
         <p className="el-lead">
-          Elite Life International is the business side of the work Coach JDC started: develop people first, then connect them
-          to real opportunities.
+          Elite Life International brings the work Coach JDC started under one company: develop people first, then connect
+          them to real opportunities.
         </p>
       </Intro>
       <SectionNav items={pageSections("/company")} shell="el-shell" />
+
+      <section id="family" className="el-section">
+        <div className="el-shell">
+          <h2 className="el-h2">One family. Three names.</h2>
+          <ul className="el-pillar-rows">
+            {family.map(([name, body, href, cta]) => (
+              <li key={name}>
+                <h3>{name}</h3>
+                <p>{body}</p>
+                <p className="el-row-link">
+                  <a href={href.startsWith("/") ? `${base}${href}` : href}>{cta}</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section id="founder" className="el-section el-founder">
         <div className="el-shell el-split">
@@ -46,8 +69,8 @@ export default async function CompanyPage() {
               number one leader in his past organization.
             </p>
             <p>
-              He founded JDC Elite Society to train people in mindset and sales. Elite Life International takes the next step
-              and brings brands, partners, and businesses into the same room.
+              He founded JDC Elite Society to help people grow in mindset, habits, and skills. With Elite Life International,
+              that community now has a company behind it, and brands and businesses in the same room.
             </p>
             <a href="https://coachjdc.org/about" className="el-btn el-btn-line">
               Read his story

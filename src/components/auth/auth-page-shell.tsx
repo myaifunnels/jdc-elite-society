@@ -15,7 +15,7 @@ export function AuthPageShell({ children }: { children: React.ReactNode }) {
         </Link>
         <div className="auth-fullscreen-form-body">{children}</div>
         <p className="auth-fullscreen-footer">
-          Copyright &copy; {new Date().getFullYear()} JDC Elite Society ·{" "}
+          Copyright &copy; {new Date().getFullYear()} JDC Elite Society, part of Elite Life International ·{" "}
           <Link href="/privacy">Privacy Notice</Link>
         </p>
       </div>

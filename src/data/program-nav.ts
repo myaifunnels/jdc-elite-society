@@ -1,5 +1,7 @@
 /** The visible Coach JDC programs, in the order people take them. Menu, finder, and program pages all read this list. */
 
+import { eliteLifeHref } from "@/lib/site";
+
 export type ProgramEntry = {
   id: string;
   title: string;
@@ -23,9 +25,9 @@ export const programList: ProgramEntry[] = [
     stage: "Start here",
     short: "A private community for better habits and a stronger mindset.",
     summary:
-      "A private growth community for OFWs, employees, and aspiring entrepreneurs ready to build better habits, develop their potential, and move forward with purpose.",
+      "A private growth community for OFWs, employees, and aspiring entrepreneurs ready to build better habits, develop their potential, and move forward with purpose. I founded it, and it is now part of Elite Life International.",
     says: "I want better habits and people who push me.",
-    href: "https://society.coachjdc.org",
+    href: `${eliteLifeHref}/society`,
     cta: "Explore JDC Elite Society",
     image: "/showcase/thumbs/elite-society.webp",
   },

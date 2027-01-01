@@ -118,7 +118,7 @@ export function ProgramsMenu({ label }: { label: string }) {
             See all programs
           </Link>
           <Link href={eliteLifeHref} onClick={close}>
-            For brands: Elite Life
+            Community and brands: Elite Life
           </Link>
         </div>
       </div>

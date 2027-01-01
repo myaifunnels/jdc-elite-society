@@ -8,6 +8,7 @@ import {
   isCoachHost,
   isEliteHost,
   isEliteLifeHost,
+  isOldEliteLifeHost,
   siteUrl,
 } from "@/lib/site";
 
@@ -52,6 +53,10 @@ function isUnder(pathname: string, base: string) {
 function eliteLifeProxy(request: NextRequest, host: string) {
   const { pathname, search } = request.nextUrl;
 
+  if (isOldEliteLifeHost(host)) {
+    return NextResponse.redirect(`https://${eliteLifeDomain}${pathname}${search}`, 308);
+  }
+
   if (isUnder(pathname, eliteLifePath)) {
     const proto = request.headers.get("x-forwarded-proto")?.split(",")[0] ?? request.nextUrl.protocol.replace(":", "");
     const rest = pathname.slice(eliteLifePath.length) || "/";
@@ -76,7 +81,7 @@ export const config = {
     // Every page path, but only on the Elite Life host. Files, images and API calls pass straight through.
     {
       source: "/((?!api/|_next/|.*\\.(?!txt$|xml$)[a-zA-Z0-9]+$).*)",
-      has: [{ type: "host", value: "elitelife\\..*" }],
+      has: [{ type: "host", value: "(www\\.)?elitelife.*" }],
     },
   ],
 };

@@ -285,7 +285,7 @@ export function EliteOfferPage() {
           </div>
           <div className="elite-coach-caption">
             <strong>Coach Jayson Dela Cruz</strong>
-            <span>Founder, JDC Elite Society</span>
+            <span>Founder, JDC Elite Society and Elite Life International</span>
           </div>
         </div>
       </section>

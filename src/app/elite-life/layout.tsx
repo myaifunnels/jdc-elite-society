@@ -4,17 +4,17 @@ import Link from "next/link";
 import { EliteHeader } from "@/components/elite-life/header";
 import { EliteLogo } from "@/components/elite-life/logo";
 import { MotionControl } from "@/components/motion/motion-control";
-import { disclaimer, eliteNav } from "@/data/elite-life";
+import { disclaimer, eliteNav, memberSignInUrl } from "@/data/elite-life";
 import { getEliteLifeBase } from "@/lib/elite-life-base";
 import { eliteLifeUrl } from "@/lib/site";
 import "./elite-life.css";
 
 const description =
-  "Elite Life International connects brands with a trained Filipino sales community, backed by media, training, and systems.";
+  "Elite Life International is the home of JDC Elite Society. We develop people first, then connect them with brands worth sharing.";
 
 export const metadata: Metadata = {
   title: {
-    default: "Elite Life International | Brand partnerships",
+    default: "Elite Life International | Home of JDC Elite Society",
     template: "%s | Elite Life International",
   },
   description,
@@ -44,7 +44,7 @@ export default async function EliteLifeLayout({ children }: { children: React.Re
           <div className="el-footer-grid">
             <div>
               <EliteLogo id="elf" />
-              <p>One company. Five pillars. Built for long-term success.</p>
+              <p>The home of JDC Elite Society. People first, then brands worth sharing.</p>
             </div>
             <nav aria-label="Footer">
               <ul>
@@ -66,7 +66,10 @@ export default async function EliteLifeLayout({ children }: { children: React.Re
                 <a href="tel:+639569448114">+63 956 944 8114</a>
               </li>
               <li>
-                <a href="https://coachjdc.org">Coach JDC</a>
+                <a href={memberSignInUrl}>Member sign in</a>
+              </li>
+              <li>
+                <a href="https://coachjdc.org">Coach JDC, our founder</a>
               </li>
             </ul>
           </div>

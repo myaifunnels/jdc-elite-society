@@ -28,7 +28,7 @@ const chapters = [
   },
   {
     title: "I changed what I build.",
-    body: "I stopped asking how big the team could get. I started asking who people were becoming. That question became JDC Elite Society and the Five Aspects of Life.",
+    body: "I stopped asking how big the team could get. I started asking who people were becoming. That question became JDC Elite Society and the Five Aspects of Life. Today that community is part of Elite Life International.",
   },
   {
     title: "I coach the whole person.",

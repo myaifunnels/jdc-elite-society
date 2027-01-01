@@ -116,6 +116,7 @@ export function MemberCard({ data }: { data: MemberCardData }) {
             JDC Elite Society membership
           </h2>
           <p className="mc-sub">
+            JDC Elite Society is part of Elite Life International.{" "}
             {data.partnerUrl
               ? "Show it at events, or let people scan the QR to join through your partner link."
               : "Show it at events and sessions. Your member ID is how the team finds you fast."}

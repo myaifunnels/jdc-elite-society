@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Closing, Orbit, Reach } from "@/components/elite-life/parts";
-import { industries, inclusions, pillars } from "@/data/elite-life";
+import { inclusions, industries, memberSignInUrl, pillars } from "@/data/elite-life";
 import { getEliteLifeBase } from "@/lib/elite-life-base";
 
-export const metadata: Metadata = { title: { absolute: "Elite Life International | Brand partnerships" } };
+export const metadata: Metadata = { title: { absolute: "Elite Life International | Home of JDC Elite Society" } };
 
 export default async function EliteLifeHome() {
   const base = await getEliteLifeBase();
@@ -15,28 +16,61 @@ export default async function EliteLifeHome() {
         <div className="el-shell el-hero-grid">
           <div>
             <h1 className="el-h1">
+              Strong people.
+              <br />
               Strong brands.
               <br />
-              Trained people.
-              <br />
-              <em>One connection.</em>
+              <em>One Elite Life.</em>
             </h1>
             <p className="el-lead">
-              Elite Life International gives brands a trained sales community, and gives that community brands worth
-              sharing.
+              Elite Life International is the home of JDC Elite Society. We develop people first, then connect them with
+              brands worth sharing.
             </p>
             <div className="el-doors">
-              <Link href={`${base}/brands`}>
-                <strong>I have a brand</strong>
-                <span>Reach new customers through our people</span>
+              <Link href={`${base}/society`}>
+                <strong>I want to grow</strong>
+                <span>Join JDC Elite Society, our community</span>
               </Link>
               <Link href={`${base}/partners`}>
                 <strong>I want to promote</strong>
                 <span>Learn to sell and represent brands well</span>
               </Link>
+              <Link href={`${base}/brands`}>
+                <strong>I have a brand</strong>
+                <span>Reach new customers through our people</span>
+              </Link>
             </div>
           </div>
           <Orbit />
+        </div>
+      </section>
+
+      <section className="el-section el-tint">
+        <div className="el-shell el-split">
+          <div>
+            <h2 className="el-h2">It starts with JDC Elite Society</h2>
+            <p className="el-lead">
+              Before we talk about brands, we work on the person. Members build their mindset, habits, and skills in a
+              community that Coach JDC founded and still leads.
+            </p>
+            <div className="el-actions">
+              <Link href={`${base}/society`} className="el-btn el-btn-gold">
+                See what is inside
+              </Link>
+              <a href={memberSignInUrl} className="el-btn el-btn-line">
+                Member sign in
+              </a>
+            </div>
+          </div>
+          <figure className="el-society-photo">
+            <Image
+              src="/showcase/thumbs/elite-society.webp"
+              alt="Coach JDC speaking on stage while members record him on their phones"
+              width={1600}
+              height={900}
+              sizes="(min-width: 960px) 45vw, 100vw"
+            />
+          </figure>
         </div>
       </section>
 

@@ -3,6 +3,22 @@
 > Initial identity, derived from the master logo. A full rebrand is planned; keep everything token-driven so it can be re-themed.
 > Hex values are estimated from the logo artwork — confirm against the original source file before print use.
 
+## 0. Where each name sits (owner, Jan 2 2027)
+
+Endorsed-brand setup: **Elite Life International** is the company, and **JDC Elite Society** keeps its own name and logo inside it.
+
+| Name | Role | Home |
+|---|---|---|
+| Elite Life International | Company and main home for members, partners, and brands | elitelife.coachjdc.org (dedicated domain planned) |
+| JDC Elite Society | Community and training, "part of Elite Life International" | elitelife.coachjdc.org/society; join page on society.coachjdc.org |
+| JDC Partnership Program | Partner program of Elite Life | elitelife.coachjdc.org/partners; application on coachjdc.org |
+| Coach JDC | Founder and coach, transformational coaching only | coachjdc.org |
+
+- First mention: "JDC Elite Society, part of Elite Life International". After that, "JDC Elite Society". Short label: "Part of Elite Life".
+- Never rename the community "Elite Life Society" and never say it was replaced, closed, or merged.
+- Lead with growth. Commissions and referrals are an option, not the headline.
+- Keep unchanged: logins, courses, referral links and QR codes, stars, crowns, commissions, Friday payouts, text message signatures.
+
 ## 1. Brand essence
 
 **JDC Elite Society** is Coach JDC's premium coaching and mastermind membership (coachjdc.org). The identity should feel **powerful, polished and exclusive**: forged metal, deep royal blue, motion and momentum.

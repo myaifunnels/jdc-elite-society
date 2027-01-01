@@ -10,7 +10,7 @@ import { eliteLifeHref } from "@/lib/site";
 type FooterLink = { href: string; label: string; comingSoon?: boolean };
 
 const quickLinks: FooterLink[] = [
-  { href: "https://society.coachjdc.org", label: "JDC Elite Society" },
+  { href: `${eliteLifeHref}/society`, label: "JDC Elite Society" },
   {
     href: "/programs#jdc-mastermind",
     label: "JDC Mastermind",
@@ -29,7 +29,7 @@ const quickLinks: FooterLink[] = [
   { href: "/stories", label: "Stories" },
   { href: "/life-check", label: "Five Aspects Check" },
   { href: eliteLifeHref, label: "Elite Life International" },
-  { href: "/programs/jdc-partnership", label: "JDC Partnership Program" },
+  { href: `${eliteLifeHref}/partners`, label: "JDC Partnership Program" },
   { href: "/login", label: "Sign In" },
 ];
 
@@ -166,7 +166,10 @@ export async function SiteFooter() {
           use Facebook for advertising and connecting with our audience, the content provided here
           is our own and is not in any way affiliated with or approved by Facebook.
         </p>
-        <div className="site-footer-copy">Copyright © {new Date().getFullYear()} JDC Elite Society. All Rights Reserved.</div>
+        <div className="site-footer-copy">
+          Copyright © {new Date().getFullYear()} JDC Elite Society, part of{" "}
+          <a href={eliteLifeHref}>Elite Life International</a>. All Rights Reserved.
+        </div>
       </div>
     </footer>
   );

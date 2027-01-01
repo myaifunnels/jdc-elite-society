@@ -9,7 +9,7 @@ export const pillars = [
     short: "Society",
     status: "Running now",
     live: true,
-    body: "Our community and sales training. Members learn to sell well, lead well, and represent a brand properly.",
+    body: "Our community and training home. Members build better habits, a stronger mindset, and skills they can use.",
   },
   {
     name: "E-Commerce System",
@@ -71,14 +71,13 @@ export const applyTopics = [
 /** Each page, and the sections people look for on it. The header menus and the sticky page menus both read this. */
 export const eliteNav = [
   {
-    path: "/brands",
-    label: "For brands",
-    intro: "Put trained people behind your product.",
+    path: "/society",
+    label: "JDC Elite Society",
+    intro: "Our community and training home.",
     sections: [
-      ["included", "What is included"],
-      ["steps", "From application to launch"],
-      ["requirements", "What we ask from you"],
-      ["marketplace", "The marketplace plan"],
+      ["inside", "What you get inside"],
+      ["paths", "Grow or promote"],
+      ["members", "For current members"],
       ["questions", "Questions"],
     ],
   },
@@ -94,10 +93,23 @@ export const eliteNav = [
     ],
   },
   {
+    path: "/brands",
+    label: "For brands",
+    intro: "Put trained people behind your product.",
+    sections: [
+      ["included", "What is included"],
+      ["steps", "From application to launch"],
+      ["requirements", "What we ask from you"],
+      ["marketplace", "The marketplace plan"],
+      ["questions", "Questions"],
+    ],
+  },
+  {
     path: "/company",
     label: "Company",
     intro: "Who we are and what we are building.",
     sections: [
+      ["family", "How our names fit"],
       ["founder", "The founder"],
       ["pillars", "The five pillars"],
       ["center", "Transformation Center"],
@@ -109,5 +121,8 @@ export const pageSections = (path: (typeof eliteNav)[number]["path"]) =>
   eliteNav.find((item) => item.path === path)!.sections;
 
 export const partnershipUrl = "https://coachjdc.org/programs/jdc-partnership";
+export const joinSocietyUrl = "https://society.coachjdc.org";
+export const memberSignInUrl = "https://coachjdc.org/login";
+export const communityUrl = "https://community.coachjdc.org";
 export const disclaimer =
   "Commissions come from verified sales only. Results depend on your own work and are never guaranteed.";
